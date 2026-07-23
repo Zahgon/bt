@@ -13,12 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.protocol;
 
 import bt.torrent.data.BlockReader;
 import com.google.common.base.MoreObjects;
-
 import java.nio.ByteBuffer;
 import java.util.Objects;
 
@@ -28,15 +26,17 @@ import java.util.Objects;
 public final class Piece implements Message {
 
     private final int pieceIndex;
+
     private final int offset;
+
     private final int length;
+
     private final BlockReader reader;
 
     // TODO: using BlockReader here is sloppy... just temporary
     public Piece(int pieceIndex, int offset, int length, BlockReader reader) throws InvalidMessageException {
         if (pieceIndex < 0 || offset < 0 || length <= 0) {
-            throw new InvalidMessageException("Invalid arguments: piece index (" +
-                    pieceIndex + "), offset (" + offset + "), block length (" + length + ")");
+            throw new InvalidMessageException("Invalid arguments: piece index (" + pieceIndex + "), offset (" + offset + "), block length (" + length + ")");
         }
         this.pieceIndex = pieceIndex;
         this.offset = offset;
@@ -47,8 +47,7 @@ public final class Piece implements Message {
     // TODO: Temporary (used only for incoming pieces)
     public Piece(int pieceIndex, int offset, int length) throws InvalidMessageException {
         if (pieceIndex < 0 || offset < 0 || length <= 0) {
-            throw new InvalidMessageException("Invalid arguments: piece index (" +
-                    pieceIndex + "), offset (" + offset + "), block length (" + length + ")");
+            throw new InvalidMessageException("Invalid arguments: piece index (" + pieceIndex + "), offset (" + offset + "), block length (" + length + ")");
         }
         this.pieceIndex = pieceIndex;
         this.offset = offset;
@@ -56,43 +55,29 @@ public final class Piece implements Message {
         this.reader = null;
     }
 
-    /**
-     * @since 1.0
-     */
     public int getPieceIndex() {
-        return pieceIndex;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @since 1.0
-     */
     public int getOffset() {
-        return offset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @since 1.9
-     */
     public int getLength() {
-        return length;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean writeBlockTo(ByteBuffer buffer) {
-        Objects.requireNonNull(reader);
-        return reader.readTo(buffer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return MoreObjects.toStringHelper(this)
-                .add("pieceIndex", pieceIndex)
-                .add("offset", offset)
-                .add("length", length)
-                .toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Integer getMessageId() {
-        return StandardBittorrentProtocol.PIECE_ID;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

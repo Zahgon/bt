@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.peerexchange;
 
 import bt.BtException;
@@ -33,7 +32,6 @@ import bt.torrent.messaging.MessageContext;
 import com.google.inject.Inject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
@@ -61,21 +59,23 @@ public class PeerExchangePeerSourceFactory implements PeerSourceFactory {
     private Map<TorrentId, PeerExchangePeerSource> peerSources;
 
     private Map<TorrentId, Queue<PeerEvent>> peerEvents;
+
     private ReentrantReadWriteLock rwLock;
 
     private Set<ConnectionKey> peers;
+
     private Map<ConnectionKey, Long> lastSentPEXMessage;
 
     private Duration minMessageInterval;
+
     private Duration maxMessageInterval;
+
     private int minEventsPerMessage;
+
     private int maxEventsPerMessage;
 
     @Inject
-    public PeerExchangePeerSourceFactory(EventSource eventSource,
-                                         IRuntimeLifecycleBinder lifecycleBinder,
-                                         PeerExchangeConfig pexConfig,
-                                         Config config) {
+    public PeerExchangePeerSourceFactory(EventSource eventSource, IRuntimeLifecycleBinder lifecycleBinder, PeerExchangeConfig pexConfig, Config config) {
         this.peerSources = new ConcurrentHashMap<>();
         this.peerEvents = new ConcurrentHashMap<>();
         this.rwLock = new ReentrantReadWriteLock();
@@ -88,26 +88,19 @@ public class PeerExchangePeerSourceFactory implements PeerSourceFactory {
         this.maxMessageInterval = pexConfig.getMaxMessageInterval();
         this.minEventsPerMessage = pexConfig.getMinEventsPerMessage();
         this.maxEventsPerMessage = pexConfig.getMaxEventsPerMessage();
-
-        eventSource.onPeerConnected(null, e -> onPeerConnected(e.getConnectionKey()))
-                .onPeerDisconnected(null, e -> onPeerDisconnected(e.getConnectionKey()));
-
+        eventSource.onPeerConnected(null, e -> onPeerConnected(e.getConnectionKey())).onPeerDisconnected(null, e -> onPeerDisconnected(e.getConnectionKey()));
         String threadName = String.format("%d.bt.peerexchange.cleaner", config.getAcceptorPort());
-        ScheduledExecutorService executor =
-                Executors.newSingleThreadScheduledExecutor(r -> new Thread(r, threadName));
-        lifecycleBinder.onStartup("Schedule periodic cleanup of PEX messages", () -> executor.scheduleAtFixedRate(
-                new Cleaner(), CLEANER_INTERVAL.toMillis(), CLEANER_INTERVAL.toMillis(), TimeUnit.MILLISECONDS));
+        ScheduledExecutorService executor = Executors.newSingleThreadScheduledExecutor(r -> new Thread(r, threadName));
+        lifecycleBinder.onStartup("Schedule periodic cleanup of PEX messages", () -> executor.scheduleAtFixedRate(new Cleaner(), CLEANER_INTERVAL.toMillis(), CLEANER_INTERVAL.toMillis(), TimeUnit.MILLISECONDS));
         lifecycleBinder.onShutdown("Shutdown PEX cleanup scheduler", executor::shutdownNow);
     }
 
     private void onPeerConnected(ConnectionKey connectionKey) {
-        getPeerEvents(connectionKey.getTorrentId())
-                .add(PeerEvent.added(connectionKey.getPeer()));
+        getPeerEvents(connectionKey.getTorrentId()).add(PeerEvent.added(connectionKey.getPeer()));
     }
 
     private void onPeerDisconnected(ConnectionKey connectionKey) {
-        getPeerEvents(connectionKey.getTorrentId())
-                .add(PeerEvent.dropped(connectionKey.getPeer()));
+        getPeerEvents(connectionKey.getTorrentId()).add(PeerEvent.dropped(connectionKey.getPeer()));
         peers.remove(connectionKey);
         lastSentPEXMessage.remove(connectionKey);
     }
@@ -126,7 +119,7 @@ public class PeerExchangePeerSourceFactory implements PeerSourceFactory {
 
     @Override
     public PeerSource getPeerSource(TorrentId torrentId) {
-        return getOrCreatePeerSource(torrentId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private PeerExchangePeerSource getOrCreatePeerSource(TorrentId torrentId) {
@@ -143,106 +136,24 @@ public class PeerExchangePeerSourceFactory implements PeerSourceFactory {
 
     @Consumes
     public void consume(ExtendedHandshake handshake, MessageContext messageContext) {
-        if (handshake.getSupportedMessageTypes().contains("ut_pex")) {
-            // TODO: peer may eventually turn off the PEX extension
-            // moreover the extended handshake message type map is additive,
-            // so we can't learn about the peer turning off extensions solely from the message
-            peers.add(messageContext.getConnectionKey());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Consumes
     public void consume(PeerExchange message, MessageContext messageContext) {
-        getOrCreatePeerSource(messageContext.getTorrentId()).addMessage(message);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Produces
     public void produce(Consumer<Message> messageConsumer, MessageContext messageContext) {
-        ConnectionKey connectionKey = messageContext.getConnectionKey();
-        long currentTime = System.currentTimeMillis();
-        long lastSentPEXMessageToPeer = lastSentPEXMessage.getOrDefault(connectionKey, 0L);
-
-        if (peers.contains(connectionKey) && (currentTime - lastSentPEXMessageToPeer) >= minMessageInterval.toMillis()) {
-            List<PeerEvent> events = new ArrayList<>();
-
-            rwLock.readLock().lock();
-            try {
-                Queue<PeerEvent> torrentPeerEvents = getPeerEvents(messageContext.getTorrentId());
-                for (PeerEvent event : torrentPeerEvents) {
-                    if (event.getInstant() - lastSentPEXMessageToPeer >= 0) {
-                        Peer exchangedPeer = event.getPeer();
-                        // don't send PEX message if anything of the above is true:
-                        // - we don't know the listening port of the event's peer yet
-                        // - we don't know the listening port of the current connection's peer yet
-                        // - event's peer and connection's peer are the same
-                        if (!exchangedPeer.isPortUnknown()
-                                && !connectionKey.getPeer().isPortUnknown()
-                                && !exchangedPeer.getInetAddress().equals(connectionKey.getPeer().getInetAddress())
-                                && exchangedPeer.getPort() != connectionKey.getRemotePort()) {
-                            events.add(event);
-                        }
-                    } else {
-                        break;
-                    }
-                    if (events.size() >= maxEventsPerMessage) {
-                        break;
-                    }
-                }
-            } finally {
-                rwLock.readLock().unlock();
-            }
-
-            if (events.size() >= minEventsPerMessage ||
-                    (!events.isEmpty() && (currentTime - lastSentPEXMessageToPeer >= maxMessageInterval.toMillis()))) {
-                lastSentPEXMessage.put(connectionKey, currentTime);
-                PeerExchange.Builder messageBuilder = PeerExchange.builder();
-                events.forEach(event -> {
-                    switch (event.getType()) {
-                        case ADDED: {
-                            messageBuilder.added(event.getPeer());
-                            break;
-                        }
-                        case DROPPED: {
-                            messageBuilder.dropped(event.getPeer());
-                            break;
-                        }
-                        default: {
-                            throw new BtException("Unknown event type: " + event.getType().name());
-                        }
-                    }
-                });
-                messageConsumer.accept(messageBuilder.build());
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private class Cleaner implements Runnable {
 
         @Override
         public void run() {
-            rwLock.writeLock().lock();
-            try {
-                long lruEventTime = lastSentPEXMessage.values().stream()
-                        .reduce(Long.MAX_VALUE, (a, b) -> (a < b) ? a : b);
-
-                if (LOGGER.isTraceEnabled()) {
-                    LOGGER.trace("Prior to cleaning events. LRU event time: {}, peer events: {}", lruEventTime, peerEvents);
-                }
-
-                PeerEvent event;
-                for (Queue<PeerEvent> events : peerEvents.values()) {
-                    while ((event = events.peek()) != null && event.getInstant() <= lruEventTime) {
-                        events.poll();
-                    }
-                }
-
-                if (LOGGER.isTraceEnabled()) {
-                    LOGGER.trace("After cleaning events. Peer events: {}", peerEvents);
-                }
-
-            } finally {
-                rwLock.writeLock().unlock();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

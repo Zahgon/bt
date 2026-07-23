@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.data;
 
 import bt.metainfo.Torrent;
@@ -26,23 +25,19 @@ import bt.torrent.callbacks.FileDownloadCompleteCallback;
 public class DataDescriptorFactory implements IDataDescriptorFactory {
 
     private final DataReaderFactory dataReaderFactory;
+
     private final ChunkVerifier verifier;
+
     private final int transferBlockSize;
 
-    public DataDescriptorFactory(
-            DataReaderFactory dataReaderFactory,
-            ChunkVerifier verifier,
-            int transferBlockSize) {
-
+    public DataDescriptorFactory(DataReaderFactory dataReaderFactory, ChunkVerifier verifier, int transferBlockSize) {
         this.dataReaderFactory = dataReaderFactory;
         this.verifier = verifier;
         this.transferBlockSize = transferBlockSize;
     }
 
     @Override
-    public DataDescriptor createDescriptor(Torrent torrent, Storage storage,
-                                           FileDownloadCompleteCallback fileCompletionCallback) {
-        return new DefaultDataDescriptor(storage, torrent, fileCompletionCallback,
-                verifier, dataReaderFactory, transferBlockSize);
+    public DataDescriptor createDescriptor(Torrent torrent, Storage storage, FileDownloadCompleteCallback fileCompletionCallback) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

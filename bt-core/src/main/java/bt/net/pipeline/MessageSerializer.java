@@ -13,14 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.net.pipeline;
 
 import bt.net.Peer;
 import bt.protocol.EncodingContext;
 import bt.protocol.Message;
 import bt.protocol.handler.MessageHandler;
-
 import java.nio.ByteBuffer;
 
 /**
@@ -29,15 +27,15 @@ import java.nio.ByteBuffer;
 class MessageSerializer {
 
     private final EncodingContext context;
+
     private final MessageHandler<Message> protocol;
 
-    public MessageSerializer(Peer peer,
-                             MessageHandler<Message> protocol) {
+    public MessageSerializer(Peer peer, MessageHandler<Message> protocol) {
         this.context = new EncodingContext(peer);
         this.protocol = protocol;
     }
 
     public boolean serialize(Message message, ByteBuffer buffer) {
-        return protocol.encode(context, message, buffer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

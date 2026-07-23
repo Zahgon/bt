@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.torrent.maker;
 
 import bt.bencoding.model.BEObject;
@@ -29,7 +28,6 @@ import bt.data.digest.SHA1Digester;
 import bt.data.file.FileSystemStorageUnit;
 import bt.data.file.OpenFileCache;
 import bt.metainfo.MetadataConstants;
-
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -48,6 +46,7 @@ import java.util.stream.IntStream;
  * A class which makes a torrent from the builder specification
  */
 public class TorrentMaker {
+
     private final TorrentBuilder torrentBuilder;
 
     /**
@@ -59,62 +58,21 @@ public class TorrentMaker {
         this.torrentBuilder = torrentBuilder;
     }
 
-    /**
-     * Make the torrent from the builder specification
-     *
-     * @return the bytes of the built torrent
-     */
     public byte[] makeTorrent() {
-        Map<String, BEObject<?>> torrentMap = new HashMap<>();
-
-        if (torrentBuilder.getAnnounceGroups() != null) {
-            List<BEList> announceGroupsList = torrentBuilder.getAnnounceGroups().stream()
-                    .map(announceGroup -> new BEList(announceGroup.stream()
-                            .map(BEString::new)
-                            .collect(Collectors.toList())))
-                    .collect(Collectors.toList());
-            BEList announceGroups = new BEList(announceGroupsList);
-            torrentMap.put(MetadataConstants.ANNOUNCE_LIST_KEY, announceGroups);
-            // will be overrided if explicitly specified
-            torrentMap.put(MetadataConstants.ANNOUNCE_KEY, announceGroupsList.get(0).getValue().get(0));
-        }
-
-        if (torrentBuilder.getAnnounce() != null) {
-            torrentMap.put(MetadataConstants.ANNOUNCE_KEY,
-                    new BEString(torrentBuilder.getAnnounce()));
-        }
-
-        if (torrentBuilder.getCreatedBy() != null) {
-            torrentMap.put(MetadataConstants.CREATED_BY_KEY, new BEString(torrentBuilder.getCreatedBy()));
-        }
-        torrentMap.put(MetadataConstants.CREATION_DATE_KEY, new BEInteger(torrentBuilder.getCreationDate()));
-
-        BEMap infoMap = buildInfoMap();
-        torrentMap.put(MetadataConstants.INFOMAP_KEY, infoMap);
-        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        try {
-            new BEMap(torrentMap).writeTo(byteArrayOutputStream);
-        } catch (IOException ex) {
-            throw new UncheckedIOException(ex);
-        }
-        return byteArrayOutputStream.toByteArray();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private BEMap buildInfoMap() {
         Map<String, BEObject<?>> infoMap = new HashMap<>();
-
         infoMap.put(MetadataConstants.CHUNK_SIZE_KEY, new BEInteger(torrentBuilder.getPieceSize()));
         List<Path> files = torrentBuilder.getFiles();
-
         if (files.isEmpty()) {
             throw new IllegalStateException("No files added to torrent.");
         }
-
         if (files.size() == 1) {
             Path pathToAdd = files.get(0);
             try {
-                infoMap.put(MetadataConstants.FILE_SIZE_KEY,
-                        new BEInteger(Files.size(pathToAdd)));
+                infoMap.put(MetadataConstants.FILE_SIZE_KEY, new BEInteger(Files.size(pathToAdd)));
             } catch (IOException ex) {
                 throw new UncheckedIOException(ex);
             }
@@ -125,25 +83,20 @@ public class TorrentMaker {
             infoMap.put(MetadataConstants.FILES_KEY, filesList);
             setTorrentName(infoMap, rootDir);
         }
-
         byte[] sha1Hashes = getSha1Hashes(files);
         infoMap.put(MetadataConstants.CHUNK_HASHES_KEY, new BEString(sha1Hashes));
-
         if (torrentBuilder.isPrivate()) {
             infoMap.put(MetadataConstants.PRIVATE_KEY, new BEInteger(1));
         }
-
         return new BEMap(infoMap);
     }
 
     private BEList buildFilesList(List<Path> files, Path rootDir) {
         List<BEObject<?>> filesList = new ArrayList<>(files.size());
-
         files.forEach(path -> {
             BEMap fileMap = buildFileMap(rootDir, path);
             filesList.add(fileMap);
         });
-
         return new BEList(filesList);
     }
 
@@ -152,8 +105,7 @@ public class TorrentMaker {
         try {
             fileMap.put(MetadataConstants.FILE_SIZE_KEY, new BEInteger(Files.size(path)));
             if (!path.startsWith(rootDir)) {
-                throw new IllegalStateException(
-                        "Cannot add file " + path + " because it is not in the root torrent directory: " + rootDir);
+                throw new IllegalStateException("Cannot add file " + path + " because it is not in the root torrent directory: " + rootDir);
             }
             Path relativePath = rootDir.relativize(path);
             int nameCount = relativePath.getNameCount();
@@ -180,13 +132,9 @@ public class TorrentMaker {
     private byte[] getSha1Hashes(List<Path> files) {
         final OpenFileCache cache = new OpenFileCache(torrentBuilder.getMaxNumOpenFiles());
         try {
-            List<StorageUnit> fileStorageUnits = files.stream()
-                    .map(path -> new FileSystemStorageUnit(cache, path))
-                    .collect(Collectors.toList());
+            List<StorageUnit> fileStorageUnits = files.stream().map(path -> new FileSystemStorageUnit(cache, path)).collect(Collectors.toList());
             final long totalSize = fileStorageUnits.stream().mapToLong(StorageUnit::size).sum();
-
             DataRange dataRange = PieceUtils.buildReadWriteDataRange(fileStorageUnits);
-
             return computeSha1Hashes(totalSize, dataRange);
         } finally {
             try {
@@ -204,33 +152,25 @@ public class TorrentMaker {
         byte[] hashBuf = new byte[digester.length() * numChunks];
         Runnable computeDigests = createDigestRunnable(totalSize, dataRange, digester, pieceSize, numChunks, hashBuf);
         runComputation(computeDigests);
-
         return hashBuf;
     }
 
-    private Runnable createDigestRunnable(long totalSize, DataRange dataRange, Digester digester, int pieceSize,
-                                          int numChunks, byte[] hashBuf) {
+    private Runnable createDigestRunnable(long totalSize, DataRange dataRange, Digester digester, int pieceSize, int numChunks, byte[] hashBuf) {
         final int hashLen = digester.length();
         IntStream chunkRange = getChunkNumStream(numChunks);
-
-        return () -> chunkRange
-                .forEach(
-                        i -> {
-                            final long startOffset = i * (long) pieceSize;
-                            DataRange subrange =
-                                    dataRange.getSubrange(startOffset, Math.min(pieceSize, totalSize - startOffset));
-                            byte[] hash = digester.digestForced(subrange);
-                            System.arraycopy(hash, 0, hashBuf, hashLen * i, hashLen);
-                        });
+        return () -> chunkRange.forEach(i -> {
+            final long startOffset = i * (long) pieceSize;
+            DataRange subrange = dataRange.getSubrange(startOffset, Math.min(pieceSize, totalSize - startOffset));
+            byte[] hash = digester.digestForced(subrange);
+            System.arraycopy(hash, 0, hashBuf, hashLen * i, hashLen);
+        });
     }
 
     private void runComputation(Runnable computeDigests) {
         if (torrentBuilder.getNumHashingThreads() == 1) {
             computeDigests.run();
         } else {
-            ForkJoinPool pool = torrentBuilder.getNumHashingThreads() < 2 ?
-                    ForkJoinPool.commonPool() : new ForkJoinPool(torrentBuilder.getNumHashingThreads());
-
+            ForkJoinPool pool = torrentBuilder.getNumHashingThreads() < 2 ? ForkJoinPool.commonPool() : new ForkJoinPool(torrentBuilder.getNumHashingThreads());
             pool.submit(computeDigests).join();
         }
     }

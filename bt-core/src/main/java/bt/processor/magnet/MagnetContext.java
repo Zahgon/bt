@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.processor.magnet;
 
 import bt.data.Storage;
@@ -24,27 +23,20 @@ import bt.torrent.callbacks.FileDownloadCompleteCallback;
 import bt.torrent.fileselector.FilePrioritySkipSelector;
 import bt.torrent.messaging.BitfieldCollectingConsumer;
 import bt.torrent.selector.PieceSelector;
-
 import java.util.Optional;
 
 public class MagnetContext extends TorrentContext {
 
     private final MagnetUri magnetUri;
+
     private volatile BitfieldCollectingConsumer bitfieldConsumer;
 
-    public MagnetContext(MagnetUri magnetUri,
-                         PieceSelector pieceSelector,
-                         FilePrioritySkipSelector fileSelector,
-                         FileDownloadCompleteCallback fileCompletionCallback,
-                         Storage storage) {
+    public MagnetContext(MagnetUri magnetUri, PieceSelector pieceSelector, FilePrioritySkipSelector fileSelector, FileDownloadCompleteCallback fileCompletionCallback, Storage storage) {
         super(pieceSelector, fileSelector, fileCompletionCallback, storage, null);
         this.magnetUri = magnetUri;
     }
 
-    public MagnetContext(MagnetUri magnetUri,
-                         PieceSelector pieceSelector,
-                         FilePrioritySkipSelector fileSelector,
-                         Storage storage) {
+    public MagnetContext(MagnetUri magnetUri, PieceSelector pieceSelector, FilePrioritySkipSelector fileSelector, Storage storage) {
         this(magnetUri, pieceSelector, fileSelector, null, storage);
     }
 
@@ -54,24 +46,24 @@ public class MagnetContext extends TorrentContext {
     }
 
     public MagnetUri getMagnetUri() {
-        return magnetUri;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<TorrentId> getTorrentId() {
-        return Optional.of(magnetUri.getTorrentId());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setTorrentId(TorrentId torrentId) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public BitfieldCollectingConsumer getBitfieldConsumer() {
-        return bitfieldConsumer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setBitfieldConsumer(BitfieldCollectingConsumer bitfieldConsumer) {
-        this.bitfieldConsumer = bitfieldConsumer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

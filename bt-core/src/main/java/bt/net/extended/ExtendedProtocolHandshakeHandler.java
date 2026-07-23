@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.net.extended;
 
 import bt.metainfo.TorrentId;
@@ -23,7 +22,6 @@ import bt.protocol.Handshake;
 import bt.protocol.IExtendedHandshakeFactory;
 import bt.protocol.extended.ExtendedHandshake;
 import com.google.inject.Inject;
-
 import java.io.IOException;
 
 /**
@@ -45,26 +43,12 @@ public class ExtendedProtocolHandshakeHandler implements HandshakeHandler {
 
     @Override
     public void processIncomingHandshake(PeerConnection connection, Handshake peerHandshake) {
-        ExtendedHandshake extendedHandshake = getHandshake(peerHandshake.getTorrentId());
-        // do not send the extended handshake
-        // if local client does not have any extensions turned on
-        if (!extendedHandshake.getData().isEmpty()) {
-            try {
-                connection.postMessage(extendedHandshake);
-            } catch (IOException e) {
-                throw new RuntimeException("Failed to send extended handshake to peer: " + connection.getRemotePeer(), e);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void processOutgoingHandshake(Handshake handshake) {
-        ExtendedHandshake extendedHandshake = getHandshake(handshake.getTorrentId());
-        // do not advertise support for the extended protocol
-        // if local client does not have any extensions turned on
-        if (!extendedHandshake.getData().isEmpty()) {
-            handshake.setReservedBit(EXTENDED_FLAG_BIT_INDEX);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private ExtendedHandshake getHandshake(TorrentId torrentId) {

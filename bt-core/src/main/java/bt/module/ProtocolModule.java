@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.module;
 
 import bt.magnet.UtMetadataMessageHandler;
@@ -42,7 +41,6 @@ import com.google.inject.Singleton;
 import com.google.inject.TypeLiteral;
 import com.google.inject.multibindings.MapBinder;
 import com.google.inject.multibindings.Multibinder;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -55,16 +53,8 @@ import java.util.Set;
  */
 public class ProtocolModule implements Module {
 
-    /**
-     * Returns the extender for contributing custom extensions to the ProtocolModule.
-     * Should be invoked from the dependent Module's {@link Module#configure(Binder)} method.
-     *
-     * @param binder DI binder passed to the Module that invokes this method.
-     * @return Extender for contributing custom extensions
-     * @since 1.5
-     */
     public static ProtocolModuleExtender extend(Binder binder) {
-        return new ProtocolModuleExtender(binder);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -77,11 +67,9 @@ public class ProtocolModule implements Module {
      */
     @Deprecated
     public static MapBinder<Integer, MessageHandler<? extends Message>> contributeMessageHandler(Binder binder) {
-        return MapBinder.newMapBinder(
-                binder,
-                new TypeLiteral<Integer>(){},
-                new TypeLiteral<MessageHandler<?>>(){},
-                MessageHandlers.class);
+        return MapBinder.newMapBinder(binder, new TypeLiteral<Integer>() {
+        }, new TypeLiteral<MessageHandler<?>>() {
+        }, MessageHandlers.class);
     }
 
     /**
@@ -96,11 +84,9 @@ public class ProtocolModule implements Module {
      */
     @Deprecated
     public static MapBinder<String, MessageHandler<? extends ExtendedMessage>> contributeExtendedMessageHandler(Binder binder) {
-        return MapBinder.newMapBinder(
-                binder,
-                new TypeLiteral<String>(){},
-                new TypeLiteral<MessageHandler<? extends ExtendedMessage>>(){},
-                ExtendedMessageHandlers.class);
+        return MapBinder.newMapBinder(binder, new TypeLiteral<String>() {
+        }, new TypeLiteral<MessageHandler<? extends ExtendedMessage>>() {
+        }, ExtendedMessageHandlers.class);
     }
 
     /**
@@ -116,39 +102,18 @@ public class ProtocolModule implements Module {
 
     @Override
     public void configure(Binder binder) {
-
-        ProtocolModule.extend(binder).initAllExtensions()
-                .addMessageHandler(ExtendedProtocol.EXTENDED_MESSAGE_ID, ExtendedProtocol.class)
-                .addExtendedMessageHandler("ut_metadata", UtMetadataMessageHandler.class);
-
-        binder.bind(IHandshakeFactory.class).to(HandshakeFactory.class).in(Singleton.class);
-
-        binder.bind(new TypeLiteral<MessageHandler<Message>>(){}).annotatedWith(BitTorrentProtocol.class)
-                .to(StandardBittorrentProtocol.class).in(Singleton.class);
-
-        binder.bind(IExtendedHandshakeFactory.class).to(ExtendedHandshakeFactory.class).in(Singleton.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Provides
     @Singleton
-    public IConnectionHandlerFactory provideConnectionHandlerFactory(IHandshakeFactory handshakeFactory,
-                                                                     TorrentRegistry torrentRegistry,
-                                                                     Set<HandshakeHandler> boundHandshakeHandlers,
-                                                                     ExtendedHandshakeFactory extendedHandshakeFactory,
-                                                                     Config config) {
-        List<HandshakeHandler> handshakeHandlers = new ArrayList<>(boundHandshakeHandlers);
-        // add default handshake handlers to the beginning of the connection handling chain
-        handshakeHandlers.add(new BitfieldConnectionHandler(torrentRegistry));
-        handshakeHandlers.add(new ExtendedProtocolHandshakeHandler(extendedHandshakeFactory));
-
-        return new ConnectionHandlerFactory(handshakeFactory, torrentRegistry,
-                handshakeHandlers, config.getPeerHandshakeTimeout());
+    public IConnectionHandlerFactory provideConnectionHandlerFactory(IHandshakeFactory handshakeFactory, TorrentRegistry torrentRegistry, Set<HandshakeHandler> boundHandshakeHandlers, ExtendedHandshakeFactory extendedHandshakeFactory, Config config) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Provides
     @Singleton
-    public ExtendedMessageTypeMapping provideExtendedMessageTypeMapping(
-            @ExtendedMessageHandlers Map<String, MessageHandler<? extends ExtendedMessage>> handlersByTypeName) {
-        return new AlphaSortedMapping(handlersByTypeName);
+    public ExtendedMessageTypeMapping provideExtendedMessageTypeMapping(@ExtendedMessageHandlers Map<String, MessageHandler<? extends ExtendedMessage>> handlersByTypeName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

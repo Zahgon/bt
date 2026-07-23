@@ -13,12 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.data.range;
 
 import bt.data.BlockSet;
 import bt.data.DataRange;
-
 import java.util.function.Function;
 
 /**
@@ -26,47 +24,27 @@ import java.util.function.Function;
  */
 public class Ranges {
 
-    /**
-     * @since 1.3
-     */
     public static <T extends Range<T>> BlockRange<T> blockRange(T range, long transferBlockSize) {
-        return new BlockRange<>(range, transferBlockSize);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @since 1.3
-     */
     public static <T extends Range<T>> Range<T> synchronizedRange(T range) {
-        return new SynchronizedRange<>(range);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @since 1.3
-     */
     public static DataRange synchronizedDataRange(DataRange range) {
-        SynchronizedRange<DataRange> synchronizedRange = new SynchronizedRange<>(range);
-        return new SynchronizedDataRange<>(synchronizedRange, Function.identity());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @since 1.3
-     */
     public static DataRange dataRange(BlockRange<DataRange> range) {
-        return DelegatingDataRange.range(range, DelegatingRange::getDelegate);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @since 1.3
-     */
     public static DataRange synchronizedDataRange(BlockRange<DataRange> range) {
-        SynchronizedRange<BlockRange<DataRange>> synchronizedRange = new SynchronizedRange<>(range);
-        return new SynchronizedDataRange<>(synchronizedRange, BlockRange::getDelegate);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @since 1.3
-     */
     public static BlockSet synchronizedBlockSet(BlockSet blockSet) {
-        return new SynchronizedBlockSet(blockSet);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

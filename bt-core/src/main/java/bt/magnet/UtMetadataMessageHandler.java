@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.magnet;
 
 import bt.bencoding.model.BEObject;
@@ -24,7 +23,6 @@ import bt.net.buffer.ByteBufferView;
 import bt.protocol.DecodingContext;
 import bt.protocol.EncodingContext;
 import bt.protocol.handler.MessageHandler;
-
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
@@ -39,32 +37,25 @@ import java.util.HashMap;
  * @since 1.3
  */
 public class UtMetadataMessageHandler implements MessageHandler<UtMetadata> {
+
     private final Collection<Class<? extends UtMetadata>> supportedTypes = Collections.singleton(UtMetadata.class);
 
     @Override
     public boolean encode(EncodingContext context, UtMetadata message, ByteBuffer buffer) {
-        boolean encoded = false;
-        try (ByteArrayOutputStream bos = new ByteArrayOutputStream()) {
-            writeMessage(message, bos);
-            byte[] payload = bos.toByteArray();
-            if (buffer.remaining() >= payload.length) {
-                buffer.put(payload);
-                encoded = true;
-            }
-        } catch (IOException e) {
-            // can't happen
-        }
-        return encoded;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void writeMessage(UtMetadata message, OutputStream out) throws IOException {
-        BEMap m = new BEMap(new HashMap<String, BEObject<?>>() {{
-            put(UtMetadata.messageTypeField(), new BEInteger(BigInteger.valueOf(message.getType().id())));
-            put(UtMetadata.pieceIndexField(), new BEInteger(BigInteger.valueOf(message.getPieceIndex())));
-            if (message.getData().isPresent()) {
-                put(UtMetadata.totalSizeField(), new BEInteger(BigInteger.valueOf(message.getTotalSize().get())));
+        BEMap m = new BEMap(new HashMap<String, BEObject<?>>() {
+
+            {
+                put(UtMetadata.messageTypeField(), new BEInteger(BigInteger.valueOf(message.getType().id())));
+                put(UtMetadata.pieceIndexField(), new BEInteger(BigInteger.valueOf(message.getPieceIndex())));
+                if (message.getData().isPresent()) {
+                    put(UtMetadata.totalSizeField(), new BEInteger(BigInteger.valueOf(message.getTotalSize().get())));
+                }
             }
-        }});
+        });
         m.writeTo(out);
         if (message.getData().isPresent()) {
             out.write(message.getData().get());
@@ -73,32 +64,7 @@ public class UtMetadataMessageHandler implements MessageHandler<UtMetadata> {
 
     @Override
     public int decode(DecodingContext context, ByteBufferView buffer) {
-        byte[] payload = new byte[buffer.remaining()];
-        buffer.get(payload);
-        try (BEParser parser = new BEParser(payload)) {
-            BEMap m = parser.readMap();
-            int length = m.getContent().length;
-            UtMetadata.Type messageType = getMessageType(m);
-            int pieceIndex = getPieceIndex(m);
-            switch (messageType) {
-                case REQUEST: {
-                    context.setMessage(UtMetadata.request(pieceIndex));
-                    return length;
-                }
-                case DATA: {
-                    byte[] data = Arrays.copyOfRange(payload, length, payload.length);
-                    context.setMessage(UtMetadata.data(pieceIndex, getTotalSize(m), data));
-                    return payload.length;
-                }
-                case REJECT: {
-                    context.setMessage(UtMetadata.reject(pieceIndex));
-                    return length;
-                }
-                default: {
-                    throw new IllegalStateException("Unknown message type: " + messageType.name());
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private UtMetadata.Type getMessageType(BEMap m) {
@@ -125,11 +91,11 @@ public class UtMetadataMessageHandler implements MessageHandler<UtMetadata> {
 
     @Override
     public Collection<Class<? extends UtMetadata>> getSupportedTypes() {
-        return supportedTypes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Class<? extends UtMetadata> readMessageType(ByteBufferView buffer) {
-        return UtMetadata.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

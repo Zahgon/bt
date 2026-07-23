@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt;
 
 import java.util.Objects;
@@ -25,22 +24,18 @@ import java.util.concurrent.atomic.AtomicLong;
  */
 public class CountingThreadFactory implements ThreadFactory {
 
-    /**
-     * @since 1.6
-     */
     public static CountingThreadFactory factory(String prefix) {
-        return new CountingThreadFactory(prefix, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @since 1.6
-     */
     public static CountingThreadFactory daemonFactory(String prefix) {
-        return new CountingThreadFactory(prefix, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private final String prefix;
+
     private final boolean daemon;
+
     private final AtomicLong threadIndex;
 
     public CountingThreadFactory(String prefix, boolean daemon) {
@@ -51,11 +46,7 @@ public class CountingThreadFactory implements ThreadFactory {
 
     @Override
     public Thread newThread(Runnable r) {
-        Thread t = new Thread(r, newThreadName());
-        if (daemon) {
-            t.setDaemon(true);
-        }
-        return t;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String newThreadName() {

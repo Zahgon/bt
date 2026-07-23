@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.data.digest;
 
 import java.lang.ref.SoftReference;
@@ -23,6 +22,7 @@ import java.util.function.Supplier;
 public class SoftThreadLocal<T> extends ThreadLocal<SoftReference<T>> {
 
     protected final Supplier<T> supplier;
+
     protected final Function<? super T, ? extends T> onGet;
 
     public SoftThreadLocal(Supplier<T> supplier) {
@@ -35,28 +35,19 @@ public class SoftThreadLocal<T> extends ThreadLocal<SoftReference<T>> {
     }
 
     protected T init() {
-        return supplier.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public T getValue() {
-        SoftReference<T> reference = get();
-        T t = reference.get();
-        if (t == null) {
-            t = init();
-            setValue(t);
-        }
-        if (onGet != null)
-            t = onGet.apply(t);
-
-        return t;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public final void setValue(T t) {
-        set(new SoftReference<T>(t));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected final SoftReference<T> initialValue() {
-        return new SoftReference<T>(init());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.processor.torrent;
 
 import bt.data.Bitfield;
@@ -42,19 +41,18 @@ import bt.torrent.messaging.RequestProducer;
 public class InitializeTorrentProcessingStage<C extends TorrentContext> extends TerminateOnErrorProcessingStage<C> {
 
     private final IPeerConnectionPool connectionPool;
+
     private final TorrentRegistry torrentRegistry;
+
     private final DataWorker dataWorker;
+
     private final IBufferedPieceRegistry bufferedPieceRegistry;
+
     private final EventSink eventSink;
+
     private final Config config;
 
-    public InitializeTorrentProcessingStage(ProcessingStage<C> next,
-                                            IPeerConnectionPool connectionPool,
-                                            TorrentRegistry torrentRegistry,
-                                            DataWorker dataWorker,
-                                            IBufferedPieceRegistry bufferedPieceRegistry,
-                                            EventSink eventSink,
-                                            Config config) {
+    public InitializeTorrentProcessingStage(ProcessingStage<C> next, IPeerConnectionPool connectionPool, TorrentRegistry torrentRegistry, DataWorker dataWorker, IBufferedPieceRegistry bufferedPieceRegistry, EventSink eventSink, Config config) {
         super(next);
         this.connectionPool = connectionPool;
         this.torrentRegistry = torrentRegistry;
@@ -66,24 +64,7 @@ public class InitializeTorrentProcessingStage<C extends TorrentContext> extends 
 
     @Override
     protected void doExecute(C context) {
-        Torrent torrent = context.getTorrent().get();
-        TorrentDescriptor descriptor = torrentRegistry.register(torrent, context.getStorage(),
-                context.getFileCompletionCallback().orElse(null));
-
-        TorrentId torrentId = torrent.getTorrentId();
-        LocalBitfield bitfield = descriptor.getDataDescriptor().getBitfield();
-        BitfieldBasedStatistics pieceStatistics = createPieceStatistics(bitfield);
-
-        context.getRouter().registerMessagingAgent(GenericConsumer.consumer());
-        context.getRouter().registerMessagingAgent(new BitfieldConsumer(bitfield, pieceStatistics, eventSink));
-        context.getRouter().registerMessagingAgent(new ExtendedHandshakeConsumer(connectionPool));
-        context.getRouter().registerMessagingAgent(new PieceConsumer(torrentId, bitfield, dataWorker, bufferedPieceRegistry, eventSink));
-        context.getRouter().registerMessagingAgent(new PeerRequestConsumer(torrentId, dataWorker));
-        context.getRouter().registerMessagingAgent(new RequestProducer(descriptor.getDataDescriptor(), config.getMaxOutstandingRequests()));
-        context.getRouter().registerMessagingAgent(new MetadataProducer(() -> context.getTorrent().orElse(null), config));
-
-        context.setBitfield(bitfield);
-        context.setPieceStatistics(pieceStatistics);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private BitfieldBasedStatistics createPieceStatistics(Bitfield bitfield) {
@@ -92,6 +73,6 @@ public class InitializeTorrentProcessingStage<C extends TorrentContext> extends 
 
     @Override
     public ProcessingEvent after() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

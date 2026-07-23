@@ -13,14 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.tracker;
 
 import bt.BtException;
 import bt.metainfo.TorrentId;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -34,6 +32,7 @@ class MultiTracker implements Tracker {
     private static final Logger LOGGER = LoggerFactory.getLogger(MultiTracker.class);
 
     private ITrackerService trackerService;
+
     private List<List<Tracker>> trackerTiers;
 
     MultiTracker(ITrackerService trackerService, AnnounceKey announceKey) {
@@ -49,10 +48,8 @@ class MultiTracker implements Tracker {
     }
 
     private List<List<Tracker>> initTrackers(AnnounceKey announceKey, boolean shouldShuffleTiers) {
-
         List<List<String>> trackerUrls = announceKey.getTrackerUrls();
         List<List<Tracker>> trackers = new ArrayList<>(trackerUrls.size() + 1);
-
         for (List<String> tier : trackerUrls) {
             List<Tracker> tierTrackers = new ArrayList<>(tier.size() + 1);
             for (String trackerUrl : tier) {
@@ -64,100 +61,25 @@ class MultiTracker implements Tracker {
             }
             trackers.add(tierTrackers);
         }
-
         return trackers;
     }
 
     @Override
     public TrackerRequestBuilder request(TorrentId torrentId) {
-        return new TrackerRequestBuilder(torrentId) {
-
-            @Override
-            public TrackerResponse start() {
-                return tryForAllTrackers(tracker -> getDelegate(tracker, torrentId).start());
-            }
-
-            @Override
-            public TrackerResponse stop() {
-                return tryForAllTrackers(tracker -> getDelegate(tracker, torrentId).stop());
-            }
-
-            @Override
-            public TrackerResponse complete() {
-                return tryForAllTrackers(tracker -> getDelegate(tracker, torrentId).complete());
-            }
-
-            @Override
-            public TrackerResponse query() {
-                return tryForAllTrackers(tracker -> getDelegate(tracker, torrentId).query());
-            }
-
-            private TrackerRequestBuilder getDelegate(Tracker tracker, TorrentId torrentId) {
-                TrackerRequestBuilder delegate = tracker.request(torrentId);
-
-                if (getNumWant() != null) {
-                    delegate.numWant(getNumWant());
-                }
-
-                return delegate;
-            }
-
-            private TrackerResponse tryForAllTrackers(Function<Tracker, TrackerResponse> func) {
-
-                List<TrackerResponse> responses = new ArrayList<>();
-
-                for (List<Tracker> trackerTier : trackerTiers) {
-
-                    TrackerResponse response;
-                    Tracker currentTracker;
-
-                    for (int i = 0; i < trackerTier.size(); i++) {
-                        currentTracker = trackerTier.get(i);
-                        response = func.apply(currentTracker);
-                        responses.add(response);
-
-                        if (response.isSuccess()) {
-                            if (trackerTier.size() > 1
-                                    && i != 0) {
-                                trackerTier.remove(i);
-                                trackerTier.add(0, currentTracker);
-                            }
-                            return response;
-                        } else if (response.getError().isPresent()) {
-                            Throwable e = response.getError().get();
-                            LOGGER.warn("Unexpected error during interaction with the tracker: " + currentTracker, e);
-                        } else {
-                            LOGGER.warn("Unexpected error during interaction with the tracker: " + currentTracker +
-                                    "; message: " + response.getErrorMessage());
-                        }
-                    }
-                }
-
-                throw new BtException("All trackers failed; responses (in chrono order): " + responses);
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() throws IOException {
-        AtomicReference<IOException> closeException = new AtomicReference<>();
-        trackerTiers.stream().flatMap(List::stream).forEach(t -> {
-                    try {
-                        t.close();
-                    } catch (IOException ex) {
-                        closeException.compareAndSet(null, ex);
-                        LOGGER.info("Error closing nested tracker", ex);
-                    }
-                }
-        );
-        if (closeException.get() != null)
-            throw closeException.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static class LazyTracker implements Tracker {
 
         private volatile Tracker delegate;
+
         private Supplier<Tracker> delegateSupplier;
+
         private final Object lock;
 
         LazyTracker(Supplier<Tracker> delegateSupplier) {
@@ -167,11 +89,10 @@ class MultiTracker implements Tracker {
 
         @Override
         public TrackerRequestBuilder request(TorrentId torrentId) {
-            return getDelegate().request(torrentId);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private Tracker getDelegate() {
-
             if (delegate == null) {
                 synchronized (lock) {
                     if (delegate == null) {
@@ -184,23 +105,17 @@ class MultiTracker implements Tracker {
 
         @Override
         public void close() throws IOException {
-            synchronized (lock) {
-                if (null != delegate)
-                    delegate.close();
-                delegateSupplier = null;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return getDelegate().toString();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     @Override
     public String toString() {
-        return "MultiTracker{" +
-                "trackerTiers=" + trackerTiers +
-                '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

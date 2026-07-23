@@ -13,12 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package yourip.mock;
 
 import bt.data.StorageUnit;
 import bt.net.buffer.ByteBufferView;
-
 import java.io.IOException;
 import java.nio.ByteBuffer;
 
@@ -26,56 +24,56 @@ public class MockStorageUnit implements StorageUnit {
 
     @Override
     public int readBlock(ByteBuffer buffer, long offset) {
-        return 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void readBlockFully(ByteBuffer buffer, long offset) {
-        buffer.position(buffer.limit());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int readBlock(byte[] buffer, long offset) {
-        return 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int writeBlock(ByteBuffer buffer, long offset) {
-        return 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void writeBlockFully(ByteBuffer buffer, long offset) {
-        buffer.position(buffer.limit());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int writeBlock(ByteBufferView buffer, long offset) {
-        return 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void writeBlockFully(ByteBufferView buffer, long offset) {
-        buffer.position(buffer.limit());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int writeBlock(byte[] block, long offset) {
-        return 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long capacity() {
-        return 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long size() {
-        return 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() throws IOException {
-        // do nothing
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

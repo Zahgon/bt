@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package yourip.mock;
 
 import bt.module.ServiceModule;
@@ -24,6 +23,6 @@ public class MockModule implements Module {
 
     @Override
     public void configure(Binder binder) {
-        ServiceModule.extend(binder).addTrackerFactory(MockTrackerFactory.class, MockTrackerFactory.schema());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

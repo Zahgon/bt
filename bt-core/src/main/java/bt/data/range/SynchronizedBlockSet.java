@@ -13,11 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.data.range;
 
 import bt.data.BlockSet;
-
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
 
@@ -27,6 +25,7 @@ import java.util.concurrent.locks.ReentrantLock;
 public class SynchronizedBlockSet implements BlockSet {
 
     private final BlockSet delegate;
+
     private final Lock lock;
 
     /**
@@ -47,61 +46,41 @@ public class SynchronizedBlockSet implements BlockSet {
 
     @Override
     public int blockCount() {
-        return delegate.blockCount();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long length() {
-        return delegate.length();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long blockSize() {
-        return delegate.blockSize();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long lastBlockSize() {
-        return delegate.lastBlockSize();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isPresent(int blockIndex) {
-        lock.lock();
-        try {
-            return delegate.isPresent(blockIndex);
-        } finally {
-            lock.unlock();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isComplete() {
-        lock.lock();
-        try {
-            return delegate.isComplete();
-        } finally {
-            lock.unlock();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isEmpty() {
-        lock.lock();
-        try {
-            return delegate.isEmpty();
-        } finally {
-            lock.unlock();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void clear() {
-        lock.lock();
-        try {
-            delegate.clear();
-        } finally {
-            lock.unlock();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

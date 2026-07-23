@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.tracker.udp;
 
 import bt.metainfo.TorrentId;
@@ -27,7 +26,6 @@ import bt.tracker.TrackerResponse;
 import bt.tracker.udp.AnnounceRequest.EventType;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.IOException;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
@@ -48,11 +46,17 @@ class UdpTracker implements Tracker {
     private static final Logger LOGGER = LoggerFactory.getLogger(UdpTracker.class);
 
     private final IdentityService idService;
+
     private final TorrentRegistry torrentRegistry;
+
     private final int listeningPort;
+
     private final int numberOfPeersToRequestFromTracker;
+
     private final URL trackerUrl;
+
     private final UdpMessageWorker worker;
+
     private final Duration trackerTimeout;
 
     /**
@@ -60,13 +64,7 @@ class UdpTracker implements Tracker {
      *                   Must start with "udp://" pseudo-protocol.
      * @since 1.0
      */
-    public UdpTracker(IdentityService idService,
-                      TorrentRegistry torrentRegistry,
-                      InetAddress localAddress,
-                      int listeningPort,
-                      int numberOfPeersToRequestFromTracker,
-                      String trackerUrl,
-                      Duration trackerTimeout) {
+    public UdpTracker(IdentityService idService, TorrentRegistry torrentRegistry, InetAddress localAddress, int listeningPort, int numberOfPeersToRequestFromTracker, String trackerUrl, Duration trackerTimeout) {
         this.idService = idService;
         this.torrentRegistry = torrentRegistry;
         this.listeningPort = listeningPort;
@@ -83,7 +81,6 @@ class UdpTracker implements Tracker {
         }
         // workaround for java.net.MalformedURLException (unsupported protocol: udp)
         s = s.replace("udp://", "http://");
-
         try {
             return new URL(s);
         } catch (MalformedURLException e) {
@@ -110,58 +107,7 @@ class UdpTracker implements Tracker {
 
     @Override
     public TrackerRequestBuilder request(TorrentId torrentId) {
-        return new TrackerRequestBuilder(torrentId) {
-            @Override
-            public TrackerResponse start() {
-                return announceEvent(EventType.START);
-            }
-
-            @Override
-            public TrackerResponse stop() {
-                return announceEvent(EventType.STOP);
-            }
-
-            @Override
-            public TrackerResponse complete() {
-                return announceEvent(EventType.COMPLETE);
-            }
-
-            @Override
-            public TrackerResponse query() {
-                return announceEvent(EventType.QUERY);
-            }
-
-            private TrackerResponse announceEvent(EventType eventType) {
-                AnnounceRequest request = new AnnounceRequest();
-                request.setTorrentId(getTorrentId());
-                request.setPeerId(idService.getLocalPeerId());
-                request.setEventType(eventType);
-                request.setListeningPort((short) listeningPort);
-
-                // set the torrent state if we can.
-                torrentRegistry.getDescriptor(getTorrentId())
-                        .flatMap(TorrentDescriptor::getSessionState)
-                        .ifPresent(state -> {
-                            request.setDownloaded(state.getDownloaded());
-                            request.setUploaded(state.getUploaded());
-                            long left = state.getLeft();
-                            if (left != TorrentSessionState.UNKNOWN) {
-                                request.setLeft(left);
-                            }
-                        });
-                request.setNumwant(getNumWant() == null ? numberOfPeersToRequestFromTracker : getNumWant());
-
-                getRequestString(trackerUrl).ifPresent(request::setRequestString);
-                if (LOGGER.isDebugEnabled()) {
-                    LOGGER.debug("Executing tracker UDP request of type {}: {}", eventType.name(), request);
-                }
-                try {
-                    return worker.sendMessage(request, AnnounceResponseHandler.handler(), trackerTimeout);
-                } catch (Exception e) {
-                    return TrackerResponse.exceptional(e);
-                }
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Optional<String> getRequestString(URL url) {
@@ -174,13 +120,11 @@ class UdpTracker implements Tracker {
 
     @Override
     public String toString() {
-        return "UdpTracker{" +
-                "trackerUrl=" + trackerUrl +
-                '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() throws IOException {
-        this.worker.shutdown();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

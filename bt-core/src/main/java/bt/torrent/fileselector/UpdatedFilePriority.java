@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.torrent.fileselector;
 
 /**
@@ -21,8 +20,8 @@ package bt.torrent.fileselector;
  * enum because skipping or unskipping files in the middle of a download is not yet supported.
  */
 public enum UpdatedFilePriority {
-    NORMAL_PRIORITY(FilePriority.NORMAL_PRIORITY),
-    HIGH_PRIORITY(FilePriority.HIGH_PRIORITY);
+
+    NORMAL_PRIORITY(FilePriority.NORMAL_PRIORITY), HIGH_PRIORITY(FilePriority.HIGH_PRIORITY);
 
     private final FilePriority filePriority;
 
@@ -31,6 +30,6 @@ public enum UpdatedFilePriority {
     }
 
     public FilePriority toSelectionResult() {
-        return filePriority;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

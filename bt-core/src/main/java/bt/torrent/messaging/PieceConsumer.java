@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.torrent.messaging;
 
 import bt.data.Bitfield;
@@ -31,7 +30,6 @@ import bt.torrent.data.BlockWrite;
 import bt.torrent.data.DataWorker;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.util.Optional;
 import java.util.Queue;
 import java.util.concurrent.CompletableFuture;
@@ -48,17 +46,18 @@ public class PieceConsumer {
     private static final Logger LOGGER = LoggerFactory.getLogger(PieceConsumer.class);
 
     private final TorrentId torrentId;
+
     private final Bitfield bitfield;
+
     private final DataWorker dataWorker;
+
     private final IBufferedPieceRegistry bufferedPieceRegistry;
+
     private final EventSink eventSink;
+
     private final Queue<Integer> completedPieces;
 
-    public PieceConsumer(TorrentId torrentId,
-                         Bitfield bitfield,
-                         DataWorker dataWorker,
-                         IBufferedPieceRegistry bufferedPieceRegistry,
-                         EventSink eventSink) {
+    public PieceConsumer(TorrentId torrentId, Bitfield bitfield, DataWorker dataWorker, IBufferedPieceRegistry bufferedPieceRegistry, EventSink eventSink) {
         this.torrentId = torrentId;
         this.bitfield = bitfield;
         this.dataWorker = dataWorker;
@@ -69,64 +68,7 @@ public class PieceConsumer {
 
     @Consumes
     public void consume(Piece piece, MessageContext context) {
-        Peer peer = context.getPeer();
-        ConnectionState connectionState = context.getConnectionState();
-
-        // check that this block was requested in the first place
-        if (!checkBlockIsExpected(connectionState, piece)) {
-            if (LOGGER.isTraceEnabled()) {
-                LOGGER.trace("Discarding unexpected block {} from peer: {}", piece, peer);
-            }
-            disposeOfBlock(piece);
-            return;
-        }
-
-        // discard blocks for pieces that have already been verified
-        if (bitfield.isComplete(piece.getPieceIndex())) {
-            disposeOfBlock(piece);
-            if (LOGGER.isTraceEnabled()) {
-                LOGGER.trace(
-                        "Discarding received block because the chunk is already complete and/or verified: " +
-                        "piece index {" + piece.getPieceIndex() + "}, " +
-                        "offset {" + piece.getOffset() + "}, " +
-                        "length {" + piece.getLength() + "}");
-            }
-            return;
-        }
-
-        CompletableFuture<BlockWrite> future = addBlock(peer, connectionState, piece);
-        if (future == null) {
-            disposeOfBlock(piece);
-        } else {
-            future.whenComplete((block, error) -> {
-                if (error != null) {
-                    LOGGER.error("Failed to perform request to write block", error);
-                } else if (block.getError().isPresent()) {
-                    LOGGER.error("Failed to perform request to write block", block.getError().get());
-                }
-                if (block.isRejected()) {
-                    if (LOGGER.isTraceEnabled()) {
-                        LOGGER.trace("Request to write block could not be completed: " + piece);
-                    }
-                } else {
-                    Optional<CompletableFuture<Boolean>> verificationFuture = block.getVerificationFuture();
-                    if (verificationFuture.isPresent()) {
-                        verificationFuture.get().whenComplete((verified, error1) -> {
-                            if (error1 != null) {
-                                LOGGER.error("Failed to verify piece index {" + piece.getPieceIndex() + "}", error1);
-                            } else if (verified) {
-                                completedPieces.add(piece.getPieceIndex());
-                                eventSink.firePieceVerified(context.getTorrentId(), piece.getPieceIndex());
-                            } else {
-                                LOGGER.error("Failed to verify piece index {" + piece.getPieceIndex() + "}." +
-                                        " No error has been provided by I/O worker," +
-                                        " which means that the data itself might have been corrupted. Will re-download.");
-                            }
-                        });
-                    }
-                }
-            });
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void disposeOfBlock(Piece piece) {
@@ -141,11 +83,9 @@ public class PieceConsumer {
         return connectionState.getPendingRequests().remove(key);
     }
 
-    private /*nullable*/CompletableFuture<BlockWrite> addBlock(Peer peer, ConnectionState connectionState, Piece piece) {
-        int pieceIndex = piece.getPieceIndex(),
-                offset = piece.getOffset(),
-                blockLength = piece.getLength();
-
+    private /*nullable*/
+    CompletableFuture<BlockWrite> addBlock(Peer peer, ConnectionState connectionState, Piece piece) {
+        int pieceIndex = piece.getPieceIndex(), offset = piece.getOffset(), blockLength = piece.getLength();
         connectionState.incrementDownloaded(piece.getLength());
         if (connectionState.getCurrentAssignment().isPresent()) {
             Assignment assignment = connectionState.getCurrentAssignment().get();
@@ -153,26 +93,20 @@ public class PieceConsumer {
                 assignment.check();
             }
         }
-
         BufferedData buffer = bufferedPieceRegistry.getBufferedPiece(pieceIndex, offset);
         if (buffer == null) {
             if (LOGGER.isTraceEnabled()) {
-                LOGGER.trace("Buffered block has already been processed:" +
-                        " piece index (" + piece + "), offset (" + offset + ")");
+                LOGGER.trace("Buffered block has already been processed:" + " piece index (" + piece + "), offset (" + offset + ")");
             }
             return null;
         }
         CompletableFuture<BlockWrite> future = dataWorker.addBlock(torrentId, peer, pieceIndex, offset, buffer);
-        connectionState.getPendingWrites().put(
-                Mapper.mapper().buildKey(pieceIndex, offset, blockLength), future);
+        connectionState.getPendingWrites().put(Mapper.mapper().buildKey(pieceIndex, offset, blockLength), future);
         return future;
     }
 
     @Produces
     public void produce(Consumer<Message> messageConsumer) {
-        Integer completedPiece;
-        while ((completedPiece = completedPieces.poll()) != null) {
-            messageConsumer.accept(new Have(completedPiece));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

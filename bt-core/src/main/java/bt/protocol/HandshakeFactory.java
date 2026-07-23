@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.protocol;
 
 import bt.BtException;
@@ -23,14 +22,15 @@ import com.google.inject.Inject;
 import com.google.inject.Provider;
 
 /**
- *<p><b>Note that this class implements a service.
- * Hence, is not a part of the public API and is a subject to change.</b></p>
+ * <p><b>Note that this class implements a service.
+ *  Hence, is not a part of the public API and is a subject to change.</b></p>
  */
 public class HandshakeFactory implements IHandshakeFactory {
 
     private static final int HANDSHAKE_RESERVED_LENGTH = 8;
 
-    private Provider<IPeerRegistry> peerRegistry; // TODO: workaround for circular DI deps, maybe get rid of this completely?
+    // TODO: workaround for circular DI deps, maybe get rid of this completely?
+    private Provider<IPeerRegistry> peerRegistry;
 
     @Inject
     public HandshakeFactory(Provider<IPeerRegistry> peerRegistry) {
@@ -39,11 +39,6 @@ public class HandshakeFactory implements IHandshakeFactory {
 
     @Override
     public Handshake createHandshake(TorrentId torrentId) {
-        try {
-            return new Handshake(new byte[HANDSHAKE_RESERVED_LENGTH], torrentId,
-                    peerRegistry.get().getLocalPeer().getPeerId().orElseThrow(() -> new BtException("Local peer is missing ID")));
-        } catch (InvalidMessageException e) {
-            throw new BtException("Failed to create handshake", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.torrent.messaging;
 
 import bt.data.LocalBitfield;
@@ -23,57 +22,60 @@ import bt.torrent.BitfieldBasedStatistics;
 import bt.torrent.selector.ShuffleUtils;
 import bt.torrent.selector.ValidatingSelector;
 import com.google.common.base.MoreObjects;
-
 import java.time.Duration;
 import java.util.ArrayDeque;
 import java.util.BitSet;
 import java.util.Queue;
 
 class Assignment {
+
     private final int maxSimultaneouslyAssignedPieces;
 
-    enum Status {ACTIVE, TIMEOUT}
+    enum Status {
 
-    ;
+        ACTIVE, TIMEOUT
+    }
 
     private final LocalBitfield localBitfield;
+
     private final ConnectionKey connectionKey;
+
     private final ValidatingSelector selector;
+
     private final BitfieldBasedStatistics pieceStatistics;
+
     private final Assignments assignments;
 
     private final Queue<Integer> pieces;
+
     private ConnectionState connectionState;
 
     private final Duration limit;
 
     private long started;
+
     private long checked;
 
     private boolean aborted;
 
-    Assignment(ConnectionKey connectionKey, int maxSimultaneouslyAssignedPieces, Duration limit,
-               ValidatingSelector selector, LocalBitfield localBitfield,
-               BitfieldBasedStatistics pieceStatistics, Assignments assignments) {
+    Assignment(ConnectionKey connectionKey, int maxSimultaneouslyAssignedPieces, Duration limit, ValidatingSelector selector, LocalBitfield localBitfield, BitfieldBasedStatistics pieceStatistics, Assignments assignments) {
         this.localBitfield = localBitfield;
         this.connectionKey = connectionKey;
         this.selector = selector;
         this.pieceStatistics = pieceStatistics;
         this.assignments = assignments;
-
         this.maxSimultaneouslyAssignedPieces = maxSimultaneouslyAssignedPieces;
         this.limit = limit;
         this.pieces = new ArrayDeque<>();
-
         claimPiecesIfNeeded();
     }
 
     ConnectionKey getConnectionKey() {
-        return connectionKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     Queue<Integer> getPieces() {
-        return pieces;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void claimPiecesIfNeeded() {
@@ -81,18 +83,15 @@ class Assignment {
             final int numPiecesToAdd = maxSimultaneouslyAssignedPieces - pieces.size();
             PeerBitfield peerBitfield = pieceStatistics.getPeerBitfield(connectionKey).get();
             if (!assignments.isEndgame()) {
-                BitSet relevantPieces = peerBitfield.getBitmask(); //returns a copy
+                //returns a copy
+                BitSet relevantPieces = peerBitfield.getBitmask();
                 localBitfield.removeVerifiedPiecesFromBitset(relevantPieces);
-                selector.getNextPieces(peerBitfield, pieceStatistics)
-                        .filter(pieceIndex -> assignments.claim(pieceIndex))
-                        .limit(numPiecesToAdd)
-                        .forEach(pieceIndex -> pieces.add(pieceIndex));
+                selector.getNextPieces(peerBitfield, pieceStatistics).filter(pieceIndex -> assignments.claim(pieceIndex)).limit(numPiecesToAdd).forEach(pieceIndex -> pieces.add(pieceIndex));
             } else {
                 // randomize order of pieces to keep the number of pieces
                 // requested from different peers at the same time to a minimum
                 int[] requiredPieces = selector.getNextPieces(peerBitfield, pieceStatistics).toArray();
                 ShuffleUtils.shuffle(requiredPieces);
-
                 for (int i = 0; i < Math.min(numPiecesToAdd, requiredPieces.length); i++) {
                     int pieceIndex = requiredPieces[i];
                     if (peerBitfield.isVerified(pieceIndex) && assignments.claim(pieceIndex)) {
@@ -104,59 +103,31 @@ class Assignment {
     }
 
     boolean isAssigned(int pieceIndex) {
-        return pieces.contains(pieceIndex);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     Status getStatus() {
-        if (started > 0) {
-            long duration = System.currentTimeMillis() - checked;
-            if (duration > limit.toMillis()) {
-                return Status.TIMEOUT;
-            }
-        }
-        return Status.ACTIVE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void start(ConnectionState connectionState) {
-        if (this.connectionState != null) {
-            throw new IllegalStateException("Assignment is already started");
-        }
-        if (aborted) {
-            throw new IllegalStateException("Assignment is aborted");
-        }
-        this.connectionState = connectionState;
-        connectionState.setCurrentAssignment(this);
-        started = System.currentTimeMillis();
-        checked = started;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void check() {
-        checked = System.currentTimeMillis();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void finish(Integer pieceIndex) {
-        if (pieces.remove(pieceIndex)) {
-            assignments.finish(pieceIndex);
-            claimPiecesIfNeeded();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void abort() {
-        aborted = true;
-        if (connectionState != null) {
-            connectionState.removeAssignment();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return MoreObjects.toStringHelper(this)
-                .add("connectionKey", connectionKey)
-                .add("pieces", pieces)
-                .add("limit", limit)
-                .add("started", started)
-                .add("checked", checked)
-                .add("aborted", aborted)
-                .toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.tracker;
 
 import java.util.Collections;
@@ -28,6 +27,7 @@ import java.util.List;
 public class AnnounceKey {
 
     private final String trackerUrl;
+
     private final List<List<String>> trackerUrls;
 
     /**
@@ -53,57 +53,30 @@ public class AnnounceKey {
         this.trackerUrls = Collections.unmodifiableList(trackerUrls);
     }
 
-    /**
-     * @return true if this announce key supports multi-trackers
-     * @since 1.0
-     */
     public boolean isMultiKey() {
-        return trackerUrls != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return Tracker URL if {@link #isMultiKey()} is false, null otherwise
-     * @since 1.0
-     */
     public String getTrackerUrl() {
-        return trackerUrl;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return List of Tracker tiers if {@link #isMultiKey()} is true, null otherwise
-     * @since 1.0
-     */
     public List<List<String>> getTrackerUrls() {
-        return trackerUrls;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        if (isMultiKey()) {
-            return trackerUrls.toString();
-        } else {
-            return trackerUrl;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return isMultiKey()? trackerUrls.hashCode() : trackerUrl.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-
-        if (this == o) {
-            return true;
-        }
-
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-
-        AnnounceKey that = (AnnounceKey) o;
-
-        return isMultiKey()? trackerUrls.equals(that.trackerUrls) : trackerUrl.equals(that.trackerUrl);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

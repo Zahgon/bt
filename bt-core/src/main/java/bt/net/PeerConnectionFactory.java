@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.net;
 
 import bt.event.EventSource;
@@ -34,7 +33,6 @@ import bt.runtime.Config;
 import bt.torrent.TorrentRegistry;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.IOException;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
@@ -47,6 +45,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 public class PeerConnectionFactory implements IPeerConnectionFactory {
+
     private static final Logger LOGGER = LoggerFactory.getLogger(PeerConnectionFactory.class);
 
     private static final Duration socketTimeout = Duration.ofSeconds(30);
@@ -54,25 +53,22 @@ public class PeerConnectionFactory implements IPeerConnectionFactory {
     private MessageHandler<Message> protocol;
 
     private Selector selector;
+
     private IConnectionHandlerFactory connectionHandlerFactory;
+
     private IChannelPipelineFactory channelPipelineFactory;
+
     private IBufferManager bufferManager;
+
     private MSEHandshakeProcessor cryptoHandshakeProcessor;
+
     private DataReceiver dataReceiver;
+
     private EventSource eventSource;
 
     private InetSocketAddress localOutgoingSocketAddress;
 
-    public PeerConnectionFactory(Selector selector,
-                                 IConnectionHandlerFactory connectionHandlerFactory,
-                                 IChannelPipelineFactory channelPipelineFactory,
-                                 MessageHandler<Message> protocol,
-                                 TorrentRegistry torrentRegistry,
-                                 IBufferManager bufferManager,
-                                 DataReceiver dataReceiver,
-                                 EventSource eventSource,
-                                 Config config) {
-
+    public PeerConnectionFactory(Selector selector, IConnectionHandlerFactory connectionHandlerFactory, IChannelPipelineFactory channelPipelineFactory, MessageHandler<Message> protocol, TorrentRegistry torrentRegistry, IBufferManager bufferManager, DataReceiver dataReceiver, EventSource eventSource, Config config) {
         this.protocol = protocol;
         this.selector = selector;
         this.connectionHandlerFactory = connectionHandlerFactory;
@@ -86,24 +82,7 @@ public class PeerConnectionFactory implements IPeerConnectionFactory {
 
     @Override
     public ConnectionResult createOutgoingConnection(Peer peer, TorrentId torrentId) {
-        Objects.requireNonNull(peer);
-        Objects.requireNonNull(torrentId);
-
-        InetAddress inetAddress = peer.getInetAddress();
-        int port = peer.getPort();
-
-        SocketChannel channel;
-        try {
-            channel = getChannel(inetAddress, port);
-        } catch (IOException e) {
-            if (LOGGER.isDebugEnabled()) {
-                LOGGER.debug("Failed to establish connection with peer: {}. Reason: {} ({})",
-                        peer, e.getClass().getName(), e.getMessage());
-            }
-            return ConnectionResult.failure("I/O error", e);
-        }
-
-        return createConnection(peer, torrentId, channel, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private SocketChannel getChannel(InetAddress inetAddress, int port) throws IOException {
@@ -118,7 +97,7 @@ public class PeerConnectionFactory implements IPeerConnectionFactory {
 
     @Override
     public ConnectionResult createIncomingConnection(Peer peer, SocketChannel channel) {
-        return createConnection(peer, null, channel, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private ConnectionResult createConnection(Peer peer, TorrentId torrentId, SocketChannel channel, boolean incoming) {
@@ -131,8 +110,7 @@ public class PeerConnectionFactory implements IPeerConnectionFactory {
                 if (LOGGER.isTraceEnabled()) {
                     LOGGER.trace("Failed to establish connection with peer {}", peer, e);
                 } else {
-                    LOGGER.debug("Failed to establish connection with peer: {}. Reason: {} ({})",
-                            peer, e.getClass().getName(), e.getMessage());
+                    LOGGER.debug("Failed to establish connection with peer: {}. Reason: {} ({})", peer, e.getClass().getName(), e.getMessage());
                 }
             }
             closeQuietly(channel);
@@ -142,21 +120,12 @@ public class PeerConnectionFactory implements IPeerConnectionFactory {
         }
     }
 
-    private ConnectionResult _createConnection(
-            Peer peer,
-            TorrentId torrentId,
-            SocketChannel channel,
-            boolean incoming,
-            BorrowedBuffer<ByteBuffer> in,
-            BorrowedBuffer<ByteBuffer> out) throws IOException {
-
+    private ConnectionResult _createConnection(Peer peer, TorrentId torrentId, SocketChannel channel, boolean incoming, BorrowedBuffer<ByteBuffer> in, BorrowedBuffer<ByteBuffer> out) throws IOException {
         // sanity check
         if (!incoming && torrentId == null) {
             throw new IllegalStateException("Requested outgoing connection without torrent ID. Peer: " + peer);
         }
-
         channel.configureBlocking(false);
-
         ByteBuffer inBuffer = in.lockAndGet();
         ByteBuffer outBuffer = out.lockAndGet();
         Optional<MSECipher> cipherOptional;
@@ -170,11 +139,9 @@ public class PeerConnectionFactory implements IPeerConnectionFactory {
             in.unlock();
             out.unlock();
         }
-
         ChannelPipeline pipeline = createPipeline(peer, channel, in, out, cipherOptional);
         ChannelHandler channelHandler = new SocketChannelHandler(channel, in, out, pipeline::bindHandler, dataReceiver);
         channelHandler.register();
-
         int remotePort = ((InetSocketAddress) channel.getRemoteAddress()).getPort();
         PeerConnection connection = new SocketPeerConnection(peer, remotePort, channelHandler);
         ConnectionHandler connectionHandler;
@@ -198,24 +165,16 @@ public class PeerConnectionFactory implements IPeerConnectionFactory {
         eventSource.onTorrentStopped(torrentId, event -> channelHandler.deactivate());
     }
 
-    private ChannelPipeline createPipeline(
-            Peer peer,
-            ByteChannel channel,
-            BorrowedBuffer<ByteBuffer> in,
-            BorrowedBuffer<ByteBuffer> out,
-            Optional<MSECipher> cipherOptional) {
-
+    private ChannelPipeline createPipeline(Peer peer, ByteChannel channel, BorrowedBuffer<ByteBuffer> in, BorrowedBuffer<ByteBuffer> out, Optional<MSECipher> cipherOptional) {
         ChannelPipelineBuilder builder = channelPipelineFactory.buildPipeline(peer);
         builder.channel(channel);
         builder.protocol(protocol);
         builder.inboundBuffer(in);
         builder.outboundBuffer(out);
-
         cipherOptional.ifPresent(cipher -> {
             builder.decoders(new CipherBufferMutator(cipher.getDecryptionCipher()));
             builder.encoders(new CipherBufferMutator(cipher.getEncryptionCipher()));
         });
-
         return builder.build();
     }
 
@@ -224,13 +183,11 @@ public class PeerConnectionFactory implements IPeerConnectionFactory {
         int remotePort = newConnection.getRemotePort();
         if (success) {
             if (LOGGER.isDebugEnabled()) {
-                LOGGER.debug("Successfully initialized newly established connection to peer: {}:{}, handshake handler: {}",
-                        newConnection.getRemotePeer().getInetAddress(), remotePort, connectionHandler.getClass().getName());
+                LOGGER.debug("Successfully initialized newly established connection to peer: {}:{}, handshake handler: {}", newConnection.getRemotePeer().getInetAddress(), remotePort, connectionHandler.getClass().getName());
             }
         } else {
             if (LOGGER.isDebugEnabled()) {
-                LOGGER.debug("Failed to initialize newly established connection to peer: {}:{}, handshake handler: {}",
-                        newConnection.getRemotePeer().getInetAddress(), remotePort, connectionHandler.getClass().getName());
+                LOGGER.debug("Failed to initialize newly established connection to peer: {}:{}, handshake handler: {}", newConnection.getRemotePeer().getInetAddress(), remotePort, connectionHandler.getClass().getName());
             }
         }
         return success;
@@ -243,8 +200,7 @@ public class PeerConnectionFactory implements IPeerConnectionFactory {
             } catch (IOException e1) {
                 try {
                     if (LOGGER.isDebugEnabled()) {
-                        LOGGER.debug("Failed to close outgoing channel: {}. Reason: {} ({})",
-                                channel.getRemoteAddress(), e1.getClass().getName(), e1.getMessage());
+                        LOGGER.debug("Failed to close outgoing channel: {}. Reason: {} ({})", channel.getRemoteAddress(), e1.getClass().getName(), e1.getMessage());
                     }
                 } catch (IOException e2) {
                     // ignore

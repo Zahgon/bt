@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.processor;
 
 import org.slf4j.Logger;
@@ -26,6 +25,7 @@ import org.slf4j.LoggerFactory;
  * @since 1.5
  */
 public abstract class TerminateOnErrorProcessingStage<C extends ProcessingContext> extends RoutingProcessingStage<C> {
+
     private static final Logger LOGGER = LoggerFactory.getLogger(TerminateOnErrorProcessingStage.class);
 
     public TerminateOnErrorProcessingStage(ProcessingStage<C> next) {
@@ -34,18 +34,7 @@ public abstract class TerminateOnErrorProcessingStage<C extends ProcessingContex
 
     @Override
     protected final ProcessingStage<C> doExecute(C context, ProcessingStage<C> next) {
-        try {
-            doExecute(context);
-        } catch (InterruptedException e) {
-            // when we stop the client, we get an interrupted exception. This is expected and should be logged on the
-            // debug level
-            LOGGER.debug("Thread was interrupted. will finalize context and terminate...", e);
-            next = null;
-        } catch (Exception e) {
-            LOGGER.error("Unexpected error during processing, will finalize context and terminate...", e);
-            next = null; // terminate processing chain
-        }
-        return next;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

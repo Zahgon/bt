@@ -13,11 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.net.pipeline;
 
 import bt.net.buffer.BufferedData;
-
 import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
@@ -33,21 +31,15 @@ public class BufferedPieceRegistry implements IBufferedPieceRegistry {
 
     @Override
     public boolean addBufferedPiece(int pieceIndex, int offset, BufferedData buffer) {
-        if (pieceIndex < 0) {
-            throw new IllegalArgumentException("Illegal piece index: " + pieceIndex);
-        }
-        Objects.requireNonNull(buffer);
-
-        BufferedData existing = bufferMap.putIfAbsent(zip(pieceIndex, offset), buffer);
-        return (existing == null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public BufferedData getBufferedPiece(int pieceIndex, int offset) {
-        return bufferMap.remove(zip(pieceIndex, offset));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static long zip(int pieceIndex, int offset) {
-        return (((long)pieceIndex) << 32) + offset;
+        return (((long) pieceIndex) << 32) + offset;
     }
 }

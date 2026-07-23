@@ -13,14 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package yourip;
 
 import bt.bencoding.model.BEObject;
 import bt.bencoding.types.BEMap;
 import bt.bencoding.types.BEString;
 import bt.protocol.extended.ExtendedMessage;
-
 import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
@@ -29,14 +27,15 @@ import java.util.HashMap;
 public class YourIP extends ExtendedMessage {
 
     private static final String id = "yourip";
+
     private static final String addressField = "address";
 
     public static String id() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String addressField() {
-        return addressField;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private final String address;
@@ -46,13 +45,10 @@ public class YourIP extends ExtendedMessage {
     }
 
     public String getAddress() {
-        return address;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void writeTo(OutputStream out) throws IOException {
-        BEMap message = new BEMap(new HashMap<String, BEObject<?>>() {{
-            put(addressField, new BEString(address.getBytes(StandardCharsets.UTF_8)));
-        }});
-        message.writeTo(out);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

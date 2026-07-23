@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.processor.magnet;
 
 import bt.event.EventSink;
@@ -33,7 +32,6 @@ import bt.torrent.TorrentRegistry;
 import bt.torrent.messaging.BitfieldCollectingConsumer;
 import bt.torrent.messaging.MetadataConsumer;
 import bt.tracker.AnnounceKey;
-
 import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
@@ -41,17 +39,16 @@ import java.util.Optional;
 public class FetchMetadataStage extends TerminateOnErrorProcessingStage<MagnetContext> {
 
     private IMetadataService metadataService;
+
     private TorrentRegistry torrentRegistry;
+
     private IPeerRegistry peerRegistry;
+
     private EventSink eventSink;
+
     private Config config;
 
-    public FetchMetadataStage(ProcessingStage<MagnetContext> next,
-                              IMetadataService metadataService,
-                              TorrentRegistry torrentRegistry,
-                              IPeerRegistry peerRegistry,
-                              EventSink eventSink,
-                              Config config) {
+    public FetchMetadataStage(ProcessingStage<MagnetContext> next, IMetadataService metadataService, TorrentRegistry torrentRegistry, IPeerRegistry peerRegistry, EventSink eventSink, Config config) {
         super(next);
         this.metadataService = metadataService;
         this.torrentRegistry = torrentRegistry;
@@ -62,103 +59,71 @@ public class FetchMetadataStage extends TerminateOnErrorProcessingStage<MagnetCo
 
     @Override
     protected void doExecute(MagnetContext context) {
-        TorrentId torrentId = context.getMagnetUri().getTorrentId();
-
-        MetadataConsumer metadataConsumer = new MetadataConsumer(metadataService, torrentId, config);
-        context.getRouter().registerMessagingAgent(metadataConsumer);
-
-        // need to also receive Bitfields and Haves (without validation for the number of pieces...)
-        BitfieldCollectingConsumer bitfieldConsumer = new BitfieldCollectingConsumer();
-        context.getRouter().registerMessagingAgent(bitfieldConsumer);
-
-        getDescriptor(torrentId).start();
-
-        context.getMagnetUri().getPeerAddresses().forEach(peerAddress -> {
-            peerRegistry.addPeer(torrentId, InetPeer.build(peerAddress));
-        });
-
-        context.getMagnetUri().getTrackerUrls().forEach(trackerUrl -> {
-            // TODO: should we use a single multi-key instead, containing all trackers from the magnet link?
-            peerRegistry.addPeerSource(torrentId, new AnnounceKey(trackerUrl));
-        });
-        // TODO: do we need a tracker announce for magnet-based torrents?
-//        TrackerAnnouncer announcer = new TrackerAnnouncer(trackerService, torrentId, null);
-//        announcer.start();
-
-        Torrent torrent = metadataConsumer.waitForTorrent();
-        torrent = amendTorrent(torrent, context.getMagnetUri().getDisplayName());
-
-        context.setTorrent(torrent);
-        eventSink.fireMetadataAvailable(torrentId, torrent);
-
-        context.setBitfieldConsumer(bitfieldConsumer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private TorrentDescriptor getDescriptor(TorrentId torrentId) {
-        return torrentRegistry.getDescriptor(torrentId)
-                .orElseThrow(() -> new IllegalStateException("No descriptor present for torrent ID: " + torrentId));
+        return torrentRegistry.getDescriptor(torrentId).orElseThrow(() -> new IllegalStateException("No descriptor present for torrent ID: " + torrentId));
     }
 
     private Torrent amendTorrent(Torrent delegate, Optional<String> displayName) {
         Torrent torrent;
-
         if (displayName.isPresent()) {
             torrent = new Torrent() {
+
                 @Override
                 public TorrentSource getSource() {
-                    return delegate.getSource();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public Optional<AnnounceKey> getAnnounceKey() {
-                    return Optional.empty();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public TorrentId getTorrentId() {
-                    return delegate.getTorrentId();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public String getName() {
-                    // prefer name from the info dictionary
-                    String name = delegate.getName();
-                    return (name == null) ? displayName.orElse(null) : name;
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public long getChunkSize() {
-                    return delegate.getChunkSize();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public Iterable<byte[]> getChunkHashes() {
-                    return delegate.getChunkHashes();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public long getSize() {
-                    return delegate.getSize();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public List<TorrentFile> getFiles() {
-                    return delegate.getFiles();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public boolean isPrivate() {
-                    return delegate.isPrivate();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public Optional<Instant> getCreationDate() {
-                    return delegate.getCreationDate();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 @Override
                 public Optional<String> getCreatedBy() {
-                    return delegate.getCreatedBy();
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             };
         } else {
@@ -169,6 +134,6 @@ public class FetchMetadataStage extends TerminateOnErrorProcessingStage<MagnetCo
 
     @Override
     public ProcessingEvent after() {
-        return ProcessingEvent.TORRENT_FETCHED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

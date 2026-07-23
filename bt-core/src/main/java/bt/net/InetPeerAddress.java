@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.net;
 
 import java.net.InetAddress;
@@ -29,10 +28,13 @@ import java.util.Objects;
 public class InetPeerAddress {
 
     private final String hostname;
+
     private final int port;
+
     private final int hashCode;
 
     private volatile InetAddress address;
+
     private final Object lock;
 
     /**
@@ -45,47 +47,25 @@ public class InetPeerAddress {
         this.lock = new Object();
     }
 
-    /**
-     * @since 1.9
-     */
     public InetAddress getAddress() {
-        if (address == null) {
-            synchronized (lock) {
-                if (address == null) {
-                    try {
-                        address = InetAddress.getByName(hostname);
-                    } catch (UnknownHostException e) {
-                        throw new RuntimeException(e);
-                    }
-                }
-            }
-        }
-        return address;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getHostname() {
-        return hostname;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getPort() {
-        return port;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object object) {
-        if (this == object) {
-            return true;
-        }
-        if (object == null || !getClass().equals(object.getClass())) {
-            return false;
-        }
-
-        InetPeerAddress that = (InetPeerAddress) object;
-        return port == that.port && hostname.equals(that.hostname);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return hashCode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

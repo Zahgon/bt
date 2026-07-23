@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.bencoding.model;
 
 import java.util.function.Function;
@@ -28,17 +27,7 @@ public interface BEObjectModelBuilder<T> extends Function<Object, BEObjectModel>
 
     @Override
     default BEObjectModel apply(Object o) {
-
-        if (o == null) {
-            throw new NullPointerException("Missing source object -- null");
-        }
-        if (!getSourceType().isAssignableFrom(o.getClass())) {
-            throw new IllegalStateException("Unexpected source type: " + o.getClass().getName());
-        }
-
-        @SuppressWarnings("unchecked")
-        T t = (T) o;
-        return buildModel(t);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

@@ -13,11 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.net.crypto;
 
 import bt.net.BigIntegers;
-
 import java.math.BigInteger;
 import java.nio.ByteBuffer;
 import java.security.KeyPair;
@@ -28,17 +26,14 @@ import java.security.SecureRandom;
 class MSEKeyPairGenerator {
 
     // 768-bit prime
-    private static final BigInteger P = new BigInteger(
-                                    "FFFFFFFFFFFFFFFFC90FDAA22168C234C4C6628B80DC1CD1" +
-                                    "29024E088A67CC74020BBEA63B139B22514A08798E3404DD" +
-                                    "EF9519B3CD3A431B302B0A6DF25F14374FE1356D6D51C245" +
-                                    "E485B576625E7EC6F44C42E9A63A36210000000000090563", 16);
+    private static final BigInteger P = new BigInteger("FFFFFFFFFFFFFFFFC90FDAA22168C234C4C6628B80DC1CD1" + "29024E088A67CC74020BBEA63B139B22514A08798E3404DD" + "EF9519B3CD3A431B302B0A6DF25F14374FE1356D6D51C245" + "E485B576625E7EC6F44C42E9A63A36210000000000090563", 16);
 
     private static final BigInteger G = BigInteger.valueOf(2);
 
     static final int PUBLIC_KEY_BYTES = 96;
 
     private final SecureRandom random;
+
     private final int privateKeySize;
 
     MSEKeyPairGenerator(int privateKeySize) {
@@ -50,26 +45,23 @@ class MSEKeyPairGenerator {
     }
 
     KeyPair generateKeyPair() {
-        MSEPrivateKey privateKey = new MSEPrivateKey(privateKeySize, random);
-        MSEPublicKey publicKey = privateKey.getPublicKey();
-        return new KeyPair(publicKey, privateKey);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     int getPublicKeySize() {
-        return PUBLIC_KEY_BYTES;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     BigInteger calculateSharedSecret(BigInteger publicKey, PrivateKey privateKey) {
-        if (privateKey instanceof MSEPrivateKey) {
-            return ((MSEPrivateKey) privateKey).calculateSharedSecret(new MSEPublicKey(publicKey));
-        }
-        throw new IllegalArgumentException("Unsupported key type: " + privateKey.getClass().getName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static class MSEPublicKey implements PublicKey {
 
         private final BigInteger value;
+
         private volatile byte[] encoded;
+
         private final Object lock;
 
         private MSEPublicKey(BigInteger value) {
@@ -78,36 +70,31 @@ class MSEKeyPairGenerator {
         }
 
         BigInteger getValue() {
-            return value;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String getAlgorithm() {
-            return "DH";
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String getFormat() {
-            return "MSE"; // does it qualify for a format?
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public byte[] getEncoded() {
-            if (encoded == null) {
-                synchronized (lock) {
-                    if (encoded == null) {
-                        encoded = BigIntegers.encodeUnsigned(value, PUBLIC_KEY_BYTES);
-                    }
-                }
-            }
-            return encoded;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     private static class MSEPrivateKey implements PrivateKey {
 
         private final BigInteger value;
+
         private volatile MSEPublicKey publicKey;
+
         private final Object lock;
 
         /**
@@ -128,33 +115,26 @@ class MSEKeyPairGenerator {
         }
 
         MSEPublicKey getPublicKey() {
-            if (publicKey == null) {
-                synchronized (lock) {
-                    if (publicKey == null) {
-                        publicKey = new MSEPublicKey(G.modPow(value, P));
-                    }
-                }
-            }
-            return publicKey;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         BigInteger calculateSharedSecret(MSEPublicKey publicKey) {
-            return publicKey.getValue().modPow(value, P);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String getAlgorithm() {
-            return "DH";
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String getFormat() {
-            return null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public byte[] getEncoded() {
-            return null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

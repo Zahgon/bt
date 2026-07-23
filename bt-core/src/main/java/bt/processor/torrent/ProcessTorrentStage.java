@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.processor.torrent;
 
 import bt.event.EventSink;
@@ -30,21 +29,21 @@ import bt.tracker.AnnounceKey;
 import bt.tracker.ITrackerService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.util.Optional;
 
 public class ProcessTorrentStage<C extends TorrentContext> extends TerminateOnErrorProcessingStage<C> {
+
     private static final Logger LOGGER = LoggerFactory.getLogger(ProcessTorrentStage.class);
+
     private TorrentRegistry torrentRegistry;
+
     private final IPeerRegistry peerRegistry;
+
     private ITrackerService trackerService;
+
     private EventSink eventSink;
 
-    public ProcessTorrentStage(ProcessingStage<C> next,
-                               TorrentRegistry torrentRegistry,
-                               IPeerRegistry peerRegistry,
-                               ITrackerService trackerService,
-                               EventSink eventSink) {
+    public ProcessTorrentStage(ProcessingStage<C> next, TorrentRegistry torrentRegistry, IPeerRegistry peerRegistry, ITrackerService trackerService, EventSink eventSink) {
         super(next);
         this.torrentRegistry = torrentRegistry;
         this.peerRegistry = peerRegistry;
@@ -54,23 +53,7 @@ public class ProcessTorrentStage<C extends TorrentContext> extends TerminateOnEr
 
     @Override
     protected void doExecute(C context) throws InterruptedException {
-        TorrentId torrentId = context.getTorrentId().get();
-        TorrentDescriptor descriptor = getDescriptor(torrentId);
-
-        Torrent torrent = context.getTorrent().get();
-        Optional<AnnounceKey> announceKey = torrent.getAnnounceKey();
-        if (announceKey.isPresent()) {
-            TrackerAnnouncer announcer = new TrackerAnnouncer(trackerService, torrent, announceKey.get(), context.getState().get());
-            context.setAnnouncer(announcer);
-        }
-
-        descriptor.start();
-
-        eventSink.fireTorrentStarted(torrentId);
-
-        peerRegistry.triggerPeerCollection(torrentId);
-        descriptor.getDataDescriptor().waitForAllPieces();
-        complete(context);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void complete(C context) {
@@ -83,16 +66,15 @@ public class ProcessTorrentStage<C extends TorrentContext> extends TerminateOnEr
     }
 
     protected void onCompleted(C context) {
-        context.getAnnouncer().ifPresent(TrackerAnnouncer::complete);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private TorrentDescriptor getDescriptor(TorrentId torrentId) {
-        return torrentRegistry.getDescriptor(torrentId)
-                .orElseThrow(() -> new IllegalStateException("No descriptor present for torrent ID: " + torrentId));
+        return torrentRegistry.getDescriptor(torrentId).orElseThrow(() -> new IllegalStateException("No descriptor present for torrent ID: " + torrentId));
     }
 
     @Override
     public ProcessingEvent after() {
-        return ProcessingEvent.DOWNLOAD_COMPLETE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

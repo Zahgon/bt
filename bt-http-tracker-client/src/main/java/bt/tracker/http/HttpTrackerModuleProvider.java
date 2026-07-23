@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.tracker.http;
 
 import bt.module.BtModuleProvider;
@@ -26,6 +25,6 @@ public class HttpTrackerModuleProvider implements BtModuleProvider {
 
     @Override
     public Module module() {
-        return new HttpTrackerModule();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

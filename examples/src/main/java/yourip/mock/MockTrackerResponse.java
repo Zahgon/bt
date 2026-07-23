@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package yourip.mock;
 
 import bt.net.Peer;
@@ -21,19 +20,20 @@ import bt.tracker.TrackerResponse;
 import yourip.Main;
 
 public class MockTrackerResponse extends TrackerResponse {
+
     private static final MockTrackerResponse instance = new MockTrackerResponse();
 
     public static MockTrackerResponse instance() {
-        return instance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isSuccess() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Iterable<Peer> getPeers() {
-        return Main.peers();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

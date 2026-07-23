@@ -13,12 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.event;
 
 import bt.metainfo.TorrentId;
 import bt.net.Peer;
-
 import java.util.Objects;
 
 /**
@@ -29,6 +27,7 @@ import java.util.Objects;
 public class PeerDiscoveredEvent extends BaseEvent implements TorrentEvent {
 
     private final TorrentId torrentId;
+
     private final Peer peer;
 
     protected PeerDiscoveredEvent(long id, long timestamp, TorrentId torrentId, Peer peer) {
@@ -39,19 +38,15 @@ public class PeerDiscoveredEvent extends BaseEvent implements TorrentEvent {
 
     @Override
     public TorrentId getTorrentId() {
-        return torrentId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @since 1.5
-     */
     public Peer getPeer() {
-        return peer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "[" + this.getClass().getSimpleName() + "] id {" + getId() + "}, timestamp {" + getTimestamp() +
-                "}, torrent {" + torrentId + "}, peer {" + peer + "}";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

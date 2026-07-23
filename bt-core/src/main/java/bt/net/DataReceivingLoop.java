@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.net;
 
 import bt.module.PeerConnectionSelector;
@@ -23,7 +22,6 @@ import bt.service.IRuntimeLifecycleBinder;
 import com.google.inject.Inject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.EOFException;
 import java.io.IOException;
 import java.nio.channels.ClosedSelectorException;
@@ -37,22 +35,21 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public class DataReceivingLoop implements Runnable, DataReceiver {
+
     private static final Logger LOGGER = LoggerFactory.getLogger(DataReceivingLoop.class);
 
     private static final int NO_OPS = 0;
 
     private final SharedSelector selector;
+
     private final ConcurrentMap<SelectableChannel, Integer> interestOpsUpdates;
 
     private volatile boolean shutdown;
 
     @Inject
-    public DataReceivingLoop(@PeerConnectionSelector SharedSelector selector,
-                             IRuntimeLifecycleBinder lifecycleBinder,
-                             Config config) {
+    public DataReceivingLoop(@PeerConnectionSelector SharedSelector selector, IRuntimeLifecycleBinder lifecycleBinder, Config config) {
         this.selector = selector;
         this.interestOpsUpdates = new ConcurrentHashMap<>();
-
         schedule(lifecycleBinder, config);
     }
 
@@ -71,26 +68,22 @@ public class DataReceivingLoop implements Runnable, DataReceiver {
 
     @Override
     public void registerChannel(SelectableChannel channel, ChannelHandlerContext context) {
-        // use atomic wakeup-and-register to prevent blocking of registration,
-        // if selection is resumed before call to register is performed
-        // (there is a race between the message receiving loop and current thread)
-        // TODO: move this to the main loop instead?
-        selector.wakeupAndRegister(channel, SelectionKey.OP_READ, context);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void unregisterChannel(SelectableChannel channel) {
-        selector.keyFor(channel).ifPresent(SelectionKey::cancel);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void activateChannel(SelectableChannel channel) {
-        updateInterestOps(channel, SelectionKey.OP_READ);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void deactivateChannel(SelectableChannel channel) {
-        updateInterestOps(channel, NO_OPS);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void updateInterestOps(SelectableChannel channel, int interestOps) {
@@ -99,58 +92,7 @@ public class DataReceivingLoop implements Runnable, DataReceiver {
 
     @Override
     public void run() {
-        while (!shutdown) {
-            if (!selector.isOpen()) {
-                LOGGER.info("Selector is closed, stopping...");
-                break;
-            }
-
-            try {
-                do {
-                    if (!interestOpsUpdates.isEmpty()) {
-                        processInterestOpsUpdates();
-                    }
-                } while (selector.select(1000) == 0);
-
-                while (!shutdown) {
-                    Iterator<SelectionKey> selectedKeys = selector.selectedKeys().iterator();
-                    while (selectedKeys.hasNext()) {
-                        try {
-                            // do not remove the key if it hasn't been processed,
-                            // we'll try again in the next loop iteration
-                            if (processKey(selectedKeys.next())) {
-                                selectedKeys.remove();
-                            }
-                        } catch (ClosedSelectorException e) {
-                            // selector has been closed, there's no point to continue processing
-                            throw e;
-                        } catch (EOFException e) {
-                            LOGGER.debug("Channel disconnected", e);
-                            selectedKeys.remove();
-                        } catch (Exception e) {
-                            LOGGER.error("Failed to process key", e);
-                            selectedKeys.remove();
-                        }
-                    }
-                    if (selector.selectedKeys().isEmpty()) {
-                        break;
-                    }
-                    Thread.sleep(1);
-                    if (!interestOpsUpdates.isEmpty()) {
-                        processInterestOpsUpdates();
-                    }
-                    selector.selectNow();
-                }
-            } catch (ClosedSelectorException e) {
-                LOGGER.info("Selector has been closed, will stop receiving messages...");
-                return;
-            } catch (IOException e) {
-                throw new RuntimeException("Unexpected I/O exception when selecting peer connections", e);
-            } catch (InterruptedException e) {
-                LOGGER.info("Terminating due to interrupt");
-                return;
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void processInterestOpsUpdates() {
@@ -160,8 +102,7 @@ public class DataReceivingLoop implements Runnable, DataReceiver {
             SelectableChannel channel = entry.getKey();
             int interestOps = entry.getValue();
             try {
-                selector.keyFor(entry.getKey())
-                        .ifPresent(key -> key.interestOps(interestOps));
+                selector.keyFor(entry.getKey()).ifPresent(key -> key.interestOps(interestOps));
             } catch (Exception e) {
                 LOGGER.error("Failed to set interest ops for channel " + channel + " to " + interestOps, e);
             } finally {
@@ -190,6 +131,6 @@ public class DataReceivingLoop implements Runnable, DataReceiver {
     }
 
     public void shutdown() {
-        shutdown = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

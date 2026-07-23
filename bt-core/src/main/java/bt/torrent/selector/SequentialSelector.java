@@ -13,11 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.torrent.selector;
 
 import bt.torrent.PieceStatistics;
-
 import java.util.BitSet;
 import java.util.stream.IntStream;
 
@@ -25,18 +23,15 @@ import java.util.stream.IntStream;
  * Selects pieces sequentially in the order of their availability.
  *
  * @since 1.1
- **/
+ */
 public class SequentialSelector implements PieceSelector {
 
-    /**
-     * @since 1.1
-     */
     public static SequentialSelector sequential() {
-        return new SequentialSelector();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IntStream getNextPieces(BitSet relevantChunks, PieceStatistics pieceStatistics) {
-        return relevantChunks.stream();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

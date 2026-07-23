@@ -13,11 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.net.buffer;
 
 import com.google.common.base.MoreObjects;
-
 import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.channels.FileChannel;
@@ -32,83 +30,76 @@ public class DelegatingByteBufferView implements ByteBufferView {
 
     @Override
     public int position() {
-        return delegate.position();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ByteBufferView position(int newPosition) {
-        delegate.position(newPosition);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int limit() {
-        return delegate.limit();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ByteBufferView limit(int newLimit) {
-        delegate.limit(newLimit);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int capacity() {
-        return delegate.capacity();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasRemaining() {
-        return delegate.hasRemaining();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int remaining() {
-        return delegate.remaining();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public byte get() {
-        return delegate.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public short getShort() {
-        return delegate.getShort();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getInt() {
-        return delegate.getInt();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ByteBufferView get(byte[] dst) {
-        delegate.get(dst);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void transferTo(ByteBuffer buffer) {
-        delegate.put(buffer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int transferTo(FileChannel fc, long offset) throws IOException {
-        return fc.write(delegate, offset);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ByteBufferView duplicate() {
-        return new DelegatingByteBufferView(delegate.duplicate());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return MoreObjects.toStringHelper(this)
-                .add("pos", delegate.position())
-                .add("lim", delegate.limit())
-                .add("cap", delegate.capacity())
-                .toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

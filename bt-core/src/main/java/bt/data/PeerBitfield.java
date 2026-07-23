@@ -13,16 +13,15 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.data;
 
 import bt.protocol.BitOrder;
 import bt.protocol.Protocols;
-
 import java.util.BitSet;
 import java.util.function.IntConsumer;
 
 public class PeerBitfield extends Bitfield {
+
     /**
      * Create an empty bitfield for a peer
      *
@@ -48,16 +47,12 @@ public class PeerBitfield extends Bitfield {
     private static BitSet createBitmask(byte[] bytes, BitOrder bitOrder, int piecesTotal) {
         int expectedBitmaskLength = getBitmaskLength(piecesTotal);
         if (bytes.length != expectedBitmaskLength) {
-            throw new IllegalArgumentException("Invalid bitfield: total (" + piecesTotal +
-                    "), bitmask length (" + bytes.length + "). Expected bitmask length: " + expectedBitmaskLength);
+            throw new IllegalArgumentException("Invalid bitfield: total (" + piecesTotal + "), bitmask length (" + bytes.length + "). Expected bitmask length: " + expectedBitmaskLength);
         }
-
         if (bitOrder == BitOrder.LITTLE_ENDIAN) {
             bytes = Protocols.reverseBits(bytes);
         }
-
         BitSet ret = BitSet.valueOf(bytes);
-
         // clear any extra bits set above the number of bits we need.
         if (ret.length() > piecesTotal) {
             ret.clear(piecesTotal, ret.length());
@@ -65,24 +60,11 @@ public class PeerBitfield extends Bitfield {
         return ret;
     }
 
-    /**
-     * Mark piece as complete and verified.
-     *
-     * @param pieceIndex Piece index (0-based)
-     * @see DataDescriptor#getChunkDescriptors()
-     * @since 1.10
-     */
     public boolean markPeerPieceVerified(int pieceIndex) {
-        return checkAndMarkVerified(pieceIndex);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
     public void forEachVerifiedPiece(IntConsumer consumer) {
-        lock.readLock().lock();
-        try {
-            this.bitmask.stream().forEach(consumer);
-        } finally {
-            lock.readLock().unlock();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

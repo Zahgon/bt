@@ -13,16 +13,13 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.protocol.handler;
 
 import bt.net.buffer.ByteBufferView;
 import bt.protocol.DecodingContext;
 import bt.protocol.EncodingContext;
 import bt.protocol.Piece;
-
 import java.nio.ByteBuffer;
-
 import static bt.protocol.Protocols.readInt;
 
 public final class PieceHandler extends UniqueMessageHandler<Piece> {
@@ -33,12 +30,12 @@ public final class PieceHandler extends UniqueMessageHandler<Piece> {
 
     @Override
     public int doDecode(DecodingContext context, ByteBufferView buffer) {
-        return decodePiece(context, buffer, buffer.remaining());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean doEncode(EncodingContext context, Piece message, ByteBuffer buffer) {
-        return writePiece(message, buffer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // piece: <len=0009+X><id=7><index><begin><block>
@@ -49,28 +46,21 @@ public final class PieceHandler extends UniqueMessageHandler<Piece> {
         if (buffer.remaining() < Integer.BYTES * 2 + length) {
             return false;
         }
-
         buffer.putInt(pieceIndex);
         buffer.putInt(offset);
-
         return message.writeBlockTo(buffer);
     }
 
     private static int decodePiece(DecodingContext context, ByteBufferView buffer, int length) {
-
         int consumed = 0;
-
         if (buffer.remaining() >= length) {
-
             int pieceIndex = readInt(buffer);
             int blockOffset = readInt(buffer);
             int blockLength = length - Integer.BYTES * 2;
             buffer.position(buffer.position() + blockLength);
-
             context.setMessage(new Piece(pieceIndex, blockOffset, blockLength));
             consumed = length;
         }
-
         return consumed;
     }
 }

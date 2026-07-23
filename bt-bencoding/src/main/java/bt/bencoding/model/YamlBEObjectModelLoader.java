@@ -13,11 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.bencoding.model;
 
 import org.yaml.snakeyaml.Yaml;
-
 import java.io.InputStream;
 import java.util.List;
 import java.util.Map;
@@ -45,19 +43,14 @@ public class YamlBEObjectModelLoader implements BEObjectModelLoader {
 
     @Override
     public BEObjectModel load(InputStream source) {
-        if (source == null) {
-            throw new NullPointerException("Missing source -- null");
-        }
-        return fromYaml(yaml.load(source));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("raw")
     private BEObjectModel fromYaml(Object yamlObject) {
-
         if (!List.class.isAssignableFrom(yamlObject.getClass())) {
             throw new IllegalArgumentException("Invalid model -- root document must be a list");
         }
-
         List entries = (List) yamlObject;
         for (Object entry : entries) {
             if (entry instanceof Map && ((Map) entry).containsKey(MODEL_DEFINITION_KEY)) {
@@ -68,7 +61,6 @@ public class YamlBEObjectModelLoader implements BEObjectModelLoader {
     }
 
     private BEObjectModel buildObjectModel(Object modelDefinition) {
-        return modelBuilderFactory.getOrCreateBuilder(modelDefinition.getClass())
-                .apply(modelDefinition);
+        return modelBuilderFactory.getOrCreateBuilder(modelDefinition.getClass()).apply(modelDefinition);
     }
 }

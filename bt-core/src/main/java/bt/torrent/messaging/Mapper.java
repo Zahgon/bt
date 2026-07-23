@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.torrent.messaging;
 
 import java.util.Arrays;
@@ -29,22 +28,18 @@ public class Mapper {
     private static final Mapper instance = new Mapper();
 
     public static Mapper mapper() {
-        return instance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private Mapper() {}
+    private Mapper() {
+    }
 
-    /**
-     * Create a unique key for a block request, cancel request or received piece.
-     *
-     * @since 1.0
-     */
     public Object buildKey(int pieceIndex, int offset, int length) {
-        return new Key(pieceIndex, offset, length);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static Optional<Key> decodeKey(Object object) {
-        return (object instanceof Key) ? Optional.of((Key) object) : Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static class Key {
@@ -52,37 +47,33 @@ public class Mapper {
         private final int[] key;
 
         Key(int pieceIndex, int offset, int length) {
-            this.key = new int[] {pieceIndex, offset, length};
+            this.key = new int[] { pieceIndex, offset, length };
         }
 
         int[] getKey() {
-            return key;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         int getPieceIndex() {
-            return key[0];
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         int getOffset() {
-            return key[1];
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         int getLength() {
-            return key[2];
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int hashCode() {
-            return Arrays.hashCode(key);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean equals(Object obj) {
-
-            if (obj == null || !Key.class.equals(obj.getClass())) {
-                return false;
-            }
-            return (obj == this) || Arrays.equals(key, ((Key) obj).getKey());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

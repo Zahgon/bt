@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package yourip.mock;
 
 import bt.data.Storage;
@@ -25,11 +24,11 @@ public class MockStorage implements Storage {
 
     @Override
     public StorageUnit getUnit(Torrent torrent, TorrentFile torrentFile) {
-        return new MockStorageUnit();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void flush() {
-        // do nothing
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -13,11 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.bencoding.serializers;
 
 import bt.bencoding.model.BEObject;
-
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -37,34 +35,25 @@ class Scanner {
     }
 
     <T extends BEObject> T readObject(BEObjectDecoder<T> builder) throws Exception {
-
-        source.resetContents();
-
-        int c;
-        while ((c = source.read()) != -1 && builder.accept(c))
-            ;
-        return builder.build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     int peek() {
-        return source.peek();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     byte[] getScannedContents() {
-        return source.getContents();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void close() {
-        try {
-            source.close();
-        } catch (IOException e) {
-            // do nothing
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static class MemoizingPushbackInputStream extends InputStream {
 
         private PushbackInputStream delegate;
+
         private ByteArrayOutputStream buf;
 
         MemoizingPushbackInputStream(InputStream delegate) {
@@ -74,32 +63,24 @@ class Scanner {
 
         @Override
         public int read() throws IOException {
-            int c = delegate.read();
-            buf.write(c);
-            return c;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public int peek() {
-            try {
-                int c = delegate.read();
-                delegate.unread(c);
-                return c;
-            } catch (IOException e) {
-                throw new RuntimeException("Unexpected I/O exception", e);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void resetContents() {
-            buf = new ByteArrayOutputStream();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public byte[] getContents() {
-            return buf.toByteArray();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void close() throws IOException {
-            delegate.close();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

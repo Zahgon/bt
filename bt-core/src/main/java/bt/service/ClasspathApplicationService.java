@@ -13,13 +13,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.service;
 
 import bt.BtException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URL;
@@ -30,15 +28,15 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Reads application version info from a manifest file,
- * located on the application's classpath.
+ *  Reads application version info from a manifest file,
+ *  located on the application's classpath.
  *
- * <p>It determines which manifest to read version from
- * by testing if 'Bundle-SymbolicName' attribute is present in the manifest
- * and if its' value starts with 'com.github.atomashpolskiy.bt'.</p>
+ *  <p>It determines which manifest to read version from
+ *  by testing if 'Bundle-SymbolicName' attribute is present in the manifest
+ *  and if its' value starts with 'com.github.atomashpolskiy.bt'.</p>
  *
- *<p><b>Note that this class implements a service.
- * Hence, is not a part of the public API and is a subject to change.</b></p>
+ * <p><b>Note that this class implements a service.
+ *  Hence, is not a part of the public API and is a subject to change.</b></p>
  */
 public class ClasspathApplicationService implements ApplicationService {
 
@@ -47,19 +45,18 @@ public class ClasspathApplicationService implements ApplicationService {
     private static final String MANIFEST_FILE = "META-INF/MANIFEST.MF";
 
     private static final String BUNDLE_NAME_PREFIX = "com.github.atomashpolskiy.bt";
+
     private static final String BUNDLE_NAME_KEY = "Bundle-SymbolicName";
 
     private final Version version;
 
     public ClasspathApplicationService() {
-
         Enumeration<URL> urls;
         try {
             urls = ClasspathApplicationService.class.getClassLoader().getResources(MANIFEST_FILE);
         } catch (IOException e) {
             throw new BtException("Failed to read application version", e);
         }
-
         Manifest manifest = null;
         while (urls.hasMoreElements()) {
             URL url = urls.nextElement();
@@ -86,7 +83,6 @@ public class ClasspathApplicationService implements ApplicationService {
                 }
             }
         }
-
         if (manifest == null) {
             LOGGER.warn("Failed to determine version from manifest file -- application may be configured incorrectly");
             version = new Version(0, 0, false);
@@ -99,13 +95,11 @@ public class ClasspathApplicationService implements ApplicationService {
     }
 
     private Version parseVersion(String versionStr) {
-
         Pattern pattern = Pattern.compile("^(\\d+)[.](\\d+).*");
         Matcher matcher = pattern.matcher(versionStr);
         if (!matcher.matches()) {
             throw new BtException("Invalid version: " + versionStr);
         }
-
         int major, minor;
         try {
             major = Integer.valueOf(matcher.group(1));
@@ -113,13 +107,12 @@ public class ClasspathApplicationService implements ApplicationService {
         } catch (NumberFormatException e) {
             throw new BtException("Invalid version: " + versionStr);
         }
-
         boolean snapshot = versionStr.endsWith("-SNAPSHOT");
         return new Version(major, minor, snapshot);
     }
 
     @Override
     public Version getVersion() {
-        return version;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

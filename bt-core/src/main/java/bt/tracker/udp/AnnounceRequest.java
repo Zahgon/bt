@@ -13,13 +13,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.tracker.udp;
 
 import bt.metainfo.TorrentId;
 import bt.net.PeerId;
 import bt.protocol.Protocols;
-
 import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
@@ -41,18 +39,26 @@ class AnnounceRequest extends UdpTrackerMessage {
         }
 
         public int code() {
-            return code;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     private TorrentId torrentId;
+
     private PeerId peerId;
+
     private long downloaded;
+
     private long left;
+
     private long uploaded;
+
     private int numwant;
+
     private EventType eventType;
+
     private short listeningPort;
+
     private String requestString;
 
     public AnnounceRequest() {
@@ -60,81 +66,48 @@ class AnnounceRequest extends UdpTrackerMessage {
     }
 
     public void setTorrentId(TorrentId torrentId) {
-        this.torrentId = torrentId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setPeerId(PeerId peerId) {
-        this.peerId = peerId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDownloaded(long downloaded) {
-        this.downloaded = downloaded;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setLeft(long left) {
-        this.left = left;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setUploaded(long uploaded) {
-        this.uploaded = uploaded;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setNumwant(int numwant) {
-        this.numwant = numwant;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setEventType(EventType eventType) {
-        this.eventType = eventType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setListeningPort(short listeningPort) {
-        this.listeningPort = listeningPort;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRequestString(String requestString) {
-        this.requestString = requestString;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void writeBodyTo(OutputStream out) throws IOException {
-        out.write(Objects.requireNonNull(torrentId).getBytes());
-        out.write(Objects.requireNonNull(peerId).getBytes());
-        out.write(Protocols.getLongBytes(downloaded));
-        out.write(Protocols.getLongBytes(left));
-        out.write(Protocols.getLongBytes(uploaded));
-        out.write(Protocols.getIntBytes(Objects.requireNonNull(eventType).code()));
-        out.write(Protocols.getIntBytes(0)); // local ip
-        out.write(Protocols.getIntBytes(0)); // secret key
-        out.write(Protocols.getIntBytes(numwant)); // numwant
-        out.write(Protocols.getShortBytes(listeningPort));
-
-        // extensions
-        if (requestString != null) {
-            out.write(0b0000000000000010);
-
-            byte[] bytes = requestString.getBytes(StandardCharsets.ISO_8859_1);
-            if (bytes.length > 255) {
-                bytes = Arrays.copyOfRange(bytes, 0, 255);
-            }
-            out.write(bytes.length);
-            out.write(bytes);
-        } else {
-            out.write(Protocols.getShortBytes(0));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "AnnounceRequest{" +
-                "id=" + getId() +
-                ", torrentId=" + torrentId +
-                ", peerId=" + peerId +
-                ", downloaded=" + downloaded +
-                ", left=" + left +
-                ", uploaded=" + uploaded +
-                ", eventType=" + eventType + (eventType == null ? "" : "(" + eventType.code + ")") +
-                ", listeningPort=" + listeningPort +
-                (requestString == null ? "" : ", requestString=" + requestString) +
-                '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

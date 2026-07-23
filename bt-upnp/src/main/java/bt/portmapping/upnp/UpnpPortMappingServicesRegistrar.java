@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.portmapping.upnp;
 
 import bt.service.IRuntimeLifecycleBinder;
@@ -23,10 +22,8 @@ import org.fourthline.cling.UpnpServiceConfiguration;
 import org.fourthline.cling.UpnpServiceImpl;
 import org.fourthline.cling.support.igd.PortMappingListener;
 import org.fourthline.cling.support.model.PortMapping;
-
 import javax.inject.Inject;
 import javax.inject.Singleton;
-
 import static bt.service.IRuntimeLifecycleBinder.LifecycleEvent.SHUTDOWN;
 
 /**
@@ -38,6 +35,7 @@ import static bt.service.IRuntimeLifecycleBinder.LifecycleEvent.SHUTDOWN;
 public class UpnpPortMappingServicesRegistrar {
 
     private final IRuntimeLifecycleBinder lifecycleBinder;
+
     private final UpnpServiceConfiguration upnpServiceConfiguration;
 
     @Inject
@@ -46,23 +44,11 @@ public class UpnpPortMappingServicesRegistrar {
         this.upnpServiceConfiguration = upnpServiceConfiguration;
     }
 
-    /**
-     * Creates corresponding UPNP serive for port mapping.
-     *
-     * @param portMapping desired port mapping;
-     */
     public void registerPortMapping(PortMapping portMapping) {
-        final UpnpService service = new UpnpServiceImpl(upnpServiceConfiguration, new PortMappingListener(portMapping));
-        service.getControlPoint().search();
-        bindShutdownHook(service);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void bindShutdownHook(UpnpService service) {
-        lifecycleBinder.addBinding(SHUTDOWN,
-                LifecycleBinding.bind(service::shutdown)
-                        .description("Disables port mapping on application shutdown.")
-                        .async()
-                        .build());
+        lifecycleBinder.addBinding(SHUTDOWN, LifecycleBinding.bind(service::shutdown).description("Disables port mapping on application shutdown.").async().build());
     }
-
 }

@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.dht;
 
 import bt.metainfo.TorrentId;
@@ -21,7 +20,6 @@ import bt.net.Peer;
 import bt.peer.ScheduledPeerSource;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.time.Duration;
 import java.util.concurrent.ExecutorService;
 import java.util.function.Consumer;
@@ -37,6 +35,7 @@ public class DHTPeerSource extends ScheduledPeerSource {
     private static final int MAX_PEERS_PER_COLLECTION = 50;
 
     private final TorrentId torrentId;
+
     private final DHTService dhtService;
 
     DHTPeerSource(TorrentId torrentId, DHTService dhtService, ExecutorService executor) {
@@ -47,15 +46,6 @@ public class DHTPeerSource extends ScheduledPeerSource {
 
     @Override
     protected void collectPeers(Consumer<Peer> peerConsumer) {
-        Stream<Peer> peerStream = dhtService.getPeers(torrentId).limit(MAX_PEERS_PER_COLLECTION);
-        peerStream.forEach(peer -> {
-            peerConsumer.accept(peer);
-            if (LOGGER.isTraceEnabled()) {
-                LOGGER.trace(String.format("Collected new peer (torrent ID: %s, peer: %s)", torrentId, peer));
-            }
-        });
-        if (LOGGER.isTraceEnabled()) {
-            LOGGER.info("Peer collection finished for torrent ID: " + torrentId);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

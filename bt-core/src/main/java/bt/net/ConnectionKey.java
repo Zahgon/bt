@@ -13,17 +13,18 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.net;
 
 import bt.metainfo.TorrentId;
 import com.google.common.base.MoreObjects;
-
 import java.util.Objects;
 
 public class ConnectionKey {
+
     private final Peer peer;
+
     private final int remotePort;
+
     private final TorrentId torrentId;
 
     public ConnectionKey(Peer peer, int remotePort, TorrentId torrentId) {
@@ -35,47 +36,29 @@ public class ConnectionKey {
     }
 
     public Peer getPeer() {
-        return peer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getRemotePort() {
-        return remotePort;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TorrentId getTorrentId() {
-        return torrentId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || getClass() != obj.getClass()) {
-            return false;
-        }
-        ConnectionKey that = (ConnectionKey) obj;
-        // must not use peer's port, because it can be updated
-        return peer.getInetAddress().equals(that.peer.getInetAddress())
-                && remotePort == that.remotePort
-                && torrentId.equals(that.torrentId);
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int result = peer.getInetAddress().hashCode();
-        result = 31 * result + remotePort;
-        result = 31 * result + torrentId.hashCode();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return MoreObjects.toStringHelper(this)
-                .add("peer", peer)
-                .add("remotePort", remotePort)
-                .add("torrentId", torrentId)
-                .toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

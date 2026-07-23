@@ -13,11 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.data.range;
 
 import bt.net.buffer.ByteBufferView;
-
 import java.nio.ByteBuffer;
 
 /**
@@ -54,7 +52,6 @@ public class ByteRange implements Range<ByteRange> {
             throw new IllegalArgumentException("Empty byte array");
         }
         checkOffsetAndLimit(offset, limit, available);
-
         ByteBuffer buf = ByteBuffer.wrap(bytes);
         buf.limit(limit);
         buf.position(offset);
@@ -75,84 +72,37 @@ public class ByteRange implements Range<ByteRange> {
 
     @Override
     public long length() {
-        return buffer.remaining();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ByteRange getSubrange(long offset, long length) {
-        long available = length();
-        if (offset == 0 && length == available) {
-            return this;
-        }
-
-        checkOffset(offset, available);
-        checkLength(offset, length, available);
-
-        ByteBuffer copy = buffer.duplicate();
-        copy.position((int) offset);
-        copy.limit((int) (offset + length));
-
-        return new ByteRange(copy);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ByteRange getSubrange(long offset) {
-        if (offset == 0) {
-            return this;
-        }
-
-        checkOffset(offset, length());
-
-        ByteBuffer copy = buffer.duplicate();
-        copy.position((int) offset);
-
-        return new ByteRange(copy);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public byte[] getBytes() {
-        int position = buffer.position();
-        byte[] bytes = new byte[buffer.remaining()];
-        buffer.get(bytes);
-        buffer.position(position);
-        return bytes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean getBytes(ByteBuffer target) {
-        if (target.remaining() < buffer.remaining()) {
-            return false;
-        }
-        int position = buffer.position();
-        target.put(buffer);
-        buffer.position(position);
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void putBytes(byte[] block) {
-        if (block.length == 0) {
-            return;
-        } else if (block.length > length()) {
-            throw new IllegalArgumentException(String.format(
-                    "Data does not fit in this range (expected max %d bytes, actual: %d)", length(), block.length));
-        }
-        int position = buffer.position();
-        buffer.put(block);
-        buffer.position(position);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void putBytes(ByteBufferView _buffer) {
-        if (!_buffer.hasRemaining()) {
-            return;
-        } else if (_buffer.remaining() > length()) {
-            throw new IllegalArgumentException(String.format(
-                    "Data does not fit in this range (expected max %d bytes, actual: %d)", length(), _buffer.remaining()));
-        }
-        int position = _buffer.position();
-        _buffer.transferTo(buffer);
-        buffer.position(position);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static void checkOffsetAndLimit(long offset, int limit, int available) {
@@ -168,8 +118,7 @@ public class ByteRange implements Range<ByteRange> {
             throw new IllegalArgumentException("Offset is too large: " + offset);
         }
         if (offset < 0 || offset > available - 1) {
-            throw new IllegalArgumentException("Invalid offset: " + offset +
-                    ", expected 0.." + (available - 1));
+            throw new IllegalArgumentException("Invalid offset: " + offset + ", expected 0.." + (available - 1));
         }
     }
 

@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.net;
 
 import bt.CountingThreadFactory;
@@ -23,7 +22,6 @@ import bt.service.IRuntimeLifecycleBinder;
 import com.google.inject.Inject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
@@ -33,106 +31,53 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public class ConnectionSource implements IConnectionSource {
+
     private static final Logger LOGGER = LoggerFactory.getLogger(ConnectionSource.class);
 
     private final IPeerConnectionFactory connectionFactory;
+
     private final IPeerConnectionPool connectionPool;
+
     private final ExecutorService connectionExecutor;
+
     private final Config config;
+
     private final Object lock = new Object();
 
     private final ConcurrentMap<ConnectionKey, CompletableFuture<ConnectionResult>> pendingConnections;
+
     // TODO: weak map
     private final ConcurrentMap<Peer, Long> unreachablePeers;
 
     @Inject
-    public ConnectionSource(Set<PeerConnectionAcceptor> connectionAcceptors,
-                            IPeerConnectionFactory connectionFactory,
-                            IPeerConnectionPool connectionPool,
-                            IRuntimeLifecycleBinder lifecycleBinder,
-                            Config config) {
-
+    public ConnectionSource(Set<PeerConnectionAcceptor> connectionAcceptors, IPeerConnectionFactory connectionFactory, IPeerConnectionPool connectionPool, IRuntimeLifecycleBinder lifecycleBinder, Config config) {
         this.connectionFactory = connectionFactory;
         this.connectionPool = connectionPool;
         this.config = config;
-
         String threadName = String.format("%d.bt.net.pool.connection-worker", config.getAcceptorPort());
-        this.connectionExecutor = Executors.newFixedThreadPool(
-                config.getMaxPendingConnectionRequests(),
-                CountingThreadFactory.daemonFactory(threadName));
+        this.connectionExecutor = Executors.newFixedThreadPool(config.getMaxPendingConnectionRequests(), CountingThreadFactory.daemonFactory(threadName));
         lifecycleBinder.onShutdown("Shutdown connection workers", connectionExecutor::shutdownNow);
-
         this.pendingConnections = new ConcurrentHashMap<>();
         this.unreachablePeers = new ConcurrentHashMap<>();
-
-        IncomingConnectionListener incomingListener =
-                new IncomingConnectionListener(connectionAcceptors, connectionExecutor, connectionPool, config);
+        IncomingConnectionListener incomingListener = new IncomingConnectionListener(connectionAcceptors, connectionExecutor, connectionPool, config);
         lifecycleBinder.onStartup("Initialize incoming connection acceptors", incomingListener::startup);
         lifecycleBinder.onShutdown("Shutdown incoming connection acceptors", incomingListener::shutdown);
     }
 
     @Override
     public ConnectionResult getConnection(Peer peer, TorrentId torrentId) {
-        try {
-            return getConnectionAsync(peer, torrentId).get();
-        } catch (InterruptedException e) {
-            return ConnectionResult.failure("Interrupted while waiting for connection", e);
-        } catch (ExecutionException e) {
-            return ConnectionResult.failure("Failed to establish connection due to error", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CompletableFuture<ConnectionResult> getConnectionAsync(Peer peer, TorrentId torrentId) {
-        ConnectionKey key = new ConnectionKey(peer, peer.getPort(), torrentId);
-
-        CompletableFuture<ConnectionResult> result = validateNewConnPossible(peer, torrentId, key);
-        if (result != null) {
-            return result;
-        }
-
-        Long bannedAt = unreachablePeers.get(peer);
-        if (bannedAt != null) {
-            if (System.currentTimeMillis() - bannedAt >= config.getUnreachablePeerBanDuration().toMillis()) {
-                if (LOGGER.isDebugEnabled()) {
-                    LOGGER.debug("Removing temporary ban for unreachable peer: {}", peer);
-                }
-                unreachablePeers.remove(peer);
-            } else {
-                if (LOGGER.isDebugEnabled()) {
-                    LOGGER.debug("Will not attempt to establish connection to peer: {}. " +
-                            "Reason: peer is unreachable. Torrent: {}", peer, torrentId);
-                }
-                return CompletableFuture.completedFuture(ConnectionResult.failure("Peer is unreachable"));
-            }
-        }
-
-        synchronized (lock) {
-            // synchronized double checking.
-            result = validateNewConnPossible(peer, torrentId, key);
-            if (result != null) {
-                return result;
-            } else {
-                CompletableFuture<Void> addedToPendingConnections = new CompletableFuture<>();
-                try {
-                    result = createPendingConnFuture(peer, torrentId, key, addedToPendingConnections);
-                    pendingConnections.put(key, result);
-                    return result;
-                } finally {
-                    // If an exception happens, make sure that a thread isn't deadlocked waiting for this to complete
-                    addedToPendingConnections.complete(null);
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private CompletableFuture<ConnectionResult> createPendingConnFuture(Peer peer, TorrentId torrentId,
-                                                                        ConnectionKey key,
-                                                                        CompletableFuture<Void> addedToPendingConnections) {
+    private CompletableFuture<ConnectionResult> createPendingConnFuture(Peer peer, TorrentId torrentId, ConnectionKey key, CompletableFuture<Void> addedToPendingConnections) {
         return CompletableFuture.supplyAsync(() -> {
             try {
-                ConnectionResult connectionResult =
-                        connectionFactory.createOutgoingConnection(peer, torrentId);
+                ConnectionResult connectionResult = connectionFactory.createOutgoingConnection(peer, torrentId);
                 if (connectionResult.isSuccess()) {
                     PeerConnection established = connectionResult.getConnection();
                     PeerConnection added = connectionPool.addConnectionIfAbsent(established);
@@ -146,7 +91,6 @@ public class ConnectionSource implements IConnectionSource {
             } finally {
                 // ensure that we don't remove this key from the map before it is added.
                 addedToPendingConnections.join();
-
                 // The synchronize ensures a memory barrier that ensures the effects of connectionPool.addConnectionIfAbsent(established)
                 // are visible to any other thread that sees the removal.
                 // Unfortunately ConcurrentMap.remove() does not guarantee a happens before relationship. See:
@@ -159,8 +103,7 @@ public class ConnectionSource implements IConnectionSource {
         }, connectionExecutor).whenComplete((acquiredConnection, throwable) -> {
             if (acquiredConnection == null || throwable != null) {
                 if (LOGGER.isDebugEnabled()) {
-                    LOGGER.debug("Peer is unreachable: {}. Will prevent further attempts to establish connection.",
-                            peer);
+                    LOGGER.debug("Peer is unreachable: {}. Will prevent further attempts to establish connection.", peer);
                 }
                 unreachablePeers.putIfAbsent(peer, System.currentTimeMillis());
             }
@@ -182,8 +125,7 @@ public class ConnectionSource implements IConnectionSource {
      * @param key       the connection key
      * @return a result if a new connection is not possible, null otherwise
      */
-    private CompletableFuture<ConnectionResult> validateNewConnPossible(Peer peer, TorrentId torrentId,
-                                                                        ConnectionKey key) {
+    private CompletableFuture<ConnectionResult> validateNewConnPossible(Peer peer, TorrentId torrentId, ConnectionKey key) {
         CompletableFuture<ConnectionResult> connection = getExistingOrPendingConnection(key);
         if (connection != null) {
             if (connection.isDone() && LOGGER.isDebugEnabled()) {
@@ -191,7 +133,6 @@ public class ConnectionSource implements IConnectionSource {
             }
             return connection;
         }
-
         if (checkPeerConnectionsLimit(peer, torrentId)) {
             return CompletableFuture.completedFuture(ConnectionResult.failure("Connections limit exceeded"));
         }
@@ -201,8 +142,7 @@ public class ConnectionSource implements IConnectionSource {
     private boolean checkPeerConnectionsLimit(Peer peer, TorrentId torrentId) {
         if (connectionPool.size() >= config.getMaxPeerConnections()) {
             if (LOGGER.isDebugEnabled()) {
-                LOGGER.debug("Will not attempt to establish connection to peer: {}. " +
-                        "Reason: connections limit exceeded. Torrent: {}", peer, torrentId);
+                LOGGER.debug("Will not attempt to establish connection to peer: {}. " + "Reason: connections limit exceeded. Torrent: {}", peer, torrentId);
             }
             return true;
         }
@@ -219,12 +159,10 @@ public class ConnectionSource implements IConnectionSource {
                 return pendingConnection;
             }
         }
-
         PeerConnection existingConnection = connectionPool.getConnection(key);
         if (existingConnection != null) {
             return CompletableFuture.completedFuture(ConnectionResult.success(existingConnection));
         }
-
         return null;
     }
 }

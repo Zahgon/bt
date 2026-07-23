@@ -13,12 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.processor.listener;
 
 import bt.processor.ProcessingContext;
 import bt.processor.ProcessingStage;
-
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -36,6 +34,7 @@ import java.util.function.BiFunction;
 public class ListenerSource<C extends ProcessingContext> {
 
     private Class<C> contextType;
+
     private Map<ProcessingEvent, Collection<BiFunction<C, ProcessingStage<C>, ProcessingStage<C>>>> listeners;
 
     /**
@@ -49,35 +48,15 @@ public class ListenerSource<C extends ProcessingContext> {
         this.listeners = new HashMap<>();
     }
 
-    /**
-     * @since 1.5
-     */
     public Class<C> getContextType() {
-        return contextType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add processing event listener.
-     *
-     * Processing event listener is a generic {@link BiFunction},
-     * that accepts the processing context and default next stage
-     * and returns the actual next stage (i.e. it can also be considered a router).
-     *
-     * @param event Type of processing event to be notified of
-     * @param listener Routing function
-     * @since 1.5
-     */
     public void addListener(ProcessingEvent event, BiFunction<C, ProcessingStage<C>, ProcessingStage<C>> listener) {
-        listeners.computeIfAbsent(event, it -> new ArrayList<>()).add(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param event Type of processing event
-     * @return Collection of listeners, that are interested in being notified of a given event
-     * @since 1.5
-     */
     public Collection<BiFunction<C, ProcessingStage<C>, ProcessingStage<C>>> getListeners(ProcessingEvent event) {
-        Objects.requireNonNull(event);
-        return listeners.getOrDefault(event, Collections.emptyList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

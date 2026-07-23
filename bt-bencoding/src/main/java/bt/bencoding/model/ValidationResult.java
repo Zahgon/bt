@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.bencoding.model;
 
 import java.util.ArrayList;
@@ -26,33 +25,22 @@ import java.util.List;
 public class ValidationResult {
 
     private boolean success;
+
     private List<String> messages;
 
     ValidationResult() {
         success = true;
     }
 
-    /**
-     * @return true if validation is successful
-     * @since 1.0
-     */
     public boolean isSuccess() {
-        return success;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return List of validation errors
-     * @since 1.0
-     */
     public List<String> getMessages() {
-        return messages == null? Collections.emptyList() : Collections.unmodifiableList(messages);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void addMessage(String message) {
-        if (messages == null) {
-            messages = new ArrayList<>();
-        }
-        messages.add(message);
-        success = false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

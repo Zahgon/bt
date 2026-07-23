@@ -13,13 +13,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.data.digest;
 
 import bt.BtException;
 import bt.data.DataRange;
 import bt.data.range.Range;
-
 import java.nio.ByteBuffer;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
@@ -30,8 +28,11 @@ import java.security.NoSuchAlgorithmException;
 public class JavaSecurityDigester implements Digester {
 
     private final String algorithm;
+
     private final int step;
+
     private final ThreadLocal<byte[]> bufferTL;
+
     private final ThreadLocal<MessageDigest> digestTL = ThreadLocal.withInitial(this::createDigest);
 
     public JavaSecurityDigester(String algorithm, int step) {
@@ -47,81 +48,22 @@ public class JavaSecurityDigester implements Digester {
     }
 
     public String getAlgorithm() {
-        return algorithm;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public byte[] digest(DataRange data) {
-        final MessageDigest digest = getThreadLocalDigest();
-        final byte[] bytes = bufferTL.get();
-        final ByteBuffer wrap = ByteBuffer.wrap(bytes);
-
-        data.visitUnits((unit, off, lim) -> {
-            long remaining = lim - off;
-            do {
-                wrap.clear();
-                if (remaining < step) {
-                    wrap.limit((int) remaining);
-                }
-                int read = unit.readBlock(wrap, off);
-                if (read == -1) {
-                    // end of data, terminate
-                    return false;
-                }
-                digest.update(bytes, 0, read);
-                remaining -= read;
-                off += read;
-            } while (remaining > 0);
-
-            return true;
-        });
-
-        return digest.digest();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public byte[] digestForced(DataRange data) {
-        final MessageDigest digest = getThreadLocalDigest();
-
-        final byte[] bytes = bufferTL.get();
-        final ByteBuffer buffer = ByteBuffer.wrap(bytes);
-
-        data.visitUnits((unit, off, lim) -> {
-            long remaining = lim - off;
-            do {
-                buffer.clear();
-                if (remaining < step) {
-                    buffer.limit((int) remaining);
-                }
-                unit.readBlockFully(buffer, off);
-                if (buffer.hasRemaining()) {
-                    throw new IllegalStateException(
-                            "Failed to read data fully: " + buffer.remaining() + " bytes remaining");
-                }
-                digest.update(bytes, 0, buffer.position());
-                remaining -= step;
-                off += step;
-            } while (remaining > 0);
-
-            return true;
-        });
-
-        return digest.digest();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public byte[] digest(Range<?> data) {
-        MessageDigest digest = getThreadLocalDigest();
-
-        long len = data.length();
-        if (len <= step) {
-            digest.update(data.getBytes());
-        } else {
-            for (long i = 0; i < len; i += step) {
-                digest.update(data.getSubrange(i, Math.min((len - i), step)).getBytes());
-            }
-        }
-        return digest.digest();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private MessageDigest getThreadLocalDigest() {
@@ -141,11 +83,11 @@ public class JavaSecurityDigester implements Digester {
 
     @Override
     public int length() {
-        return digestTL.get().getDigestLength();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Digester createCopy() {
-        return new JavaSecurityDigester(algorithm, step);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

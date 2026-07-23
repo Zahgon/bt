@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.processor.torrent;
 
 import bt.data.LocalBitfield;
@@ -31,7 +30,6 @@ import bt.torrent.messaging.Assignments;
 import bt.torrent.messaging.MessageRouter;
 import bt.torrent.selector.PieceSelector;
 import bt.torrent.selector.PrioritizedPieceSelector;
-
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Supplier;
@@ -44,27 +42,37 @@ import java.util.function.Supplier;
 public class TorrentContext implements ProcessingContext {
 
     private final PrioritizedPieceSelector pieceSelector;
-    private final FilePrioritySkipSelector fileSelector; // nullable
-    private final FileDownloadCompleteCallback fileCompletionCallback; // nullable
+
+    // nullable
+    private final FilePrioritySkipSelector fileSelector;
+
+    // nullable
+    private final FileDownloadCompleteCallback fileCompletionCallback;
+
     private final Storage storage;
+
     private final Supplier<Torrent> torrentSupplier;
 
     /* all of these can be missing, depending on which stage is currently being executed */
     private volatile TorrentId torrentId;
+
     private volatile Torrent torrent;
+
     private volatile TorrentSessionState state;
+
     private volatile MessageRouter router;
+
     private volatile LocalBitfield bitfield;
+
     private volatile Assignments assignments;
+
     private volatile List<TorrentFile> allNonSkippedFiles;
+
     private volatile BitfieldBasedStatistics pieceStatistics;
+
     private volatile TrackerAnnouncer announcer;
 
-    public TorrentContext(PieceSelector pieceSelector,
-                          FilePrioritySkipSelector fileSelector,
-                          FileDownloadCompleteCallback fileCompletionCallback,
-                          Storage storage,
-                          Supplier<Torrent> torrentSupplier) {
+    public TorrentContext(PieceSelector pieceSelector, FilePrioritySkipSelector fileSelector, FileDownloadCompleteCallback fileCompletionCallback, Storage storage, Supplier<Torrent> torrentSupplier) {
         this.pieceSelector = new PrioritizedPieceSelector(pieceSelector);
         this.fileSelector = fileSelector;
         this.fileCompletionCallback = fileCompletionCallback;
@@ -72,113 +80,107 @@ public class TorrentContext implements ProcessingContext {
         this.torrentSupplier = torrentSupplier;
     }
 
-    public TorrentContext(PieceSelector pieceSelector,
-                          FilePrioritySkipSelector fileSelector,
-                          Storage storage,
-                          Supplier<Torrent> torrentSupplier) {
+    public TorrentContext(PieceSelector pieceSelector, FilePrioritySkipSelector fileSelector, Storage storage, Supplier<Torrent> torrentSupplier) {
         this(pieceSelector, fileSelector, null, storage, torrentSupplier);
     }
 
-    public TorrentContext(PieceSelector pieceSelector,
-                          Storage storage,
-                          Supplier<Torrent> torrentSupplier) {
+    public TorrentContext(PieceSelector pieceSelector, Storage storage, Supplier<Torrent> torrentSupplier) {
         this(pieceSelector, null, null, storage, torrentSupplier);
     }
 
     public PrioritizedPieceSelector getPieceSelector() {
-        return pieceSelector;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<FilePrioritySkipSelector> getFileSelector() {
-        return Optional.ofNullable(fileSelector);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Storage getStorage() {
-        return storage;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Supplier<Torrent> getTorrentSupplier() {
-        return torrentSupplier;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<FileDownloadCompleteCallback> getFileCompletionCallback() {
-        return Optional.ofNullable(fileCompletionCallback);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     ///////////////////////////////////////////////
-
     @Override
     public Optional<TorrentId> getTorrentId() {
-        return Optional.ofNullable(torrentId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTorrentId(TorrentId torrentId) {
-        this.torrentId = torrentId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<Torrent> getTorrent() {
-        return Optional.ofNullable(torrent);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<TorrentSessionState> getState() {
-        return Optional.ofNullable(state);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setState(TorrentSessionState state) {
-        this.state = state;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTorrent(Torrent torrent) {
-        this.torrent = torrent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MessageRouter getRouter() {
-        return router;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRouter(MessageRouter router) {
-        this.router = router;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public LocalBitfield getBitfield() {
-        return bitfield;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setBitfield(LocalBitfield bitfield) {
-        this.bitfield = bitfield;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Assignments getAssignments() {
-        return assignments;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAssignments(Assignments assignments) {
-        this.assignments = assignments;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<List<TorrentFile>> getAllNonSkippedFiles() {
-        return Optional.ofNullable(allNonSkippedFiles);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAllNonSkippedFiles(List<TorrentFile> allNonSkippedFiles) {
-        this.allNonSkippedFiles = allNonSkippedFiles;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public BitfieldBasedStatistics getPieceStatistics() {
-        return pieceStatistics;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setPieceStatistics(BitfieldBasedStatistics pieceStatistics) {
-        this.pieceStatistics = pieceStatistics;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<TrackerAnnouncer> getAnnouncer() {
-        return Optional.ofNullable(announcer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAnnouncer(TrackerAnnouncer announcer) {
-        this.announcer = announcer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.portmapping.upnp.jetty;
 
 import org.fourthline.cling.DefaultUpnpServiceConfiguration;
@@ -21,7 +20,6 @@ import org.fourthline.cling.model.Namespace;
 import org.fourthline.cling.transport.spi.NetworkAddressFactory;
 import org.fourthline.cling.transport.spi.StreamClient;
 import org.fourthline.cling.transport.spi.StreamServer;
-
 import javax.inject.Singleton;
 
 @Singleton
@@ -29,25 +27,16 @@ public class JettyAsyncUpnpServiceConfiguration extends DefaultUpnpServiceConfig
 
     @Override
     protected Namespace createNamespace() {
-        return new Namespace("/bt-upnp");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public StreamClient createStreamClient() {
-        return new org.fourthline.cling.transport.impl.jetty.StreamClientImpl(
-                new org.fourthline.cling.transport.impl.jetty.StreamClientConfigurationImpl(
-                        getSyncProtocolExecutorService()
-                )
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public StreamServer createStreamServer(NetworkAddressFactory networkAddressFactory) {
-        return new org.fourthline.cling.transport.impl.AsyncServletStreamServerImpl(
-                new org.fourthline.cling.transport.impl.AsyncServletStreamServerConfigurationImpl(
-                        org.fourthline.cling.transport.impl.jetty.JettyServletContainer.INSTANCE,
-                        networkAddressFactory.getStreamListenPort()
-                )
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

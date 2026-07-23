@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.portmapping.upnp;
 
 import bt.net.portmapping.PortMapProtocol;
@@ -22,7 +21,6 @@ import org.fourthline.cling.support.model.PortMapping;
 import org.fourthline.cling.support.model.PortMapping.Protocol;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
@@ -45,15 +43,11 @@ public class UpnpPortMapper implements PortMapper {
 
     @Override
     public void mapPort(final int port, final String address, final PortMapProtocol protocol, final String mappingDescription) {
-        LOG.debug("Mapping port: [{}] for address: [{}] with description: [{}].", port, address, mappingDescription);
-        final Protocol resolvedProtocol = resolveProtocol(protocol);
-        final PortMapping portMapping = new PortMapping(port, address, resolvedProtocol, mappingDescription);
-        mappingServicesRegistrar.registerPortMapping(portMapping);
-        LOG.debug("Port: [{}] for address: [{}] with description: [{}] has been mapped.", port, address, mappingDescription);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Protocol resolveProtocol(final PortMapProtocol protocol) {
-        switch (protocol) {
+        switch(protocol) {
             case TCP:
                 return Protocol.TCP;
             case UDP:

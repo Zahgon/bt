@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.net;
 
 import java.util.Objects;
@@ -24,77 +23,43 @@ import java.util.Optional;
  */
 public class ConnectionResult {
 
-    /**
-     * @since 1.6
-     */
     public static ConnectionResult success(PeerConnection connection) {
-        Objects.requireNonNull(connection);
-        return new ConnectionResult(connection, null, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @since 1.6
-     */
     public static ConnectionResult failure(String message, Throwable error) {
-        Objects.requireNonNull(message);
-        Objects.requireNonNull(error);
-        return new ConnectionResult(null, error, message);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @since 1.6
-     */
     public static ConnectionResult failure(String message) {
-        Objects.requireNonNull(message);
-        return new ConnectionResult(null, null, message);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private final PeerConnection connection;
+
     private final Throwable error;
+
     private final String message;
 
-    private ConnectionResult(PeerConnection connection,
-                             Throwable error,
-                             String message) {
+    private ConnectionResult(PeerConnection connection, Throwable error, String message) {
         this.connection = connection;
         this.error = error;
         this.message = message;
     }
 
-    /**
-     * @return true, if the connection attempt has been successful
-     * @since 1.6
-     */
     public boolean isSuccess() {
-        return connection != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return Connection, if {@link #isSuccess()} is true
-     * @throws IllegalStateException if {@link #isSuccess()} is false
-     */
     public PeerConnection getConnection() {
-        if (!isSuccess()) {
-            throw new IllegalStateException("Attempt to retrieve connection from unsuccessful result");
-        }
-        return connection;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return Optional failure cause, if {@link #isSuccess()} is false
-     * @throws IllegalStateException if {@link #isSuccess()} is true
-     */
     public Optional<Throwable> getError() {
-        if (isSuccess()) {
-            throw new IllegalStateException("Attempt to retrieve error from successful result");
-        }
-        return Optional.ofNullable(error);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return Optional message
-     */
     public Optional<String> getMessage() {
-        return Optional.ofNullable(message);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

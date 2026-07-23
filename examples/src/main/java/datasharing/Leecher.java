@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package datasharing;
 
 import bt.Bt;
@@ -25,7 +24,6 @@ import bt.net.InetPeerAddress;
 import bt.runtime.BtClient;
 import bt.runtime.Config;
 import com.google.inject.Module;
-
 import java.nio.file.Paths;
 import java.time.Duration;
 import java.util.Collection;
@@ -34,39 +32,6 @@ import java.util.Collections;
 public class Leecher {
 
     public static void main(String[] args) throws Exception {
-        Config config = new Config() {
-            @Override
-            public int getNumOfHashingThreads() {
-                return Runtime.getRuntime().availableProcessors() * 2;
-            }
-
-            @Override
-            public int getAcceptorPort() {
-                return 6991;
-            }
-        };
-
-        Module dhtModule = new DHTModule(new DHTConfig() {
-            @Override
-            public Collection<InetPeerAddress> getBootstrapNodes() {
-                return Collections.singleton(new InetPeerAddress(config.getAcceptorAddress().getHostAddress(), Seeder.PORT));
-            }
-        });
-
-        Storage storage = new FileSystemStorage(Paths.get("/Users", "sadpotato", "Downloads", "seeder"));
-        BtClient client = Bt.client()
-                .config(config)
-                .storage(storage)
-                .magnet("magnet:?xt=urn:btih:5dbde2ccce0bcdd9d9ca30b2db3c1bb51b9b7410")
-                .autoLoadModules()
-                .module(dhtModule)
-                .stopWhenDownloaded()
-                .build();
-        System.err.println("Starting leecher...");
-        long t0 = System.currentTimeMillis();
-        client.startAsync(state -> {
-            System.err.println("Peers: " + state.getConnectedPeers().size() + "; Downloaded: " + (((double)state.getPiecesComplete()) / state.getPiecesTotal()) * 100 + "%");
-        }, 1000).join();
-        System.err.println("Done in " + Duration.ofMillis(System.currentTimeMillis() - t0));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

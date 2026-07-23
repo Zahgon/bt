@@ -13,11 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.data;
 
 import bt.net.buffer.ByteBufferView;
-
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -29,9 +27,13 @@ import java.util.List;
 class ReadWriteDataRange implements DataRange {
 
     private final List<StorageUnit> units;
+
     private final int firstUnit;
+
     private final int lastUnit;
+
     private final long offsetInFirstUnit;
+
     private final long limitInLastUnit;
 
     private final long length;
@@ -59,22 +61,11 @@ class ReadWriteDataRange implements DataRange {
      *
      * @since 1.2
      */
-    public ReadWriteDataRange(List<StorageUnit> units,
-                              long offsetInFirstUnit,
-                              long limitInLastUnit) {
-        this(units,
-             0,
-             offsetInFirstUnit,
-             units.size() - 1,
-             limitInLastUnit);
+    public ReadWriteDataRange(List<StorageUnit> units, long offsetInFirstUnit, long limitInLastUnit) {
+        this(units, 0, offsetInFirstUnit, units.size() - 1, limitInLastUnit);
     }
 
-    private ReadWriteDataRange(List<StorageUnit> units,
-                               int firstUnit,
-                               long offsetInFirstUnit,
-                               int lastUnit,
-                               long limitInLastUnit) {
-
+    private ReadWriteDataRange(List<StorageUnit> units, int firstUnit, long offsetInFirstUnit, int lastUnit, long limitInLastUnit) {
         if (units.isEmpty()) {
             throw new IllegalArgumentException("Empty list of units");
         }
@@ -88,26 +79,20 @@ class ReadWriteDataRange implements DataRange {
             throw new IllegalArgumentException("First unit index is greater than last unit index: " + firstUnit + " > " + lastUnit);
         }
         if (offsetInFirstUnit < 0 || offsetInFirstUnit > units.get(firstUnit).capacity() - 1) {
-            throw new IllegalArgumentException("Invalid offset in first unit: " + offsetInFirstUnit +
-                    ", expected 0.." + (units.get(firstUnit).capacity() - 1));
+            throw new IllegalArgumentException("Invalid offset in first unit: " + offsetInFirstUnit + ", expected 0.." + (units.get(firstUnit).capacity() - 1));
         }
         if (limitInLastUnit <= 0 || limitInLastUnit > units.get(lastUnit).capacity()) {
-            throw new IllegalArgumentException("Invalid limit in last unit: " + limitInLastUnit +
-                    ", expected 1.." + (units.get(lastUnit).capacity()));
+            throw new IllegalArgumentException("Invalid limit in last unit: " + limitInLastUnit + ", expected 1.." + (units.get(lastUnit).capacity()));
         }
         if (firstUnit == lastUnit && offsetInFirstUnit >= limitInLastUnit) {
-            throw new IllegalArgumentException("Offset is greater than limit in a single-unit range: " +
-                    offsetInFirstUnit + " >= " + limitInLastUnit);
+            throw new IllegalArgumentException("Offset is greater than limit in a single-unit range: " + offsetInFirstUnit + " >= " + limitInLastUnit);
         }
-
         this.units = units;
         this.fileOffsets = calculateOffsets(units, offsetInFirstUnit);
-
         this.firstUnit = firstUnit;
         this.lastUnit = lastUnit;
         this.offsetInFirstUnit = offsetInFirstUnit;
         this.limitInLastUnit = limitInLastUnit;
-
         this.length = calculateLength(units, offsetInFirstUnit, limitInLastUnit);
     }
 
@@ -141,198 +126,64 @@ class ReadWriteDataRange implements DataRange {
 
     @Override
     public long length() {
-        return length;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ReadWriteDataRange getSubrange(long offset, long length) {
-        if (length == 0) {
-            throw new IllegalArgumentException("Requested empty subrange, expected length of 1.." + length());
-        }
-        if (offset < 0 || length < 0) {
-            throw new IllegalArgumentException("Illegal arguments: offset (" + offset + "), length (" + length + ")");
-        }
-        if (offset >= length()) {
-            throw new IllegalArgumentException("Offset is too large: " + offset + ", expected 0.." + (length() - 1));
-        }
-        if (offset == 0 && length == length()) {
-            return this;
-        }
-
-        int firstRequestedFileIndex,
-            lastRequestedFileIndex;
-
-        long offsetInFirstRequestedFile,
-             limitInLastRequestedFile;
-
-        // determine the file that the requested block begins in
-        firstRequestedFileIndex = -1;
-        for (int i = 0; i < units.size(); i++) {
-            if (offset < fileOffsets[i]) {
-                firstRequestedFileIndex = i - 1;
-                break;
-            } else if (i == units.size() - 1) {
-                // reached the last file
-                firstRequestedFileIndex = i;
-            }
-        }
-
-        offsetInFirstRequestedFile = offset - fileOffsets[firstRequestedFileIndex];
-        if (firstRequestedFileIndex == 0) {
-            // if the first requested file is the first file in chunk,
-            // then we need to begin from this chunk's offset in that file
-            // (in case this chunk has access only to a portion of the file)
-            offsetInFirstRequestedFile += offsetInFirstUnit;
-        }
-
-        lastRequestedFileIndex = firstRequestedFileIndex;
-        long remaining = length;
-        do {
-            // determine which files overlap with the requested block
-            if (firstRequestedFileIndex == lastRequestedFileIndex) {
-                remaining -= (units.get(lastRequestedFileIndex).capacity() - offsetInFirstRequestedFile);
-            } else {
-                remaining -= units.get(lastRequestedFileIndex).capacity();
-            }
-        } while (remaining > 0 && ++lastRequestedFileIndex < units.size());
-
-        if (lastRequestedFileIndex >= units.size()) {
-            // data in this chunk is insufficient to fulfill the block request
-            throw new IllegalArgumentException("Insufficient data (offset: " + offset + ", requested length: " + length + ")");
-        }
-        // if remaining is negative now, then we need to
-        // strip off some data from the last file
-        limitInLastRequestedFile = units.get(lastRequestedFileIndex).capacity() + remaining;
-
-        if (lastRequestedFileIndex == units.size() - 1) {
-            if (limitInLastRequestedFile > limitInLastUnit) {
-                // data in this chunk is insufficient to fulfill the block request
-                throw new IllegalArgumentException("Insufficient data (offset: " + offset + ", requested length: " + length + ")");
-            }
-        }
-
-        List<StorageUnit> _units = new ArrayList<>();
-        int len = lastRequestedFileIndex - firstRequestedFileIndex;
-        _units.addAll(Arrays.asList(Arrays.copyOfRange(units.toArray(
-                new StorageUnit[len]), firstRequestedFileIndex, lastRequestedFileIndex + 1)));
-
-        return new ReadWriteDataRange(
-                _units,
-                offsetInFirstRequestedFile,
-                limitInLastRequestedFile);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DataRange getSubrange(long offset) {
-        if (offset < 0) {
-            throw new IllegalArgumentException("Illegal arguments: offset (" + offset + ")");
-        }
-        return offset == 0 ? this : getSubrange(offset, length() - offset);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public byte[] getBytes() {
-        if (length() > Integer.MAX_VALUE) {
-            throw new IllegalStateException("Range is too big: " + length());
-        }
-
-        byte[] block = new byte[(int) length()];
-        ByteBuffer buffer = ByteBuffer.wrap(block);
-        transferToBuffer(buffer);
-        return block;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean getBytes(ByteBuffer buffer) {
-        if (buffer.remaining() < length) {
-            return false;
-        }
-        transferToBuffer(buffer);
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void transferToBuffer(ByteBuffer buffer) {
         int offset = buffer.position();
-
         visitUnits(new DataRangeVisitor() {
+
             int offsetInBlock = 0;
 
             @Override
             public boolean visitUnit(StorageUnit unit, long off, long lim) {
-                long len = lim - off;
-                if (len > Integer.MAX_VALUE) {
-                    throw new IllegalStateException("Too much data requested");
-                }
-
-                if (((long) offsetInBlock) + len > Integer.MAX_VALUE) {
-                    // overflow -- isn't supposed to happen unless the algorithm in range is incorrect
-                    throw new IllegalStateException("Integer overflow while constructing block");
-                }
-
-                buffer.limit(offset + offsetInBlock + (int) len);
-                buffer.position(offset + offsetInBlock);
-                unit.readBlockFully(buffer, off);
-                if (buffer.hasRemaining()) {
-                    throw new IllegalStateException("Failed to read data fully: " + buffer.remaining() + " bytes not read");
-                }
-                offsetInBlock += len;
-
-                return true;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         });
     }
 
     @Override
     public void putBytes(byte[] block) {
-        if (block.length == 0) {
-            return;
-        } else if (block.length > length()) {
-            throw new IllegalArgumentException(String.format(
-                    "Data does not fit in this range (expected max %d bytes, actual: %d)", length(), block.length));
-        }
-
-        ByteBuffer buffer = ByteBuffer.wrap(block).asReadOnlyBuffer();
-        transferFromBuffer(buffer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void putBytes(ByteBufferView buffer) {
-        if (!buffer.hasRemaining()) {
-            return;
-        } else if (buffer.remaining() > length()) {
-            throw new IllegalArgumentException(String.format(
-                    "Data does not fit in this range (expected max %d bytes, actual: %d)", length(), buffer.remaining()));
-        }
-
-        transferFromBuffer(buffer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void transferFromBuffer(ByteBuffer buffer) {
         int blockLength = buffer.remaining();
         int offset = buffer.position();
-
         visitUnits(new DataRangeVisitor() {
 
             int offsetInBlock = 0;
+
             int limitInBlock;
 
             @Override
             public boolean visitUnit(StorageUnit unit, long off, long lim) {
-                long fileSize = lim - off;
-                if (fileSize > Integer.MAX_VALUE) {
-                    throw new IllegalStateException("Unexpected file size -- insufficient data in block");
-                }
-
-                limitInBlock = Math.min(blockLength, offsetInBlock + (int) fileSize);
-                buffer.limit(offset + limitInBlock);
-                buffer.position(offset + offsetInBlock);
-                unit.writeBlockFully(buffer, off);
-                if (buffer.hasRemaining()) {
-                    throw new IllegalStateException("Failed to write data fully: " + buffer.remaining() + " bytes remaining");
-                }
-                offsetInBlock = limitInBlock;
-
-                return offsetInBlock < blockLength - 1;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         });
     }
@@ -340,43 +191,21 @@ class ReadWriteDataRange implements DataRange {
     private void transferFromBuffer(ByteBufferView buffer) {
         int blockLength = buffer.remaining();
         int offset = buffer.position();
-
         visitUnits(new DataRangeVisitor() {
 
             int offsetInBlock = 0;
+
             int limitInBlock;
 
             @Override
             public boolean visitUnit(StorageUnit unit, long off, long lim) {
-                long fileSize = lim - off;
-                if (fileSize > Integer.MAX_VALUE) {
-                    throw new IllegalStateException("Unexpected file size -- insufficient data in block");
-                }
-
-                limitInBlock = Math.min(blockLength, offsetInBlock + (int) fileSize);
-                buffer.limit(offset + limitInBlock);
-                buffer.position(offset + offsetInBlock);
-                unit.writeBlockFully(buffer, off);
-                if (buffer.hasRemaining()) {
-                    throw new IllegalStateException("Failed to write data fully: " + buffer.remaining() + " bytes remaining");
-                }
-                offsetInBlock = limitInBlock;
-
-                return offsetInBlock < blockLength - 1;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         });
     }
 
     @Override
     public void visitUnits(DataRangeVisitor visitor) {
-        long off, lim;
-
-        for (int i = firstUnit; i <= lastUnit; i++) {
-            StorageUnit file = units.get(i);
-            off = (i == firstUnit) ? offsetInFirstUnit : 0;
-            lim = (i == lastUnit) ? limitInLastUnit : file.capacity();
-
-            visitor.visitUnit(file, off, lim);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

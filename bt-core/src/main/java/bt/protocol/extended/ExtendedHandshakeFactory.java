@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.protocol.extended;
 
 import bt.bencoding.types.BEInteger;
@@ -27,20 +26,19 @@ import bt.torrent.TorrentRegistry;
 import com.google.inject.Inject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.nio.charset.StandardCharsets;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
-
 import static bt.protocol.extended.ExtendedHandshake.ENCRYPTION_PROPERTY;
 import static bt.protocol.extended.ExtendedHandshake.TCPPORT_PROPERTY;
 import static bt.protocol.extended.ExtendedHandshake.VERSION_PROPERTY;
 
 /**
- *<p><b>Note that this class implements a service.
- * Hence, is not a part of the public API and is a subject to change.</b></p>
+ * <p><b>Note that this class implements a service.
+ *  Hence, is not a part of the public API and is a subject to change.</b></p>
  */
 public class ExtendedHandshakeFactory implements IExtendedHandshakeFactory {
+
     private static final Logger LOGGER = LoggerFactory.getLogger(ExtendedHandshakeFactory.class);
 
     private static final String UT_METADATA_SIZE_PROPERTY = "metadata_size";
@@ -48,18 +46,19 @@ public class ExtendedHandshakeFactory implements IExtendedHandshakeFactory {
     private static final String VERSION_TEMPLATE = "Bt %s";
 
     private final TorrentRegistry torrentRegistry;
+
     private final ExtendedMessageTypeMapping messageTypeMapping;
+
     private final ApplicationService applicationService;
+
     private final EncryptionPolicy encryptionPolicy;
+
     private final int tcpAcceptorPort;
 
     private final ConcurrentMap<TorrentId, ExtendedHandshake> extendedHandshakes;
 
     @Inject
-    public ExtendedHandshakeFactory(TorrentRegistry torrentRegistry,
-                                    ExtendedMessageTypeMapping messageTypeMapping,
-                                    ApplicationService applicationService,
-                                    Config config) {
+    public ExtendedHandshakeFactory(TorrentRegistry torrentRegistry, ExtendedMessageTypeMapping messageTypeMapping, ApplicationService applicationService, Config config) {
         this.torrentRegistry = torrentRegistry;
         this.messageTypeMapping = messageTypeMapping;
         this.applicationService = applicationService;
@@ -70,36 +69,28 @@ public class ExtendedHandshakeFactory implements IExtendedHandshakeFactory {
 
     @Override
     public ExtendedHandshake getHandshake(TorrentId torrentId) {
-        ExtendedHandshake handshake = extendedHandshakes.get(torrentId);
-        if (handshake == null) {
-            handshake = buildHandshake(torrentId);
-            ExtendedHandshake existing = extendedHandshakes.putIfAbsent(torrentId, handshake);
-            if (existing != null) {
-                handshake = existing;
-            }
-        }
-        return handshake;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private ExtendedHandshake buildHandshake(TorrentId torrentId) {
         ExtendedHandshake.Builder builder = ExtendedHandshake.builder();
-
-        switch (encryptionPolicy) {
+        switch(encryptionPolicy) {
             case REQUIRE_PLAINTEXT:
-            case PREFER_PLAINTEXT: {
-                builder.property(ENCRYPTION_PROPERTY, new BEInteger(0));
-            }
+            case PREFER_PLAINTEXT:
+                {
+                    builder.property(ENCRYPTION_PROPERTY, new BEInteger(0));
+                }
             case PREFER_ENCRYPTED:
-            case REQUIRE_ENCRYPTED: {
-                builder.property(ENCRYPTION_PROPERTY, new BEInteger(1));
-            }
-            default: {
-                // do nothing
-            }
+            case REQUIRE_ENCRYPTED:
+                {
+                    builder.property(ENCRYPTION_PROPERTY, new BEInteger(1));
+                }
+            default:
+                {
+                    // do nothing
+                }
         }
-
         builder.property(TCPPORT_PROPERTY, new BEInteger(tcpAcceptorPort));
-
         try {
             torrentRegistry.getTorrent(torrentId).ifPresent(torrent -> {
                 int metadataSize = torrent.getSource().getExchangedMetadata().length;
@@ -108,7 +99,6 @@ public class ExtendedHandshakeFactory implements IExtendedHandshakeFactory {
         } catch (Exception e) {
             LOGGER.error("Failed to get metadata size for torrent ID: " + torrentId, e);
         }
-
         String version;
         try {
             version = getVersion();
@@ -117,13 +107,12 @@ public class ExtendedHandshakeFactory implements IExtendedHandshakeFactory {
             version = getDefaultVersion();
         }
         builder.property(VERSION_PROPERTY, new BEString(version.getBytes(StandardCharsets.UTF_8)));
-
         messageTypeMapping.visitMappings(builder::addMessageType);
         return builder.build();
     }
 
     protected String getVersion() {
-        return String.format(VERSION_TEMPLATE, applicationService.getVersion());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String getDefaultVersion() {

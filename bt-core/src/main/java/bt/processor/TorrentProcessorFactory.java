@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.processor;
 
 import bt.event.EventSink;
@@ -43,7 +42,6 @@ import bt.torrent.TorrentRegistry;
 import bt.torrent.data.DataWorker;
 import bt.tracker.ITrackerService;
 import com.google.inject.Inject;
-
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
@@ -52,37 +50,37 @@ import java.util.concurrent.ExecutorService;
 public class TorrentProcessorFactory implements ProcessorFactory {
 
     private TorrentRegistry torrentRegistry;
+
     private DataWorker dataWorker;
+
     private IBufferedPieceRegistry bufferedPieceRegistry;
+
     private ITrackerService trackerService;
+
     private ExecutorService executor;
+
     private IPeerRegistry peerRegistry;
+
     private IConnectionSource connectionSource;
+
     private IPeerConnectionPool connectionPool;
+
     private IMessageDispatcher messageDispatcher;
+
     private Set<Object> messagingAgents;
+
     private IMetadataService metadataService;
+
     private EventSource eventSource;
+
     private EventSink eventSink;
+
     private Config config;
 
     private final Map<Class<?>, Processor<?>> processors;
 
     @Inject
-    public TorrentProcessorFactory(TorrentRegistry torrentRegistry,
-                                   DataWorker dataWorker,
-                                   IBufferedPieceRegistry bufferedPieceRegistry,
-                                   ITrackerService trackerService,
-                                   @ClientExecutor ExecutorService executor,
-                                   IPeerRegistry peerRegistry,
-                                   IConnectionSource connectionSource,
-                                   IPeerConnectionPool connectionPool,
-                                   IMessageDispatcher messageDispatcher,
-                                   @MessagingAgents Set<Object> messagingAgents,
-                                   IMetadataService metadataService,
-                                   EventSource eventSource,
-                                   EventSink eventSink,
-                                   Config config) {
+    public TorrentProcessorFactory(TorrentRegistry torrentRegistry, DataWorker dataWorker, IBufferedPieceRegistry bufferedPieceRegistry, ITrackerService trackerService, @ClientExecutor ExecutorService executor, IPeerRegistry peerRegistry, IConnectionSource connectionSource, IPeerConnectionPool connectionPool, IMessageDispatcher messageDispatcher, @MessagingAgents Set<Object> messagingAgents, IMetadataService metadataService, EventSource eventSource, EventSink eventSink, Config config) {
         this.torrentRegistry = torrentRegistry;
         this.dataWorker = dataWorker;
         this.bufferedPieceRegistry = bufferedPieceRegistry;
@@ -97,63 +95,27 @@ public class TorrentProcessorFactory implements ProcessorFactory {
         this.eventSource = eventSource;
         this.eventSink = eventSink;
         this.config = config;
-
         this.processors = processors();
     }
 
     private Map<Class<?>, Processor<?>> processors() {
         Map<Class<?>, Processor<?>> processors = new HashMap<>();
-
         processors.put(TorrentContext.class, createTorrentProcessor());
         processors.put(MagnetContext.class, createMagnetProcessor());
-
         return processors;
     }
 
     protected ChainProcessor<TorrentContext> createTorrentProcessor() {
-
-        ProcessingStage<TorrentContext> stage5 = new SeedStage<>(null, torrentRegistry);
-
-        ProcessingStage<TorrentContext> stage4 = new ProcessTorrentStage<>(stage5, torrentRegistry, peerRegistry,
-                trackerService, eventSink);
-
-        ProcessingStage<TorrentContext> stage3 = new ChooseFilesStage<>(stage4, torrentRegistry, config);
-
-        ProcessingStage<TorrentContext> stage2 = new InitializeTorrentProcessingStage<>(stage3, connectionPool,
-                torrentRegistry, dataWorker, bufferedPieceRegistry, eventSink, config);
-
-        ProcessingStage<TorrentContext> stage1 = new CreateSessionStage<>(stage2, torrentRegistry, eventSource,
-                connectionSource, messageDispatcher, messagingAgents, config);
-
-        ProcessingStage<TorrentContext> stage0 = new FetchTorrentStage(stage1, eventSink);
-
-        return new ChainProcessor<>(stage0, executor, new TorrentContextFinalizer<>(torrentRegistry, eventSink));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected ChainProcessor<MagnetContext> createMagnetProcessor() {
-
-        ProcessingStage<MagnetContext> stage5 = new SeedStage<>(null, torrentRegistry);
-
-        ProcessingStage<MagnetContext> stage4 = new ProcessMagnetTorrentStage(stage5, torrentRegistry, peerRegistry,
-                trackerService, eventSink);
-
-        ProcessingStage<MagnetContext> stage3 = new ChooseFilesStage<>(stage4, torrentRegistry, config);
-
-        ProcessingStage<MagnetContext> stage2 = new InitializeMagnetTorrentProcessingStage(stage3, connectionPool,
-                torrentRegistry, dataWorker, bufferedPieceRegistry, eventSink, config);
-
-        ProcessingStage<MagnetContext> stage1 = new FetchMetadataStage(stage2, metadataService, torrentRegistry,
-                peerRegistry, eventSink, config);
-
-        ProcessingStage<MagnetContext> stage0 = new CreateSessionStage<>(stage1, torrentRegistry, eventSource,
-                connectionSource, messageDispatcher, messagingAgents, config);
-
-        return new ChainProcessor<>(stage0, executor, new TorrentContextFinalizer<>(torrentRegistry, eventSink));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     @Override
     public <C extends ProcessingContext> Processor<C> processor(Class<C> contextType) {
-        return (Processor<C>) processors.get(contextType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

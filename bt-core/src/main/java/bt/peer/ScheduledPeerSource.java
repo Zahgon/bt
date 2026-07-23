@@ -13,13 +13,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.peer;
 
 import bt.net.Peer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.time.Duration;
 import java.util.Collection;
 import java.util.Queue;
@@ -41,10 +39,15 @@ public abstract class ScheduledPeerSource implements PeerSource {
     private static final Logger LOGGER = LoggerFactory.getLogger(ScheduledPeerSource.class);
 
     private final ExecutorService executor;
+
     private final ReentrantLock lock;
+
     private final AtomicReference<Future<?>> futureOptional;
+
     private final Queue<Peer> peers;
+
     private final Duration trackerTimeout;
+
     private boolean firstUpdate = true;
 
     public ScheduledPeerSource(ExecutorService executor, Duration trackerTimeout) {
@@ -57,15 +60,12 @@ public abstract class ScheduledPeerSource implements PeerSource {
 
     @Override
     public Collection<Peer> getPeers() {
-        return peers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean update() {
-        if (peers.isEmpty()) {
-            schedulePeerCollection();
-        }
-        return !peers.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void schedulePeerCollection() {
@@ -77,10 +77,8 @@ public abstract class ScheduledPeerSource implements PeerSource {
                         waitForFutureAndLogExceptions(future);
                     }
                 }
-
                 if (futureOptional.get() == null) {
                     futureOptional.set(executor.submit(() -> collectPeers(peers::add)));
-
                     // on the first announce, wait for the job to complete, otherwise it can be async
                     if (firstUpdate) {
                         waitForFutureAndLogExceptions(futureOptional.get());

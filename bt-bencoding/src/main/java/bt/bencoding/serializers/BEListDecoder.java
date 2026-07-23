@@ -13,19 +13,18 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.bencoding.serializers;
 
 import bt.bencoding.BEType;
 import bt.bencoding.model.BEObject;
 import bt.bencoding.types.BEList;
-
 import java.util.ArrayList;
 import java.util.List;
 
 class BEListDecoder extends BEPrefixedTypeDecoder<BEList> {
 
     private final List<BEObject<?>> objects;
+
     private BEObjectDecoder<? extends BEObject<?>> builder;
 
     BEListDecoder() {
@@ -34,31 +33,21 @@ class BEListDecoder extends BEPrefixedTypeDecoder<BEList> {
 
     @Override
     protected boolean doAccept(int b) {
-
-        if (builder == null) {
-            BEType type = BEParser.getTypeForPrefix((char) b);
-            builder = BEParser.builderForType(type);
-        }
-        if (!builder.accept(b)) {
-            objects.add(builder.build());
-            builder = null;
-            return accept(b, false);
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean acceptEOF() {
-        return builder == null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected BEList doBuild(byte[] content) {
-        return new BEList(content, objects);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public BEType getType() {
-        return BEType.LIST;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.service;
 
 /**
@@ -24,7 +23,9 @@ package bt.service;
 public class Version {
 
     private final int major;
+
     private final int minor;
+
     private final boolean snapshot;
 
     /**
@@ -36,33 +37,20 @@ public class Version {
         this.snapshot = snapshot;
     }
 
-    /**
-     * @since 1.0
-     */
     public int getMajor() {
-        return major;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @since 1.0
-     */
     public int getMinor() {
-        return minor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @since 1.0
-     */
     public boolean isSnapshot() {
-        return snapshot;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        String version = major + "." + minor;
-        if (snapshot) {
-            version += " (Snapshot)";
-        }
-        return version;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

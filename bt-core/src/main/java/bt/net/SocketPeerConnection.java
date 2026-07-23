@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.net;
 
 import bt.metainfo.TorrentId;
@@ -22,7 +21,6 @@ import bt.protocol.Message;
 import com.google.common.base.MoreObjects;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicLong;
@@ -40,7 +38,9 @@ public class SocketPeerConnection implements PeerConnection {
     private static final long WAIT_BETWEEN_READS = 100L;
 
     private final AtomicReference<TorrentId> torrentId;
+
     private final Peer remotePeer;
+
     private final int remotePort;
 
     private final ChannelHandler handler;
@@ -48,6 +48,7 @@ public class SocketPeerConnection implements PeerConnection {
     private final AtomicLong lastActive;
 
     private final ReentrantLock readLock;
+
     private final Condition condition;
 
     SocketPeerConnection(Peer remotePeer, int remotePort, ChannelHandler handler) {
@@ -60,78 +61,29 @@ public class SocketPeerConnection implements PeerConnection {
         this.condition = this.readLock.newCondition();
     }
 
-    /**
-     * @since 1.0
-     */
     @Override
     public TorrentId setTorrentId(TorrentId torrentId) {
-        return this.torrentId.getAndSet(torrentId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TorrentId getTorrentId() {
-        return torrentId.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public synchronized Message readMessageNow() throws IOException {
-        Message message = handler.receive();
-        if (message != null) {
-            updateLastActive();
-            if (LOGGER.isTraceEnabled()) {
-                LOGGER.trace("Received message from peer: " + getPeerString() + " -- " + message);
-            }
-        }
-        return message;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public synchronized Message readMessage(long timeout) throws IOException {
-        Message message = readMessageNow();
-        if (message == null) {
-
-            long started = System.currentTimeMillis();
-            long remaining = timeout;
-
-            // ... wait for the incoming message
-            while (!handler.isClosed()) {
-                try {
-                    readLock.lock();
-                    try {
-                        condition.await(timeout < WAIT_BETWEEN_READS? timeout : WAIT_BETWEEN_READS, TimeUnit.MILLISECONDS);
-                    } catch (InterruptedException e) {
-                        throw new RuntimeException("Unexpectedly interrupted", e);
-                    }
-                    remaining -= WAIT_BETWEEN_READS;
-                    message = readMessageNow();
-                    if (message != null) {
-                        if (LOGGER.isTraceEnabled()) {
-                            LOGGER.trace("Received message from peer: " + getPeerString() + " -- " + message +
-                                    " (in " + (System.currentTimeMillis() - started) + " ms)");
-                        }
-                        return message;
-                    } else if (remaining <= 0) {
-                        if (LOGGER.isTraceEnabled()) {
-                            LOGGER.trace("Failed to read message from peer: " + getPeerString() +
-                                    " (in " + (System.currentTimeMillis() - started) + " ms)");
-                        }
-                        return null;
-                    }
-                } finally {
-                    readLock.unlock();
-                }
-            }
-        }
-        return message;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public synchronized void postMessage(Message message) {
-        updateLastActive();
-        if (LOGGER.isTraceEnabled()) {
-            LOGGER.trace("Sending message to peer: " + getPeerString() + " -- " + message);
-        }
-        handler.send(message);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void updateLastActive() {
@@ -140,41 +92,32 @@ public class SocketPeerConnection implements PeerConnection {
 
     @Override
     public Peer getRemotePeer() {
-        return remotePeer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getRemotePort() {
-        return remotePort;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void closeQuietly() {
-        try {
-            close();
-        } catch (IOException e) {
-            LOGGER.warn("Failed to close connection for peer: " + getPeerString(), e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() throws IOException {
-        if (!isClosed()) {
-            if (LOGGER.isTraceEnabled()) {
-                LOGGER.trace("Closing connection for peer: " + getPeerString());
-            }
-            handler.close();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isClosed() {
-        return handler.isClosed();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long getLastActive() {
-        return lastActive.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String getPeerString() {
@@ -183,11 +126,6 @@ public class SocketPeerConnection implements PeerConnection {
 
     @Override
     public String toString() {
-        return MoreObjects.toStringHelper(this)
-                .add("torrentId", torrentId)
-                .add("remotePeer", remotePeer)
-                .add("remotePort", remotePort)
-                .add("lastActive", lastActive)
-                .toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

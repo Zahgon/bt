@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.protocol;
 
 import bt.BtException;
@@ -38,7 +37,9 @@ public final class Handshake implements Message {
     private static final int UPPER_RESERVED_BOUND = 8 * 8 - 1;
 
     private byte[] reserved;
+
     private TorrentId torrentId;
+
     private PeerId peerId;
 
     /**
@@ -50,60 +51,33 @@ public final class Handshake implements Message {
         this.peerId = peerId;
     }
 
-    /**
-     * Check if a reserved bit is set.
-     *
-     * @param bitIndex Index of a bit to check (0..63 inclusive)
-     * @return true if this bit is set to 1
-     * @since 1.0
-     */
     public boolean isReservedBitSet(int bitIndex) {
-        return Protocols.getBit(reserved, BitOrder.LITTLE_ENDIAN, bitIndex) == 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set a reserved bit.
-     *
-     * @param bitIndex Index of a bit to set (0..63 inclusive)
-     * @since 1.0
-     */
     public void setReservedBit(int bitIndex) {
-        if (bitIndex < 0 || bitIndex > UPPER_RESERVED_BOUND) {
-            throw new BtException("Illegal bit index: " + bitIndex +
-                    ". Expected index in range [0.." + UPPER_RESERVED_BOUND + "]");
-        }
-        Protocols.setBit(reserved, BitOrder.LITTLE_ENDIAN, bitIndex);
-        // check range
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @since 1.0
-     */
     public byte[] getReserved() {
-        return reserved;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @since 1.0
-     */
     public TorrentId getTorrentId() {
-        return torrentId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @since 1.0
-     */
     public PeerId getPeerId() {
-        return peerId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "[" + this.getClass().getSimpleName() + "]";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Integer getMessageId() {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

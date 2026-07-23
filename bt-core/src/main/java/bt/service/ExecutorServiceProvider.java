@@ -13,13 +13,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.service;
 
 import bt.runtime.Config;
 import com.google.inject.Inject;
 import com.google.inject.Provider;
-
 import java.util.Objects;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -32,7 +30,9 @@ import java.util.concurrent.atomic.AtomicInteger;
 public class ExecutorServiceProvider implements Provider<ExecutorService> {
 
     private volatile ExecutorService executorService;
+
     private final Object lock;
+
     private final Config config;
 
     @Inject
@@ -43,30 +43,10 @@ public class ExecutorServiceProvider implements Provider<ExecutorService> {
 
     @Override
     public ExecutorService get() {
-
-        if (executorService == null) {
-            synchronized (lock) {
-                if (executorService == null) {
-                    executorService = Executors.newCachedThreadPool(new ThreadFactory() {
-
-                        private AtomicInteger threadId = new AtomicInteger(1);
-
-                        @Override
-                        public Thread newThread(Runnable r) {
-                            return new Thread(r, Objects.requireNonNull(getNamePrefix()) + "-" + threadId.getAndIncrement());
-                        }
-                    });
-                }
-            }
-        }
-
-        return executorService;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @since 1.6
-     */
     protected String getNamePrefix() {
-        return String.format("%d.bt.service.executor-thread", config.getAcceptorPort());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

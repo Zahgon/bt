@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.bencoding.serializers;
 
 /**
@@ -41,13 +40,7 @@ public class BtParseException extends RuntimeException {
         this.scannedContents = scannedContents;
     }
 
-    /**
-     * Get the scanned portion of the source document.
-     *
-     * @return Scanned portion of the source document
-     * @since 1.0
-     */
     public byte[] getScannedContents() {
-        return scannedContents;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

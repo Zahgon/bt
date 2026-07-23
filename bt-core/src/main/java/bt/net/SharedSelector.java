@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.net;
 
 import java.io.IOException;
@@ -34,7 +33,9 @@ import java.util.concurrent.locks.ReentrantReadWriteLock;
 public class SharedSelector extends Selector {
 
     private final Selector delegate;
+
     private final ReentrantReadWriteLock registrationLock;
+
     private volatile boolean selectInProgress;
 
     public SharedSelector(Selector delegate) {
@@ -44,94 +45,54 @@ public class SharedSelector extends Selector {
 
     @Override
     public boolean isOpen() {
-        return delegate.isOpen();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SelectorProvider provider() {
-        return delegate.provider();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<SelectionKey> keys() {
-        return delegate.keys();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<SelectionKey> selectedKeys() {
-        return delegate.selectedKeys();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int selectNow() throws IOException {
-        registrationLock.writeLock().lock();
-        try {
-            selectInProgress = true;
-            return delegate.selectNow();
-        } finally {
-            selectInProgress = false;
-            registrationLock.writeLock().unlock();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int select(long timeout) throws IOException {
-        registrationLock.writeLock().lock();
-        try {
-            selectInProgress = true;
-            return delegate.select(timeout);
-        } finally {
-            selectInProgress = false;
-            registrationLock.writeLock().unlock();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int select() throws IOException {
-        registrationLock.writeLock().lock();
-        try {
-            selectInProgress = true;
-            return delegate.select();
-        } finally {
-            selectInProgress = false;
-            registrationLock.writeLock().unlock();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Selector wakeup() {
-        return delegate.wakeup();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Atomically wakeup and register the provided channel.
-     *
-     * @since 1.5
-     */
     public void wakeupAndRegister(SelectableChannel channel, int ops, Object attachment) {
-        while (!registrationLock.readLock().tryLock()) {
-            // try to prevent lots of wakeup calls,
-            // when multiple channels are being registered simultaneously;
-            // no guarantees though
-            if (selectInProgress) {
-                delegate.wakeup();
-            }
-        }
-        try {
-            channel.register(delegate, ops, attachment);
-        } catch (ClosedChannelException e) {
-            throw new RuntimeException("Failed to register channel", e);
-        } finally {
-            registrationLock.readLock().unlock();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() throws IOException {
-        delegate.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<SelectionKey> keyFor(SelectableChannel channel) {
-        return Optional.ofNullable(channel.keyFor(delegate));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

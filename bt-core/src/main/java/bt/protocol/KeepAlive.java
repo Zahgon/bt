@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.protocol;
 
 /**
@@ -26,20 +25,17 @@ public final class KeepAlive implements Message {
 
     private static final KeepAlive instance = new KeepAlive();
 
-    /**
-     * @since 1.0
-     */
     public static KeepAlive instance() {
-        return instance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "[" + this.getClass().getSimpleName() + "]";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Integer getMessageId() {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

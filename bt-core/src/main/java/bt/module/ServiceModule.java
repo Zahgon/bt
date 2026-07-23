@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.module;
 
 import bt.data.ChunkVerifier;
@@ -81,7 +80,6 @@ import com.google.inject.Provides;
 import com.google.inject.Singleton;
 import com.google.inject.multibindings.MapBinder;
 import com.google.inject.multibindings.Multibinder;
-
 import java.io.IOException;
 import java.net.InetSocketAddress;
 import java.nio.channels.Selector;
@@ -95,16 +93,8 @@ import java.util.concurrent.ExecutorService;
  */
 public class ServiceModule implements Module {
 
-    /**
-     * Returns the extender for contributing custom extensions to the ServiceModule.
-     * Should be invoked from the dependent Module's {@link Module#configure(Binder)} method.
-     *
-     * @param binder DI binder passed to the Module that invokes this method.
-     * @return Extender for contributing custom extensions
-     * @since 1.5
-     */
     public static ServiceModuleExtender extend(Binder binder) {
-        return new ServiceModuleExtender(binder);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -154,126 +144,55 @@ public class ServiceModule implements Module {
 
     @Override
     public void configure(Binder binder) {
-        binder.bind(Config.class).toInstance(config);
-
-        ServiceModule.extend(binder).initAllExtensions()
-                .addTrackerFactory(UdpTrackerFactory.class, "udp")
-                .addConnectionAcceptor(SocketChannelConnectionAcceptor.class);
-
-        // core services that contribute startup lifecycle bindings and should be instantiated eagerly
-        binder.bind(BlockCache.class).to(NoCache.class).asEagerSingleton();
-        binder.bind(IMessageDispatcher.class).to(MessageDispatcher.class).asEagerSingleton();
-        binder.bind(IConnectionSource.class).to(ConnectionSource.class).asEagerSingleton();
-        binder.bind(IPeerConnectionPool.class).to(PeerConnectionPool.class).asEagerSingleton();
-        binder.bind(IPeerRegistry.class).to(PeerRegistry.class).asEagerSingleton();
-        binder.bind(DataReceiver.class).to(DataReceivingLoop.class).asEagerSingleton();
-
-        // other services
-        binder.bind(IMetadataService.class).to(MetadataService.class).in(Singleton.class);
-        binder.bind(ApplicationService.class).to(ClasspathApplicationService.class).in(Singleton.class);
-        binder.bind(IdentityService.class).to(VersionAwareIdentityService.class).in(Singleton.class);
-        binder.bind(ITrackerService.class).to(TrackerService.class).in(Singleton.class);
-        binder.bind(IMetadataService.class).to(MetadataService.class).in(Singleton.class);
-        binder.bind(TorrentRegistry.class).to(AdhocTorrentRegistry.class).in(Singleton.class);
-        binder.bind(IRuntimeLifecycleBinder.class).to(RuntimeLifecycleBinder.class).in(Singleton.class);
-        binder.bind(ProcessorFactory.class).to(TorrentProcessorFactory.class).in(Singleton.class);
-        binder.bind(IBufferManager.class).to(BufferManager.class).in(Singleton.class);
-        binder.bind(IChannelPipelineFactory.class).to(ChannelPipelineFactory.class).in(Singleton.class);
-        binder.bind(IBufferedPieceRegistry.class).to(BufferedPieceRegistry.class).in(Singleton.class);
-
-        // single instance of event bus provides two different injectable services
-        binder.bind(EventSink.class).to(EventBus.class).in(Singleton.class);
-        binder.bind(EventSource.class).to(EventBus.class).in(Singleton.class);
-
-        binder.bind(ExecutorService.class).annotatedWith(ClientExecutor.class)
-                .toProvider(ExecutorServiceProvider.class).in(Singleton.class);
-
-        binder.bind(PortMappingInitializer.class).asEagerSingleton();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Provides
     @Singleton
     public Digester provideDigester(Config config) {
-        return SHA1Digester.newDigester(config.getHashingBufferSize());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Provides
     @Singleton
     public ChunkVerifier provideVerifier(Config config, Digester digester) {
-        return new DefaultChunkVerifier(digester, config.getNumOfHashingThreads());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Provides
     @Singleton
     public IDataDescriptorFactory provideDataDescriptorFactory(Config config, EventSource eventSource, ChunkVerifier verifier) {
-        DataReaderFactory dataReaderFactory = new DataReaderFactory(eventSource);
-        return new DataDescriptorFactory(dataReaderFactory, verifier, config.getTransferBlockSize());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Provides
     @Singleton
-    public DataWorker provideDataWorker(
-            IRuntimeLifecycleBinder lifecycleBinder,
-            TorrentRegistry torrentRegistry,
-            ChunkVerifier verifier,
-            BlockCache blockCache,
-            Config config) {
-        return new DefaultDataWorker(lifecycleBinder, torrentRegistry, verifier, blockCache, config);
+    public DataWorker provideDataWorker(IRuntimeLifecycleBinder lifecycleBinder, TorrentRegistry torrentRegistry, ChunkVerifier verifier, BlockCache blockCache, Config config) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Provides
     @Singleton
     public EventBus provideEventBus() {
-        return new EventBus();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Provides
     @Singleton
     @PeerConnectionSelector
     public SharedSelector provideSelector(IRuntimeLifecycleBinder lifecycleBinder) {
-        SharedSelector selector;
-        try {
-            selector = new SharedSelector(Selector.open());
-        } catch (IOException e) {
-            throw new RuntimeException("Failed to get I/O selector", e);
-        }
-
-        Runnable shutdownRoutine = () -> {
-            try {
-                selector.close();
-            } catch (IOException e) {
-                throw new RuntimeException("Failed to close selector", e);
-            }
-        };
-        lifecycleBinder.addBinding(LifecycleEvent.SHUTDOWN,
-                LifecycleBinding.bind(shutdownRoutine).description("Shutdown selector").build());
-
-        return selector;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Provides
     @Singleton
-    public IPeerConnectionFactory providePeerConnectionFactory(
-            @PeerConnectionSelector SharedSelector selector,
-            IConnectionHandlerFactory connectionHandlerFactory,
-            @BitTorrentProtocol MessageHandler<Message> bittorrentProtocol,
-            TorrentRegistry torrentRegistry,
-            IChannelPipelineFactory channelPipelineFactory,
-            IBufferManager bufferManager,
-            DataReceiver dataReceiver,
-            EventSource eventSource,
-            Config config) {
-        return new PeerConnectionFactory(selector, connectionHandlerFactory, channelPipelineFactory,
-                bittorrentProtocol, torrentRegistry, bufferManager, dataReceiver, eventSource, config);
+    public IPeerConnectionFactory providePeerConnectionFactory(@PeerConnectionSelector SharedSelector selector, IConnectionHandlerFactory connectionHandlerFactory, @BitTorrentProtocol MessageHandler<Message> bittorrentProtocol, TorrentRegistry torrentRegistry, IChannelPipelineFactory channelPipelineFactory, IBufferManager bufferManager, DataReceiver dataReceiver, EventSource eventSource, Config config) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Provides
     @Singleton
-    public SocketChannelConnectionAcceptor provideSocketChannelConnectionAcceptor(
-            @PeerConnectionSelector SharedSelector selector,
-            IPeerConnectionFactory connectionFactory,
-            Config config) {
-        InetSocketAddress localAddress = new InetSocketAddress(config.getAcceptorAddress(), config.getAcceptorPort());
-        return new SocketChannelConnectionAcceptor(selector, connectionFactory, localAddress);
+    public SocketChannelConnectionAcceptor provideSocketChannelConnectionAcceptor(@PeerConnectionSelector SharedSelector selector, IPeerConnectionFactory connectionFactory, Config config) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

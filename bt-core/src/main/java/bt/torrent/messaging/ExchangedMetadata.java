@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.torrent.messaging;
 
 import bt.data.BlockSet;
@@ -29,16 +28,17 @@ import bt.data.range.Ranges;
 class ExchangedMetadata {
 
     private volatile Range<BlockRange<ByteRange>> metadata;
+
     private volatile BlockSet metadataBlocks;
 
     private volatile byte[] digest;
+
     private final Object digestLock;
 
     ExchangedMetadata(byte[] data, int blockSize) {
         BlockRange<ByteRange> range = Ranges.blockRange(new ByteRange(data), blockSize);
         this.metadata = Ranges.synchronizedRange(range);
         this.metadataBlocks = Ranges.synchronizedBlockSet(range.getBlockSet());
-
         this.digestLock = new Object();
     }
 
@@ -47,69 +47,35 @@ class ExchangedMetadata {
     }
 
     public boolean isBlockPresent(int blockIndex) {
-        return metadataBlocks.isPresent(blockIndex);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setBlock(int blockIndex, byte[] block) {
-        validateBlockIndex(blockIndex);
-        metadata.getSubrange(blockIndex * metadataBlocks.blockSize()).putBytes(block);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getBlockCount() {
-        return metadataBlocks.blockCount();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isComplete() {
-        return metadataBlocks.isComplete();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @throws IllegalStateException if metadata is not complete
-     * @see #isComplete()
-     */
     public byte[] getSha1Digest() {
-        if (!metadataBlocks.isComplete()) {
-            throw new IllegalStateException("Metadata is not complete");
-        }
-
-        if (digest == null) {
-            synchronized (digestLock) {
-                if (digest == null) {
-                    digest = SHA1Digester.newDigester().digest(metadata);
-                }
-            }
-        }
-        return digest;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @throws IllegalStateException if metadata is not complete
-     * @see #isComplete()
-     */
     public byte[] getBytes() {
-        if (!metadataBlocks.isComplete()) {
-            throw new IllegalStateException("Metadata is not complete");
-        }
-
-        return metadata.getBytes();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public byte[] getBlock(int blockIndex) {
-        validateBlockIndex(blockIndex);
-
-        int blockLength;
-        // last piece may be smaller than the rest
-        if (blockIndex == metadataBlocks.blockCount() - 1) {
-            blockLength = (int) metadataBlocks.lastBlockSize();
-        } else {
-            blockLength = (int) metadataBlocks.blockSize();
-        }
-
-        return metadata.getSubrange(blockIndex * metadataBlocks.blockSize(), blockLength).getBytes();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int length() {
-        return (int) metadata.length();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void validateBlockIndex(int blockIndex) {

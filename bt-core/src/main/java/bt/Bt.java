@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt;
 
 import bt.runtime.BtRuntime;
@@ -25,21 +24,11 @@ import bt.runtime.BtRuntime;
  */
 public class Bt {
 
-    /**
-     * Create a standalone client builder with a private runtime
-     *
-     * @since 1.1
-     */
     public static StandaloneClientBuilder client() {
-        return new StandaloneClientBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create a standard client builder with the provided runtime
-     *
-     * @since 1.1
-     */
     public static BtClientBuilder client(BtRuntime runtime) {
-        return new BtClientBuilder().runtime(runtime);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

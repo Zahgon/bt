@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.protocol.handler;
 
 import bt.net.buffer.ByteBufferView;
@@ -21,9 +20,7 @@ import bt.protocol.DecodingContext;
 import bt.protocol.EncodingContext;
 import bt.protocol.Have;
 import bt.protocol.InvalidMessageException;
-
 import java.nio.ByteBuffer;
-
 import static bt.protocol.Protocols.readInt;
 import static bt.protocol.Protocols.verifyPayloadHasLength;
 
@@ -35,13 +32,12 @@ public final class HaveHandler extends UniqueMessageHandler<Have> {
 
     @Override
     public int doDecode(DecodingContext context, ByteBufferView buffer) {
-        verifyPayloadHasLength(Have.class, 4, buffer.remaining());
-        return decodeHave(context, buffer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean doEncode(EncodingContext context, Have message, ByteBuffer buffer) {
-        return writeHave(message.getPieceIndex(), buffer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // have: <len=0005><id=4><piece index>
@@ -52,22 +48,18 @@ public final class HaveHandler extends UniqueMessageHandler<Have> {
         if (buffer.remaining() < Integer.BYTES) {
             return false;
         }
-
         buffer.putInt(pieceIndex);
         return true;
     }
 
     private static int decodeHave(DecodingContext context, ByteBufferView buffer) {
-
         int consumed = 0;
         int length = Integer.BYTES;
-
         if (buffer.remaining() >= length) {
             int pieceIndex = readInt(buffer);
             context.setMessage(new Have(pieceIndex));
             consumed = length;
         }
-
         return consumed;
     }
 }

@@ -13,11 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.torrent.selector;
 
 import bt.data.Bitfield;
-
 import java.util.function.IntPredicate;
 
 public class IncompletePiecesValidator implements IntPredicate {
@@ -30,7 +28,7 @@ public class IncompletePiecesValidator implements IntPredicate {
 
     @Override
     public boolean test(int pieceIndex) {
-        return !isComplete(pieceIndex);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean isComplete(int pieceIndex) {

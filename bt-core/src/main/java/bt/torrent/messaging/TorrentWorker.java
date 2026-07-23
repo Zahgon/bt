@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.torrent.messaging;
 
 import bt.data.LocalBitfield;
@@ -31,7 +30,6 @@ import bt.runtime.Config;
 import bt.torrent.BitfieldBasedStatistics;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.time.Duration;
 import java.util.Collections;
 import java.util.HashSet;
@@ -56,45 +54,49 @@ public class TorrentWorker {
     private static final Logger LOGGER = LoggerFactory.getLogger(TorrentWorker.class);
 
     private static final Duration UPDATE_ASSIGNMENTS_OPTIONAL_INTERVAL = Duration.ofSeconds(1);
+
     private static final Duration UPDATE_ASSIGNMENTS_MANDATORY_INTERVAL = Duration.ofSeconds(5);
 
     private TorrentId torrentId;
+
     private IMessageDispatcher dispatcher;
+
     private Config config;
 
     private final IConnectionSource connectionSource;
+
     private IPeerWorkerFactory peerWorkerFactory;
 
     private final ConcurrentMap<ConnectionKey, PieceAnnouncingPeerWorker> peerMap;
+
     // This is an atomic measure of the length of peerMap, to avoid synchronization which may result
     // in deadlock. It is eventually consistent.
     private final AtomicInteger peerCount;
 
     private final int MAX_CONCURRENT_ACTIVE_CONNECTIONS;
+
     private final int MAX_TOTAL_CONNECTIONS;
+
     private Map<ConnectionKey, Long> timeoutedPeers;
+
     private Queue<ConnectionKey> disconnectedPeers;
+
     private Map<ConnectionKey, Message> interestUpdates;
+
     private long lastUpdatedAssignments;
+
     private long lastNumInterestingPeers;
 
     private Supplier<LocalBitfield> bitfieldSupplier;
+
     private Supplier<Assignments> assignmentsSupplier;
+
     private Supplier<BitfieldBasedStatistics> statisticsSupplier;
 
-    public TorrentWorker(TorrentId torrentId,
-                         IMessageDispatcher dispatcher,
-                         IConnectionSource connectionSource,
-                         IPeerWorkerFactory peerWorkerFactory,
-                         Supplier<LocalBitfield> bitfieldSupplier,
-                         Supplier<Assignments> assignmentsSupplier,
-                         Supplier<BitfieldBasedStatistics> statisticsSupplier,
-                         EventSource eventSource,
-                         Config config) {
+    public TorrentWorker(TorrentId torrentId, IMessageDispatcher dispatcher, IConnectionSource connectionSource, IPeerWorkerFactory peerWorkerFactory, Supplier<LocalBitfield> bitfieldSupplier, Supplier<Assignments> assignmentsSupplier, Supplier<BitfieldBasedStatistics> statisticsSupplier, EventSource eventSource, Config config) {
         this.torrentId = torrentId;
         this.dispatcher = dispatcher;
         this.config = config;
-
         this.connectionSource = connectionSource;
         this.peerWorkerFactory = peerWorkerFactory;
         this.peerMap = new ConcurrentHashMap<>();
@@ -104,15 +106,11 @@ public class TorrentWorker {
         this.timeoutedPeers = new ConcurrentHashMap<>();
         this.disconnectedPeers = new LinkedBlockingQueue<>();
         this.interestUpdates = new ConcurrentHashMap<>();
-
         this.bitfieldSupplier = bitfieldSupplier;
         this.assignmentsSupplier = assignmentsSupplier;
         this.statisticsSupplier = statisticsSupplier;
-
         eventSource.onPeerDiscovered(torrentId, e -> onPeerDiscovered(e.getPeer()));
-
         eventSource.onPeerConnected(torrentId, e -> onPeerConnected(e.getConnectionKey()));
-
         eventSource.onPeerDisconnected(torrentId, e -> onPeerDisconnected(e.getConnectionKey()));
     }
 
@@ -152,9 +150,7 @@ public class TorrentWorker {
 
     private boolean tryAddPeerWithLimits() {
         // Increase the peer count if we're under the limit. Otherwise, keep it the same.
-        int prevPeerCount = peerCount
-                .getAndUpdate(currPeerCount -> underPeerLimit(currPeerCount) ? currPeerCount + 1 : currPeerCount);
-
+        int prevPeerCount = peerCount.getAndUpdate(currPeerCount -> underPeerLimit(currPeerCount) ? currPeerCount + 1 : currPeerCount);
         // if the count before the CAS was within the limit, we incremented the peer count and can add this peer.
         // if it was not under the limit, we're full, didn't change the count and cannot add this peer.
         return underPeerLimit(prevPeerCount);
@@ -173,12 +169,10 @@ public class TorrentWorker {
 
     private Message produce(ConnectionKey connectionKey) {
         Message message = null;
-
         PieceAnnouncingPeerWorker worker = getWorker(connectionKey);
         if (worker != null) {
             LocalBitfield bitfield = getBitfield();
             Assignments assignments = getAssignments();
-
             if (bitfield != null && assignments != null && (bitfield.getPiecesRemaining() > 0 || assignments.count() > 0)) {
                 inspectAssignment(connectionKey, worker, assignments);
                 if (shouldUpdateAssignments(assignments)) {
@@ -192,7 +186,6 @@ public class TorrentWorker {
                 message = worker.get();
             }
         }
-
         return message;
     }
 
@@ -218,17 +211,14 @@ public class TorrentWorker {
             }
         } else if (!connectionState.isPeerChoking()) {
             if (mightCreateMoreAssignments(assignments)) {
-                assignments.assign(connectionKey)
-                        .ifPresent(newAssignment -> newAssignment.start(connectionState));
+                assignments.assign(connectionKey).ifPresent(newAssignment -> newAssignment.start(connectionState));
             }
         }
     }
 
     private boolean shouldUpdateAssignments(Assignments assignments) {
-        return lastNumInterestingPeers == 0 || // Immediately update assigment if we previously had no interesting peers
-                (timeSinceLastUpdated() > UPDATE_ASSIGNMENTS_OPTIONAL_INTERVAL.toMillis()
-                        && mightUseMoreAssignees(assignments))
-                || timeSinceLastUpdated() > UPDATE_ASSIGNMENTS_MANDATORY_INTERVAL.toMillis();
+        return // Immediately update assigment if we previously had no interesting peers
+        lastNumInterestingPeers == 0 || (timeSinceLastUpdated() > UPDATE_ASSIGNMENTS_OPTIONAL_INTERVAL.toMillis() && mightUseMoreAssignees(assignments)) || timeSinceLastUpdated() > UPDATE_ASSIGNMENTS_MANDATORY_INTERVAL.toMillis();
     }
 
     private boolean mightUseMoreAssignees(Assignments assignments) {
@@ -255,8 +245,7 @@ public class TorrentWorker {
                 if (assignment != null) {
                     assignments.remove(assignment);
                     if (LOGGER.isTraceEnabled()) {
-                        LOGGER.trace("Peer assignment removed due to DISCONNECT: peer {}, assignment {}",
-                                disconnectedPeer, assignment);
+                        LOGGER.trace("Peer assignment removed due to DISCONNECT: peer {}, assignment {}", disconnectedPeer, assignment);
                     }
                 }
             }
@@ -268,17 +257,13 @@ public class TorrentWorker {
     }
 
     private void processTimeoutedPeers() {
-        timeoutedPeers.entrySet().removeIf(entry ->
-                System.currentTimeMillis() - entry.getValue() >=
-                        config.getTimeoutedAssignmentPeerBanDuration().toMillis());
+        timeoutedPeers.entrySet().removeIf(entry -> System.currentTimeMillis() - entry.getValue() >= config.getTimeoutedAssignmentPeerBanDuration().toMillis());
     }
 
     private void updateAssignments(Assignments assignments) {
         interestUpdates.clear();
-
         Set<ConnectionKey> ready = new HashSet<>();
         Set<ConnectionKey> choking = new HashSet<>();
-
         peerMap.forEach((peer, worker) -> {
             boolean timeouted = timeoutedPeers.containsKey(peer);
             boolean disconnected = disconnectedPeers.contains(peer);
@@ -290,9 +275,7 @@ public class TorrentWorker {
                 }
             }
         });
-
         Set<ConnectionKey> interesting = assignments.update(ready, choking);
-
         ready.stream().filter(peer -> !interesting.contains(peer)).forEach(peer -> {
             PieceAnnouncingPeerWorker worker = getWorker(peer);
             if (worker != null) {
@@ -303,7 +286,6 @@ public class TorrentWorker {
                 }
             }
         });
-
         choking.forEach(peer -> {
             PieceAnnouncingPeerWorker worker = getWorker(peer);
             if (worker != null) {
@@ -319,7 +301,6 @@ public class TorrentWorker {
                 }
             }
         });
-
         lastUpdatedAssignments = System.currentTimeMillis();
         lastNumInterestingPeers = interesting.size();
     }
@@ -328,42 +309,22 @@ public class TorrentWorker {
         return new PieceAnnouncingPeerWorker(peerWorkerFactory.createPeerWorker(connectionKey));
     }
 
-    /**
-     * Called when a peer leaves the torrent processing session.
-     *
-     * @since 1.0
-     */
     public void removePeer(ConnectionKey connectionKey) {
-        PeerWorker removed = peerMap.remove(connectionKey);
-        if (removed != null) {
-            disconnectedPeers.add(connectionKey);
-            peerCount.decrementAndGet();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get all peers, that this torrent worker is currently working with.
-     *
-     * @since 1.9
-     */
     public Set<ConnectionKey> getPeers() {
-        return Collections.unmodifiableSet(peerMap.keySet());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get the current state of a connection with a particular peer.
-     *
-     * @return Connection state or null, if the peer is not connected to this torrent worker
-     * @since 1.0
-     */
     public ConnectionState getConnectionState(ConnectionKey connectionKey) {
-        PeerWorker worker = peerMap.get(connectionKey);
-        return (worker == null) ? null : worker.getConnectionState();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private class PieceAnnouncingPeerWorker implements PeerWorker {
 
         private final PeerWorker delegate;
+
         private final Queue<Have> pieceAnnouncements;
 
         PieceAnnouncingPeerWorker(PeerWorker delegate) {
@@ -373,36 +334,21 @@ public class TorrentWorker {
 
         @Override
         public ConnectionState getConnectionState() {
-            return delegate.getConnectionState();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void accept(Message message) {
-            delegate.accept(message);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Message get() {
-            Message message = pieceAnnouncements.poll();
-            ;
-            if (message != null) {
-                return message;
-            }
-
-            message = delegate.get();
-            if (message != null && Have.class.equals(message.getClass())) {
-                Have have = (Have) message;
-                peerMap.values().forEach(worker -> {
-                    if (this != worker) {
-                        worker.getPieceAnnouncements().add(have);
-                    }
-                });
-            }
-            return message;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         Queue<Have> getPieceAnnouncements() {
-            return pieceAnnouncements;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 

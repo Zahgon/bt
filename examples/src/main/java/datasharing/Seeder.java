@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package datasharing;
 
 import bt.Bt;
@@ -21,7 +20,6 @@ import bt.data.Storage;
 import bt.data.file.FileSystemStorage;
 import bt.runtime.BtClient;
 import bt.runtime.Config;
-
 import java.nio.file.Paths;
 
 public class Seeder {
@@ -29,28 +27,6 @@ public class Seeder {
     public static final int PORT = 6891;
 
     public static void main(String[] args) throws Exception {
-        Config config = new Config() {
-            @Override
-            public int getNumOfHashingThreads() {
-                return Runtime.getRuntime().availableProcessors() * 2;
-            }
-
-            @Override
-            public int getAcceptorPort() {
-                return PORT;
-            }
-        };
-
-        Storage storage = new FileSystemStorage(Paths.get("/Users", "sadpotato", "Downloads", "Swordsmen"));
-        BtClient client = Bt.client()
-                .config(config)
-                .storage(storage)
-                .torrent(Paths.get("/Users", "sadpotato", "Downloads", "swordsmen.torrent").toFile().toURI().toURL())
-                .autoLoadModules()
-                .afterTorrentFetched(torrent -> System.err.println("magnet:?xt=urn:btih:" + torrent.getTorrentId()))
-                .build();
-
-        System.err.println("Starting seeder...");
-        client.startAsync().join();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

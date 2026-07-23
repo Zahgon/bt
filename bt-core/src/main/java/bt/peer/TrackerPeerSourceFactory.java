@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.peer;
 
 import bt.event.EventSource;
@@ -24,7 +23,6 @@ import bt.service.IRuntimeLifecycleBinder;
 import bt.torrent.TorrentRegistry;
 import bt.tracker.AnnounceKey;
 import bt.tracker.ITrackerService;
-
 import java.time.Duration;
 import java.util.Collection;
 import java.util.Collections;
@@ -39,32 +37,30 @@ import java.util.concurrent.atomic.AtomicInteger;
 class TrackerPeerSourceFactory implements PeerSourceFactory {
 
     private final ITrackerService trackerService;
+
     private final TorrentRegistry torrentRegistry;
+
     private final Duration trackerQueryInterval;
+
     private final Duration trackerTimeout;
+
     private final ConcurrentMap<TorrentId, ConcurrentMap<AnnounceKey, TrackerPeerSource>> peerSources;
 
     private final ExecutorService executor;
 
-    public TrackerPeerSourceFactory(ITrackerService trackerService,
-                                    TorrentRegistry torrentRegistry,
-                                    IRuntimeLifecycleBinder lifecycleBinder,
-                                    EventSource eventSource,
-                                    Duration trackerQueryInterval,
-                                    Duration trackerTimeout,
-                                    int port) {
+    public TrackerPeerSourceFactory(ITrackerService trackerService, TorrentRegistry torrentRegistry, IRuntimeLifecycleBinder lifecycleBinder, EventSource eventSource, Duration trackerQueryInterval, Duration trackerTimeout, int port) {
         this.trackerService = trackerService;
         this.torrentRegistry = torrentRegistry;
         this.trackerQueryInterval = trackerQueryInterval;
         this.trackerTimeout = trackerTimeout;
         this.peerSources = new ConcurrentHashMap<>();
-
         this.executor = Executors.newCachedThreadPool(new ThreadFactory() {
+
             final AtomicInteger i = new AtomicInteger();
 
             @Override
             public Thread newThread(Runnable r) {
-                return new Thread(r, String.format("%d.bt.peer.tracker-peer-source-%d", port, i.incrementAndGet()));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         });
         eventSource.onTorrentStopped(null, e -> peerSources.remove(e.getTorrentId()));
@@ -73,50 +69,33 @@ class TrackerPeerSourceFactory implements PeerSourceFactory {
 
     @Override
     public PeerSource getPeerSource(TorrentId torrentId) {
-        Optional<Torrent> torrentOptional = torrentRegistry.getTorrent(torrentId);
-        if (!torrentOptional.isPresent()) {
-            // return a mock peer source instead of failing, because torrent might be being fetched at the time
-            return noopSource;
-        }
-
-        Torrent torrent = torrentOptional.get();
-        Optional<AnnounceKey> announceKey = torrent.getAnnounceKey();
-        if (!announceKey.isPresent()) {
-            throw new IllegalStateException("Torrent does not have an announce key");
-        }
-
-        return getOrCreateTrackerPeerSource(torrentId, announceKey.get());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @since 1.3
-     */
     public PeerSource getPeerSource(TorrentId torrentId, AnnounceKey announceKey) {
-        return getOrCreateTrackerPeerSource(torrentId, announceKey);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private TrackerPeerSource getOrCreateTrackerPeerSource(TorrentId torrentId, AnnounceKey announceKey) {
-        ConcurrentMap<AnnounceKey, TrackerPeerSource> torrentAnnouncerMap = peerSources.computeIfAbsent(torrentId,
-                k -> new ConcurrentHashMap<>());
-        TrackerPeerSource trackerPeerSource = torrentAnnouncerMap.computeIfAbsent(announceKey,
-                k -> createTrackerPeerSource(torrentId, announceKey));
+        ConcurrentMap<AnnounceKey, TrackerPeerSource> torrentAnnouncerMap = peerSources.computeIfAbsent(torrentId, k -> new ConcurrentHashMap<>());
+        TrackerPeerSource trackerPeerSource = torrentAnnouncerMap.computeIfAbsent(announceKey, k -> createTrackerPeerSource(torrentId, announceKey));
         return trackerPeerSource;
     }
 
     private TrackerPeerSource createTrackerPeerSource(TorrentId torrentId, AnnounceKey announceKey) {
-        return new TrackerPeerSource(executor, trackerService.getTracker(announceKey), torrentId,
-                trackerQueryInterval, trackerTimeout);
+        return new TrackerPeerSource(executor, trackerService.getTracker(announceKey), torrentId, trackerQueryInterval, trackerTimeout);
     }
 
     private static final PeerSource noopSource = new PeerSource() {
+
         @Override
         public boolean update() {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Collection<Peer> getPeers() {
-            return Collections.emptyList();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     };
 }

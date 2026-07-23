@@ -13,11 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.data.range;
 
 import bt.net.buffer.ByteBufferView;
-
 import java.nio.ByteBuffer;
 import java.util.concurrent.locks.ReadWriteLock;
 import java.util.concurrent.locks.ReentrantReadWriteLock;
@@ -56,106 +54,48 @@ public class SynchronizedRange<T extends Range<T>> implements Range<T>, Delegati
         this.lock = lock;
     }
 
-    /**
-     * {@inheritDoc}
-     *
-     * @since 1.2
-     */
     @Override
     public long length() {
-        return delegate.length();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     *
-     * Child subrange shares the same lock as its' parent range.
-     *
-     * @since 1.2
-     */
     @Override
     public SynchronizedRange<T> getSubrange(long offset, long length) {
-        return new SynchronizedRange<>(delegate.getSubrange(offset, length), lock);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     *
-     * Child subrange shares the same lock as its' parent range.
-     *
-     * @since 1.2
-     */
     @Override
     public SynchronizedRange<T> getSubrange(long offset) {
-        return new SynchronizedRange<>(delegate.getSubrange(offset), lock);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     *
-     * Blocks current thread if there are concurrent write operations in progress.
-     * Blocks all concurrent write operations.
-     *
-     * @since 1.2
-     */
     @Override
     public byte[] getBytes() {
-        lock.readLock().lock();
-        try {
-            return delegate.getBytes();
-        } finally {
-            lock.readLock().unlock();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean getBytes(ByteBuffer buffer) {
-        lock.readLock().lock();
-        try {
-            return delegate.getBytes(buffer);
-        } finally {
-            lock.readLock().unlock();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     *
-     * Blocks current thread if there are concurrent read or write operations in progress.
-     * Block all concurrent read or write operations.
-     *
-     * @since 1.2
-     */
     @Override
     public void putBytes(byte[] block) {
-        lock.writeLock().lock();
-        try {
-            delegate.putBytes(block);
-        } finally {
-            lock.writeLock().unlock();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void putBytes(ByteBufferView buffer) {
-        lock.writeLock().lock();
-        try {
-            delegate.putBytes(buffer);
-        } finally {
-            lock.writeLock().unlock();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @since 1.3
-     */
     protected ReadWriteLock getLock() {
-        return lock;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     @Override
     public T getDelegate() {
-        return (T) delegate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.net.pipeline;
 
 import bt.net.Peer;
@@ -27,7 +26,6 @@ import bt.protocol.Piece;
 import com.google.common.base.MoreObjects;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.nio.ByteBuffer;
 import java.util.ArrayDeque;
 import java.util.List;
@@ -38,28 +36,34 @@ import java.util.concurrent.LinkedBlockingQueue;
  * Inspired by Bip Buffer (https://www.codeproject.com/Articles/3479/The-Bip-Buffer-The-Circular-Buffer-with-a-Twist)
  */
 public class InboundMessageProcessor {
+
     private static final Logger LOGGER = LoggerFactory.getLogger(InboundMessageProcessor.class);
 
     private final Peer peer;
+
     private final ByteBuffer buffer;
+
     private final ByteBufferView bufferView;
+
     private final DecodingBufferView decodingView;
+
     private Region regionA;
+
     private Region regionB;
+
     private int undisposedDataOffset = -1;
 
     private final MessageDeserializer deserializer;
+
     private final List<BufferMutator> decoders;
+
     private final IBufferedPieceRegistry bufferedPieceRegistry;
 
     private final Queue<Message> messageQueue;
+
     private final Queue<BufferedDataWithOffset> bufferQueue;
 
-    public InboundMessageProcessor(Peer peer,
-                                   ByteBuffer buffer,
-                                   MessageDeserializer deserializer,
-                                   List<BufferMutator> decoders,
-                                   IBufferedPieceRegistry bufferedPieceRegistry) {
+    public InboundMessageProcessor(Peer peer, ByteBuffer buffer, MessageDeserializer deserializer, List<BufferMutator> decoders, IBufferedPieceRegistry bufferedPieceRegistry) {
         if (buffer.capacity() == 0) {
             // Note: buffer position and/or limit might not be zero because MSE attempt will have loaded the handshake.
             // if we enable encryption and the incoming connection is plain text
@@ -70,7 +74,6 @@ public class InboundMessageProcessor {
         this.deserializer = deserializer;
         this.decoders = decoders;
         this.bufferedPieceRegistry = bufferedPieceRegistry;
-
         this.bufferView = new DelegatingByteBufferView(buffer);
         this.decodingView = new DecodingBufferView(0, 0, 0);
         this.regionA = new Region(0, 0);
@@ -80,23 +83,11 @@ public class InboundMessageProcessor {
     }
 
     public Message pollMessage() {
-        return messageQueue.poll();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void processInboundData() {
-        try {
-            if (regionB == null) {
-                processA();
-            } else {
-                processAB();
-            }
-        } catch (Exception e) {
-            printDebugInfo(e.getMessage());
-            throw new RuntimeException(e);
-        }
-        if (LOGGER.isTraceEnabled()) {
-            printDebugInfo("Finished processing inbound data");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void printDebugInfo(String message) {
@@ -121,19 +112,11 @@ public class InboundMessageProcessor {
 
     private void processA() {
         reclaimDisposedBuffers();
-
         decodingView.undecodedLimit = buffer.position();
         decode();
-
         decodingView.unconsumedOffset += consumeA();
-
         // Resize region A
-        regionA.setOffsetAndLimit(
-                (undisposedDataOffset >= 0)
-                        ? undisposedDataOffset
-                        : decodingView.unconsumedOffset,
-                decodingView.undecodedLimit);
-
+        regionA.setOffsetAndLimit((undisposedDataOffset >= 0) ? undisposedDataOffset : decodingView.unconsumedOffset, decodingView.undecodedLimit);
         if (regionA.offset == regionA.limit) {
             // All data has been consumed, we can reset region A and decoding view
             buffer.limit(buffer.capacity());
@@ -181,7 +164,6 @@ public class InboundMessageProcessor {
 
     private void decode() {
         DecodingBufferView dbw = decodingView;
-
         if (dbw.undecodedOffset < dbw.undecodedLimit) {
             buffer.flip();
             decoders.forEach(mutator -> {
@@ -194,15 +176,13 @@ public class InboundMessageProcessor {
 
     private int consumeA() {
         DecodingBufferView dbw = decodingView;
-
         int consumed = 0;
         if (dbw.unconsumedOffset < dbw.undecodedOffset) {
             bufferView.limit(dbw.undecodedOffset);
             bufferView.position(dbw.unconsumedOffset);
-
             Message message;
             int prevPosition = buffer.position();
-            for (;;) {
+            for (; ; ) {
                 message = deserializer.deserialize(bufferView);
                 if (message == null) {
                     break;
@@ -224,12 +204,9 @@ public class InboundMessageProcessor {
 
     private void processAB() {
         reclaimDisposedBuffers();
-
         decodingView.undecodedLimit = buffer.position();
         decode();
-
         regionB.setLimit(decodingView.undecodedLimit);
-
         if (undisposedDataOffset >= regionA.offset) {
             regionA.setOffset(undisposedDataOffset);
         } else if (decodingView.unconsumedOffset >= regionA.offset) {
@@ -237,12 +214,12 @@ public class InboundMessageProcessor {
         } else {
             regionA.setOffset(regionA.limit);
         }
-
         int consumed = consumeAB();
         int consumedA, consumedB;
         if (decodingView.unconsumedOffset >= regionA.offset) {
             consumedA = Math.min(consumed, regionA.limit - decodingView.unconsumedOffset);
-            consumedB = consumed - consumedA; // non-negative
+            // non-negative
+            consumedB = consumed - consumedA;
             if (undisposedDataOffset < regionA.offset) {
                 regionA.setOffset(regionA.offset + consumedA);
             }
@@ -255,7 +232,6 @@ public class InboundMessageProcessor {
             consumedB = consumed;
             decodingView.unconsumedOffset += consumedB;
         }
-
         if (regionA.offset == regionA.limit) {
             // Data in region A has been fully processed,
             // so now we promote region B to become region A
@@ -287,32 +263,27 @@ public class InboundMessageProcessor {
 
     private int consumeAB() {
         DecodingBufferView dbw = decodingView;
-
         ByteBufferView splicedBuffer;
         int splicedBufferOffset;
         if (dbw.unconsumedOffset >= regionA.offset) {
             ByteBuffer regionAView = buffer.duplicate();
             regionAView.limit(regionA.limit);
             regionAView.position(dbw.unconsumedOffset);
-
             ByteBuffer regionBView = buffer.duplicate();
             regionBView.limit(dbw.undecodedOffset);
             regionBView.position(regionB.offset);
-
             splicedBuffer = new SplicedByteBufferView(regionAView, regionBView);
             splicedBufferOffset = dbw.unconsumedOffset;
         } else {
             ByteBuffer regionBView = buffer.duplicate();
             regionBView.limit(dbw.undecodedLimit);
             regionBView.position(dbw.unconsumedOffset);
-
             splicedBuffer = new DelegatingByteBufferView(regionBView);
             splicedBufferOffset = 0;
         }
-
         Message message;
         int consumed = 0, prevPosition = splicedBuffer.position();
-        for (;;) {
+        for (; ; ) {
             message = deserializer.deserialize(splicedBuffer);
             if (message == null) {
                 break;
@@ -327,12 +298,10 @@ public class InboundMessageProcessor {
                 }
                 // careful: post message only after having published buffered data
                 messageQueue.add(message);
-
                 consumed += (splicedBuffer.position() - prevPosition);
                 prevPosition = splicedBuffer.position();
             }
         }
-
         return consumed;
     }
 
@@ -340,7 +309,6 @@ public class InboundMessageProcessor {
         int offset = buffer.position() - piece.getLength();
         buffer.limit(buffer.position());
         buffer.position(offset);
-
         BufferedData bufferedData = new BufferedData(buffer);
         boolean added = bufferedPieceRegistry.addBufferedPiece(piece.getPieceIndex(), piece.getOffset(), bufferedData);
         if (added) {
@@ -352,7 +320,9 @@ public class InboundMessageProcessor {
     }
 
     private static class Region {
+
         private int offset;
+
         private int limit;
 
         public Region(int offset, int limit) {
@@ -361,50 +331,37 @@ public class InboundMessageProcessor {
         }
 
         public int getOffset() {
-            return offset;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setOffset(int offset) {
-            if (offset > limit) {
-                throw new IllegalArgumentException("offset greater than limit: "
-                        + offset + " > " + limit);
-            }
-            this.offset = offset;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public int getLimit() {
-            return limit;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setLimit(int limit) {
-            if (limit < offset) {
-                throw new IllegalArgumentException("limit smaller than offset: "
-                        + limit + " < " + offset);
-            }
-            this.limit = limit;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setOffsetAndLimit(int offset, int limit) {
-            if (offset < 0 || limit < 0 || limit < offset) {
-                throw new IllegalArgumentException("illegal offset ("
-                        + offset + ") and limit (" + limit + ")");
-            }
-            this.offset = offset;
-            this.limit = limit;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return MoreObjects.toStringHelper(this)
-                    .add("offset", offset)
-                    .add("limit", limit)
-                    .toString();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     private static class DecodingBufferView {
+
         public int unconsumedOffset;
+
         public int undecodedOffset;
+
         public int undecodedLimit;
 
         private DecodingBufferView(int unconsumedOffset, int undecodedOffset, int undecodedLimit) {
@@ -415,19 +372,20 @@ public class InboundMessageProcessor {
 
         @Override
         public String toString() {
-            return MoreObjects.toStringHelper(this)
-                    .add("unconsumedOffset", unconsumedOffset)
-                    .add("undecodedOffset", undecodedOffset)
-                    .add("undecodedLimit", undecodedLimit)
-                    .toString();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     private static class BufferedDataWithOffset {
+
         private final int pieceIndex;
+
         private final int pieceOffset;
+
         public final BufferedData buffer;
+
         public final int offset;
+
         public final int length;
 
         private BufferedDataWithOffset(Piece piece, BufferedData buffer, int offset, int length) {
@@ -440,13 +398,7 @@ public class InboundMessageProcessor {
 
         @Override
         public String toString() {
-            return MoreObjects.toStringHelper(this)
-                    .add("pieceIndex", pieceIndex)
-                    .add("pieceOffset", pieceOffset)
-                    .add("disposed", buffer.isDisposed())
-                    .add("offset", offset)
-                    .add("length", length)
-                    .toString();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

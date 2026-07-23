@@ -13,14 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.data.file;
 
 import bt.data.Storage;
 import bt.data.StorageUnit;
 import bt.metainfo.Torrent;
 import bt.metainfo.TorrentFile;
-
 import java.io.File;
 import java.nio.file.Path;
 
@@ -65,9 +63,13 @@ import java.nio.file.Path;
  * @since 1.0
  */
 public class FileSystemStorage implements Storage {
+
     private static final int DEFAULT_MAX_OPEN_FILES = 256;
+
     private final OpenFileCache cache;
+
     private final Path rootDirectory;
+
     private final PathNormalizer pathNormalizer;
 
     /**
@@ -98,19 +100,11 @@ public class FileSystemStorage implements Storage {
 
     @Override
     public StorageUnit getUnit(Torrent torrent, TorrentFile torrentFile) {
-        Path torrentDirectory;
-        if (torrent.getFiles().size() == 1) {
-            torrentDirectory = rootDirectory;
-        } else {
-            String normalizedName = pathNormalizer.normalize(torrent.getName());
-            torrentDirectory = rootDirectory.resolve(normalizedName);
-        }
-        String normalizedPath = pathNormalizer.normalize(torrentFile.getPathElements());
-        return new FileSystemStorageUnit(cache, torrentDirectory, normalizedPath, torrentFile.getSize());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void flush() {
-        cache.flush();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

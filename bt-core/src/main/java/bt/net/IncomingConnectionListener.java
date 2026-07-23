@@ -13,67 +13,43 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.net;
 
 import bt.CountingThreadFactory;
 import bt.runtime.Config;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public class IncomingConnectionListener {
+
     private static final Logger LOGGER = LoggerFactory.getLogger(IncomingConnectionListener.class);
 
     private final Set<PeerConnectionAcceptor> connectionAcceptors;
+
     private final ExecutorService connectionExecutor;
+
     private final IPeerConnectionPool connectionPool;
+
     private final Config config;
 
     private final ExecutorService executor;
+
     private volatile boolean shutdown;
 
-    public IncomingConnectionListener(Set<PeerConnectionAcceptor> connectionAcceptors,
-                                      ExecutorService connectionExecutor,
-                                      IPeerConnectionPool connectionPool,
-                                      Config config) {
+    public IncomingConnectionListener(Set<PeerConnectionAcceptor> connectionAcceptors, ExecutorService connectionExecutor, IPeerConnectionPool connectionPool, Config config) {
         this.connectionAcceptors = connectionAcceptors;
         this.connectionExecutor = connectionExecutor;
         this.connectionPool = connectionPool;
         this.config = config;
-
         String threadName = String.format("%d.bt.net.pool.incoming-acceptor", config.getAcceptorPort());
-        this.executor = Executors.newFixedThreadPool(
-                connectionAcceptors.size(),
-                CountingThreadFactory.factory(threadName));
+        this.executor = Executors.newFixedThreadPool(connectionAcceptors.size(), CountingThreadFactory.factory(threadName));
     }
 
     public void startup() {
-        connectionAcceptors.forEach(acceptor ->
-                executor.submit(() -> {
-                    ConnectionRoutine connectionRoutine;
-
-                    while (!shutdown) {
-                        try {
-                            connectionRoutine = acceptor.accept();
-                        } catch (Exception e) {
-                            LOGGER.error("Unexpected error", e);
-                            return;
-                        }
-
-                        if (mightAddConnection()) {
-                            establishConnection(connectionRoutine);
-                        } else {
-                            if (LOGGER.isDebugEnabled()) {
-                                LOGGER.debug("Rejecting incoming connection from {} due to exceeding of connections limit",
-                                        connectionRoutine.getRemoteAddress());
-                            }
-                            connectionRoutine.cancel();
-                        }
-                    }}));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void establishConnection(ConnectionRoutine connectionRoutine) {
@@ -100,7 +76,6 @@ public class IncomingConnectionListener {
     }
 
     public void shutdown() {
-        shutdown = true;
-        executor.shutdownNow();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

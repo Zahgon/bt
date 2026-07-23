@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.bencoding.model;
 
 import java.util.Map;
@@ -23,14 +22,6 @@ class DefaultModelBuilderFactory implements BEObjectModelBuilderFactory {
     @SuppressWarnings("unchecked")
     @Override
     public <T> BEObjectModelBuilder<T> getOrCreateBuilder(Class<T> sourceType) {
-
-        if (sourceType == null) {
-            throw new NullPointerException("Missing source type -- null");
-        }
-
-        if (Map.class.isAssignableFrom(sourceType)) {
-            return (BEObjectModelBuilder<T>) new JUMModelBuilder();
-        }
-        throw new IllegalArgumentException("No builders registered for type: " + sourceType.getName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

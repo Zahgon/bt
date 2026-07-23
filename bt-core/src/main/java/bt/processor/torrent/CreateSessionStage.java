@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.processor.torrent;
 
 import bt.data.LocalBitfield;
@@ -35,26 +34,24 @@ import bt.torrent.messaging.IPeerWorkerFactory;
 import bt.torrent.messaging.MessageRouter;
 import bt.torrent.messaging.PeerWorkerFactory;
 import bt.torrent.messaging.TorrentWorker;
-
 import java.util.Set;
 import java.util.function.Supplier;
 
 public class CreateSessionStage<C extends TorrentContext> extends TerminateOnErrorProcessingStage<C> {
 
     private TorrentRegistry torrentRegistry;
+
     private EventSource eventSource;
+
     private IConnectionSource connectionSource;
+
     private IMessageDispatcher messageDispatcher;
+
     private Set<Object> messagingAgents;
+
     private Config config;
 
-    public CreateSessionStage(ProcessingStage<C> next,
-                              TorrentRegistry torrentRegistry,
-                              EventSource eventSource,
-                              IConnectionSource connectionSource,
-                              IMessageDispatcher messageDispatcher,
-                              Set<Object> messagingAgents,
-                              Config config) {
+    public CreateSessionStage(ProcessingStage<C> next, TorrentRegistry torrentRegistry, EventSource eventSource, IConnectionSource connectionSource, IMessageDispatcher messageDispatcher, Set<Object> messagingAgents, Config config) {
         super(next);
         this.torrentRegistry = torrentRegistry;
         this.eventSource = eventSource;
@@ -66,27 +63,11 @@ public class CreateSessionStage<C extends TorrentContext> extends TerminateOnErr
 
     @Override
     protected void doExecute(C context) {
-        TorrentId torrentId = context.getTorrentId().get();
-        TorrentDescriptor descriptor = torrentRegistry.register(torrentId);
-
-        MessageRouter router = new DefaultMessageRouter(messagingAgents);
-        IPeerWorkerFactory peerWorkerFactory = new PeerWorkerFactory(router);
-
-        Supplier<LocalBitfield> bitfieldSupplier = context::getBitfield;
-        Supplier<Assignments> assignmentsSupplier = context::getAssignments;
-        Supplier<BitfieldBasedStatistics> statisticsSupplier = context::getPieceStatistics;
-        TorrentWorker torrentWorker = new TorrentWorker(torrentId, messageDispatcher, connectionSource, peerWorkerFactory,
-                bitfieldSupplier, assignmentsSupplier, statisticsSupplier, eventSource, config);
-
-        final DefaultTorrentSessionState sessionState = new DefaultTorrentSessionState(descriptor::getDataDescriptor,
-                torrentWorker, context.getPieceSelector());
-        torrentRegistry.registerSessionState(torrentId, sessionState);
-        context.setState(sessionState);
-        context.setRouter(router);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProcessingEvent after() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

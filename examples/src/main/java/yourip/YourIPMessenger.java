@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package yourip;
 
 import bt.net.Peer;
@@ -24,7 +23,6 @@ import bt.torrent.annotation.Consumes;
 import bt.torrent.annotation.Produces;
 import bt.torrent.messaging.MessageContext;
 import com.google.inject.Inject;
-
 import java.util.HashSet;
 import java.util.Set;
 import java.util.function.Consumer;
@@ -34,6 +32,7 @@ public class YourIPMessenger {
     private final IPeerRegistry peerRegistry;
 
     private Set<Peer> supportingPeers;
+
     private Set<Peer> known;
 
     @Inject
@@ -45,28 +44,16 @@ public class YourIPMessenger {
 
     @Consumes
     public void consume(ExtendedHandshake handshake, MessageContext context) {
-        Peer peer = context.getPeer();
-        if (handshake.getSupportedMessageTypes().contains(YourIP.id())) {
-            supportingPeers.add(peer);
-        } else if (supportingPeers.contains(peer)) {
-            supportingPeers.remove(peer);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Consumes
     public void consume(YourIP message, MessageContext context) {
-        System.out.println("I am " + peerRegistry.getLocalPeer() +
-                ", for peer " + context.getPeer() + " my external address is " + message.getAddress());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Produces
     public void produce(Consumer<Message> messageConsumer, MessageContext context) {
-        Peer peer = context.getPeer();
-        if (supportingPeers.contains(peer) && !known.contains(peer)) {
-            String address = context.getPeer().getInetAddress().toString() +
-                    ":" + context.getConnectionKey().getRemotePort();
-            messageConsumer.accept(new YourIP(address));
-            known.add(peer);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -13,11 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.metainfo;
 
 import bt.BtException;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -25,6 +23,7 @@ import java.util.List;
 class DefaultTorrentFile implements TorrentFile {
 
     private final long size;
+
     private final List<String> pathElements;
 
     public DefaultTorrentFile(long size, List<String> pathElements) {
@@ -37,7 +36,6 @@ class DefaultTorrentFile implements TorrentFile {
         if (size < 0) {
             throw new BtException("Invalid torrent file size: " + size);
         }
-
         if (pathElements == null || pathElements.isEmpty()) {
             throw new BtException("Can't create torrent file without path");
         }
@@ -45,32 +43,21 @@ class DefaultTorrentFile implements TorrentFile {
 
     @Override
     public long getSize() {
-        return size;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<String> getPathElements() {
-        return pathElements;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || getClass() != obj.getClass()) {
-            return false;
-        }
-
-        DefaultTorrentFile that = (DefaultTorrentFile) obj;
-        return size == that.size && pathElements.equals(that.pathElements);
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int result = (int) (size ^ (size >>> 32));
-        result = 31 * result + pathElements.hashCode();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

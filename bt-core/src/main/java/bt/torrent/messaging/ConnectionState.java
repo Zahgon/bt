@@ -13,13 +13,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.torrent.messaging;
 
 import bt.protocol.Cancel;
 import bt.protocol.Request;
 import bt.torrent.data.BlockWrite;
-
 import java.util.ArrayDeque;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -38,22 +36,31 @@ import java.util.concurrent.atomic.AtomicLong;
 public class ConnectionState {
 
     private volatile boolean interested;
+
     private volatile boolean peerInterested;
+
     private volatile boolean choking;
+
     private volatile boolean peerChoking;
 
     private final AtomicLong downloaded = new AtomicLong();
+
     private final AtomicLong uploaded = new AtomicLong();
 
     private Optional<Boolean> shouldChoke;
+
     private long lastChoked;
 
     private Set<Object> cancelledPeerRequests;
+
     private Set<Object> pendingRequests;
+
     private Map<Object, CompletableFuture<BlockWrite>> pendingWrites;
 
     private Set<Integer> enqueuedPieces;
+
     private Queue<Request> requestQueue;
+
     private Optional<Assignment> assignment;
 
     ConnectionState() {
@@ -63,208 +70,115 @@ public class ConnectionState {
         this.cancelledPeerRequests = new HashSet<>();
         this.pendingRequests = new HashSet<>();
         this.pendingWrites = new HashMap<>();
-
         this.enqueuedPieces = new HashSet<>();
         this.requestQueue = new ArrayDeque<>();
-
         this.assignment = Optional.empty();
     }
 
-    /**
-     * @return true if the local client is interested in (some of the) pieces that remote peer has
-     * @since 1.0
-     */
     public boolean isInterested() {
-        return interested;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @see #isInterested()
-     * @since 1.0
-     */
     public void setInterested(boolean interested) {
-        this.interested = interested;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return true if remote peer is interested in (some of the) pieces that the local client has
-     * @since 1.0
-     */
     public boolean isPeerInterested() {
-        return peerInterested;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @see #isPeerInterested()
-     * @since 1.0
-     */
     public void setPeerInterested(boolean peerInterested) {
-        this.peerInterested = peerInterested;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return true if the local client is choking the connection
-     * @since 1.0
-     */
     public boolean isChoking() {
-        return choking;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @see #isChoking()
-     */
     void setChoking(boolean choking) {
-        this.choking = choking;
-        this.shouldChoke = Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return Optional boolean, if choking/unchoking has been proposed, null otherwise
-     * @since 1.0
-     */
     public Optional<Boolean> getShouldChoke() {
-        return shouldChoke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Propose choking/unchoking.
-     *
-     * @see Choker
-     * @since 1.0
-     */
     public void setShouldChoke(boolean shouldChoke) {
-        this.shouldChoke = Optional.of(shouldChoke);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return Last time connection was choked, 0 if it hasn't been choked yet.
-     *         Note that connections are initially choked when created.
-     * @since 1.0
-     */
     public long getLastChoked() {
-        return lastChoked;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @see #getLastChoked()
-     * @since 1.0
-     */
     void setLastChoked(long lastChoked) {
-        this.lastChoked = lastChoked;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return true if remote peer is choking the connection
-     * @since 1.0
-     */
     public boolean isPeerChoking() {
-        return peerChoking;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @see #isPeerChoking()
-     * @since 1.0
-     */
     public void setPeerChoking(boolean peerChoking) {
-        this.peerChoking = peerChoking;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return Amount of data downloaded from remote peer via this connection
-     * @since 1.0
-     */
     public long getDownloaded() {
-        return downloaded.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @see #getDownloaded()
-     * @since 1.0
-     */
     public void incrementDownloaded(long downloaded) {
-        this.downloaded.getAndAdd(downloaded);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return Amount of data uploaded to remote peer via this connection
-     * @since 1.0
-     */
     public long getUploaded() {
-        return uploaded.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @see #getUploaded()
-     * @since 1.0
-     */
     public void incrementUploaded(long uploaded) {
-        this.uploaded.getAndAdd(uploaded);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get keys of block requests, that have been cancelled by remote peer.
-     *
-     * @see Mapper#buildKey(int, int, int)
-     * @return Set of block request keys
-     * @since 1.0
-     */
     public Set<Object> getCancelledPeerRequests() {
-        return cancelledPeerRequests;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Signal that remote peer has cancelled a previously issued block request.
-     *
-     * @since 1.0
-     */
     public void onCancel(Cancel cancel) {
-        cancelledPeerRequests.add(Mapper.mapper().buildKey(
-                cancel.getPieceIndex(), cancel.getOffset(), cancel.getLength()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get keys of block requests, that have been sent to the remote peer.
-     *
-     * @see Mapper#buildKey(int, int, int)
-     * @return Set of block request keys
-     * @since 1.0
-     */
     public Set<Object> getPendingRequests() {
-        return pendingRequests;
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Map<Object, CompletableFuture<BlockWrite>> getPendingWrites() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Get pending block writes, mapped by keys of corresponding requests.
-     *
-     * @see Mapper#buildKey(int, int, int)
-     * @return Pending block writes, mapped by keys of corresponding requests.
-     * @since 1.0
+     * **********************************************
      */
-    public Map<Object, CompletableFuture<BlockWrite>> getPendingWrites() {
-        return pendingWrites;
-    }
-
-    /**************************************************/
     // Methods below are not a part of the public API //
-    /**************************************************/
-
+    /**
+     * **********************************************
+     */
     Set<Integer> getEnqueuedPieces() {
-        return enqueuedPieces;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     Queue<Request> getRequestQueue() {
-        return requestQueue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     Optional<Assignment> getCurrentAssignment() {
-        return assignment;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void setCurrentAssignment(Assignment assignment) {
-        this.assignment = Optional.of(assignment);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void removeAssignment() {
-        this.assignment = Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

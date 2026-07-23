@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.portmapping.upnp;
 
 import bt.module.BtModuleProvider;
@@ -23,6 +22,6 @@ public class UpnpPortMapperModuleProvider implements BtModuleProvider {
 
     @Override
     public Module module() {
-        return new UpnpPortMapperModule();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

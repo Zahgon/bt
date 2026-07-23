@@ -13,12 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.net;
 
 import bt.BtException;
 import bt.protocol.Protocols;
-
 import java.util.Arrays;
 import java.util.Objects;
 
@@ -31,21 +29,12 @@ public class PeerId {
 
     private static final int PEER_ID_LENGTH = 20;
 
-    /**
-     * @return Standrad peer ID length in BitTorrent.
-     * @since 1.0
-     */
     public static int length() {
-        return PEER_ID_LENGTH;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Deserialize a binary peer ID representation.
-     *
-     * @since 1.0
-     */
     public static PeerId fromBytes(byte[] bytes) {
-        return new PeerId(bytes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private final byte[] peerId;
@@ -58,29 +47,22 @@ public class PeerId {
         this.peerId = peerId;
     }
 
-    /**
-     * @return Binary peer ID representation.
-     */
     public byte[] getBytes() {
-        return peerId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Arrays.hashCode(peerId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-
-        if (obj == null || !PeerId.class.isAssignableFrom(obj.getClass())) {
-            return false;
-        }
-        return (obj == this) || Arrays.equals(peerId, ((PeerId) obj).getBytes());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return Protocols.toHex(peerId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

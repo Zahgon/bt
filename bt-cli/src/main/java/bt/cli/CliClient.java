@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.cli;
 
 import bt.Bt;
@@ -40,7 +39,6 @@ import org.apache.logging.log4j.core.config.Configurator;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.bridge.SLF4JBridgeHandler;
-
 import java.io.File;
 import java.io.IOException;
 import java.net.InetAddress;
@@ -54,7 +52,7 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Supplier;
 
-public class CliClient  {
+public class CliClient {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(CliClient.class);
 
@@ -66,89 +64,66 @@ public class CliClient  {
     }
 
     public static void main(String[] args) throws IOException {
-
-        Options options;
-        try {
-            options = Options.parse(args);
-        } catch (OptionException e) {
-            Options.printHelp(System.out);
-            return;
-        }
-
-        new CliClient(options).resume();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Options options;
 
     private BtRuntime runtime;
+
     private BtClient client;
+
     private Optional<SessionStatePrinter> printer;
 
     private boolean running;
 
     private CliClient(Options options) {
         this.options = options;
-
         configureLogging(options.getLogLevel());
         configureSecurity();
-
-        Collection<KeyStrokeBinding> keyBindings = Collections.singletonList(
-                new KeyStrokeBinding(KeyStroke.fromString("p"), this::togglePause));
-
+        Collection<KeyStrokeBinding> keyBindings = Collections.singletonList(new KeyStrokeBinding(KeyStroke.fromString("p"), this::togglePause));
         Optional<InetAddress> acceptorAddressOverride = getAcceptorAddressOverride();
         Optional<Integer> portOverride = getPortOverride();
         Optional<Integer> dhtPortOverride = getDHTPortOverride();
-
         Config config = new Config() {
+
             @Override
             public InetAddress getAcceptorAddress() {
-                return acceptorAddressOverride.orElseGet(super::getAcceptorAddress);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public int getAcceptorPort() {
-                return portOverride.orElseGet(super::getAcceptorPort);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public int getNumOfHashingThreads() {
-                return Runtime.getRuntime().availableProcessors();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public EncryptionPolicy getEncryptionPolicy() {
-                return options.enforceEncryption()? EncryptionPolicy.REQUIRE_ENCRYPTED : EncryptionPolicy.PREFER_PLAINTEXT;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         };
-
         Module dhtModule = new DHTModule(new DHTConfig() {
+
             @Override
             public int getListeningPort() {
-                return dhtPortOverride.orElseGet(super::getListeningPort);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public boolean shouldUseRouterBootstrap() {
-                return true;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         });
-
-        this.runtime = BtRuntime.builder(config)
-                .module(dhtModule)
-                .autoLoadModules()
-                .disableAutomaticShutdown()
-                .build();
-
+        this.runtime = BtRuntime.builder(config).module(dhtModule).autoLoadModules().disableAutomaticShutdown().build();
         Storage storage = new FileSystemStorage(options.getTargetDirectory().toPath());
-        PieceSelector selector = options.downloadSequentially() ?
-                SequentialSelector.sequential() : RarestFirstSelector.randomizedRarest();
-
-        BtClientBuilder clientBuilder = Bt.client(runtime)
-                .storage(storage)
-                .selector(selector);
-
-        SessionStatePrinter printer = options.shouldDisableUi() ?
-                null : SessionStatePrinter.createKeyInputAwarePrinter(keyBindings);
+        PieceSelector selector = options.downloadSequentially() ? SequentialSelector.sequential() : RarestFirstSelector.randomizedRarest();
+        BtClientBuilder clientBuilder = Bt.client(runtime).storage(storage).selector(selector);
+        SessionStatePrinter printer = options.shouldDisableUi() ? null : SessionStatePrinter.createKeyInputAwarePrinter(keyBindings);
         if (!options.shouldDownloadAllFiles()) {
             if (printer == null) {
                 clientBuilder.fileSelector(new CliFileSelector());
@@ -159,7 +134,6 @@ public class CliClient  {
         if (printer != null) {
             clientBuilder.afterTorrentFetched(printer::setTorrent);
         }
-
         if (options.getMetainfoFile() != null) {
             clientBuilder = clientBuilder.torrent(toUrl(options.getMetainfoFile()));
         } else if (options.getMagnetUri() != null) {
@@ -167,7 +141,6 @@ public class CliClient  {
         } else {
             throw new IllegalStateException("Torrent file or magnet URI is required");
         }
-
         this.client = clientBuilder.build();
         this.printer = Optional.ofNullable(printer);
     }
@@ -204,22 +177,26 @@ public class CliClient  {
 
     private void configureLogging(LogLevel logLevel) {
         Level log4jLogLevel;
-        switch (Objects.requireNonNull(logLevel)) {
-            case NORMAL: {
-                log4jLogLevel = Level.INFO;
-                break;
-            }
-            case VERBOSE: {
-                log4jLogLevel = Level.DEBUG;
-                break;
-            }
-            case TRACE: {
-                log4jLogLevel = Level.TRACE;
-                break;
-            }
-            default: {
-                throw new IllegalArgumentException("Unknown log level: " + logLevel.name());
-            }
+        switch(Objects.requireNonNull(logLevel)) {
+            case NORMAL:
+                {
+                    log4jLogLevel = Level.INFO;
+                    break;
+                }
+            case VERBOSE:
+                {
+                    log4jLogLevel = Level.DEBUG;
+                    break;
+                }
+            case TRACE:
+                {
+                    log4jLogLevel = Level.TRACE;
+                    break;
+                }
+            default:
+                {
+                    throw new IllegalArgumentException("Unknown log level: " + logLevel.name());
+                }
         }
         Configurator.setLevel("bt", log4jLogLevel);
     }
@@ -245,37 +222,11 @@ public class CliClient  {
     }
 
     void resume() {
-        if (running) {
-            return;
-        }
-
-        running = true;
-        try {
-            client.startAsync(state -> {
-                printer.ifPresent(p -> p.print(state));
-                if (!options.shouldSeedAfterDownloaded() && state.getPiecesRemaining() == 0) {
-                    runtime.shutdown();
-                }
-            }, 1000);
-        } catch (Throwable e) {
-            // in case the start request to the tracker fails
-            printer.ifPresent(SessionStatePrinter::shutdown);
-            printAndShutdown(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void pause() {
-        if (!running) {
-            return;
-        }
-
-        try {
-            client.stop();
-        } catch (Throwable e) {
-            LOGGER.warn("Unexpected error when stopping client", e);
-        } finally {
-            running = false;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void togglePause() {
@@ -296,11 +247,10 @@ public class CliClient  {
 
     private static void registerLog4jShutdownHook() {
         Runtime.getRuntime().addShutdownHook(new Thread() {
+
             @Override
             public void run() {
-                if( LogManager.getContext() instanceof LoggerContext) {
-                    Configurator.shutdown((LoggerContext)LogManager.getContext());
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         });
     }

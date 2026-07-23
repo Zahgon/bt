@@ -13,50 +13,29 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package yourip.mock;
 
 import bt.metainfo.TorrentId;
 import bt.tracker.Tracker;
 import bt.tracker.TrackerRequestBuilder;
 import bt.tracker.TrackerResponse;
-
 import java.io.IOException;
 
 public class MockTracker implements Tracker {
+
     private static final String url = MockTrackerFactory.schema() + "://mock";
 
     public static String url() {
-        return url;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TrackerRequestBuilder request(TorrentId torrentId) {
-        return new TrackerRequestBuilder(torrentId) {
-            @Override
-            public TrackerResponse start() {
-                return MockTrackerResponse.instance();
-            }
-
-            @Override
-            public TrackerResponse stop() {
-                return MockTrackerResponse.instance();
-            }
-
-            @Override
-            public TrackerResponse complete() {
-                return MockTrackerResponse.instance();
-            }
-
-            @Override
-            public TrackerResponse query() {
-                return MockTrackerResponse.instance();
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() throws IOException {
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -13,12 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.peer.lan;
 
 import bt.net.InternetProtocolUtils;
 import bt.net.SocketChannelConnectionAcceptor;
-
 import java.net.InetSocketAddress;
 import java.net.NetworkInterface;
 import java.net.ProtocolFamily;
@@ -27,7 +25,6 @@ import java.util.Collection;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.stream.Collectors;
-
 import static bt.net.InternetProtocolUtils.isIP4;
 import static bt.net.InternetProtocolUtils.isIP6;
 import static java.util.Collections.unmodifiableCollection;
@@ -36,15 +33,13 @@ import static java.util.Collections.unmodifiableSet;
 public class LocalServiceDiscoveryInfo implements ILocalServiceDiscoveryInfo {
 
     private final Set<Integer> localPorts;
+
     private final Collection<AnnounceGroup> compatibleGroups;
+
     private final Collection<NetworkInterface> networkInterfaces;
 
-    public LocalServiceDiscoveryInfo(
-            Set<SocketChannelConnectionAcceptor> socketAcceptors,
-            Collection<AnnounceGroup> announceGroups) {
-
+    public LocalServiceDiscoveryInfo(Set<SocketChannelConnectionAcceptor> socketAcceptors, Collection<AnnounceGroup> announceGroups) {
         this.localPorts = unmodifiableSet(collectLocalPorts(socketAcceptors));
-
         Collection<NetworkInterface> networkInterfaces = new HashSet<>();
         boolean acceptIP4 = false;
         boolean acceptIP6 = false;
@@ -58,10 +53,10 @@ public class LocalServiceDiscoveryInfo implements ILocalServiceDiscoveryInfo {
                 acceptIP6 = true;
             }
             if (acceptIP4 && acceptIP6) {
-                break; // no need to look further
+                // no need to look further
+                break;
             }
         }
-
         this.compatibleGroups = unmodifiableCollection(collectCompatibleGroups(announceGroups, acceptIP4, acceptIP6));
         this.networkInterfaces = unmodifiableCollection(networkInterfaces);
     }
@@ -70,28 +65,22 @@ public class LocalServiceDiscoveryInfo implements ILocalServiceDiscoveryInfo {
         return socketAcceptors.stream().map(a -> a.getLocalAddress().getPort()).collect(Collectors.toSet());
     }
 
-    private Collection<AnnounceGroup> collectCompatibleGroups(
-            Collection<AnnounceGroup> groups,
-            boolean acceptIP4,
-            boolean acceptIP6) {
-
-        return groups.stream()
-                .filter(group -> (isIP4(group.getAddress()) && acceptIP4) || (isIP6(group.getAddress()) && acceptIP6))
-                .collect(Collectors.toList());
+    private Collection<AnnounceGroup> collectCompatibleGroups(Collection<AnnounceGroup> groups, boolean acceptIP4, boolean acceptIP6) {
+        return groups.stream().filter(group -> (isIP4(group.getAddress()) && acceptIP4) || (isIP6(group.getAddress()) && acceptIP6)).collect(Collectors.toList());
     }
 
     @Override
     public Set<Integer> getLocalPorts() {
-        return localPorts;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Collection<AnnounceGroup> getCompatibleGroups() {
-        return compatibleGroups;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Collection<NetworkInterface> getNetworkInterfaces() {
-        return networkInterfaces;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

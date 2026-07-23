@@ -13,14 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.data.file;
 
 import bt.data.StorageUnit;
 import bt.net.buffer.ByteBufferView;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.ByteBuffer;
@@ -33,9 +31,13 @@ public class FileSystemStorageUnit implements StorageUnit {
     private static final Logger LOGGER = LoggerFactory.getLogger(FileSystemStorageUnit.class);
 
     private final OpenFileCache cache;
+
     private final FileCacheKey key;
+
     private final Path file;
+
     private SeekableByteChannel sbc;
+
     private final long capacity;
 
     FileSystemStorageUnit(OpenFileCache cache, Path root, String path, long capacity) {
@@ -55,46 +57,42 @@ public class FileSystemStorageUnit implements StorageUnit {
 
     @Override
     public int readBlock(ByteBuffer buffer, long offset) {
-        if (!cache.existsOnFileSystem(key)) {
-            return -1;
-        }
-
-        return cache.readBlock(key, buffer, offset);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void readBlockFully(ByteBuffer buffer, long offset) {
-        cache.readBlockFully(key, buffer, offset);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int writeBlock(ByteBuffer buffer, long offset) {
-        return cache.writeBlock(key, buffer, offset);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void writeBlockFully(ByteBuffer buffer, long offset) {
-        cache.writeBlockFully(key, buffer, offset);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int writeBlock(ByteBufferView buffer, long offset) {
-        return this.cache.writeBlock(key, buffer, offset);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void writeBlockFully(ByteBufferView buffer, long offset) {
-        this.cache.writeBlockFully(key, buffer, offset);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long capacity() {
-        return capacity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long size() {
-        return getSize(file);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -113,11 +111,11 @@ public class FileSystemStorageUnit implements StorageUnit {
 
     @Override
     public String toString() {
-        return "(" + capacity + " B) " + file;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() throws IOException {
-        cache.close(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

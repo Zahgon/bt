@@ -13,12 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.protocol.crypto;
 
 import bt.BtException;
 import bt.metainfo.TorrentId;
-
 import javax.crypto.Cipher;
 import javax.crypto.spec.SecretKeySpec;
 import java.nio.charset.StandardCharsets;
@@ -41,50 +39,19 @@ public class MSECipher {
     private static final String transformation = "ARCFOUR/ECB/NoPadding";
 
     private final Cipher incomingCipher;
+
     private final Cipher outgoingCipher;
 
-    /**
-     * @throws BtException if the check can't be performed,
-     *                     e.g. when the MSE-specific cipher transformation is not supported in the current JDK.
-     * @since 1.6
-     */
     public static boolean isKeySizeSupported(int keySize) throws BtException {
-        if (keySize <= 0) {
-            throw new IllegalArgumentException("Negative key size: " + keySize);
-        }
-
-        int maxAllowedKeySizeBits;
-        try {
-            maxAllowedKeySizeBits = Cipher.getMaxAllowedKeyLength(transformation);
-        } catch (NoSuchAlgorithmException e) {
-            throw new BtException("Transformation is not supported: " + transformation);
-        }
-
-        return (keySize * 8) <= maxAllowedKeySizeBits;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create MSE cipher for connection initiator
-     *
-     * @param S Shared secret
-     * @param torrentId Torrent id
-     * @return MSE cipher configured for use by connection initiator
-     * @since 1.2
-     */
     public static MSECipher forInitiator(byte[] S, TorrentId torrentId) {
-        return new MSECipher(S, torrentId, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create MSE cipher for receiver of the connection request
-     *
-     * @param S Shared secret
-     * @param torrentId Torrent id
-     * @return MSE cipher configured for use by receiver of the connection request
-     * @since 1.2
-     */
     public static MSECipher forReceiver(byte[] S, TorrentId torrentId) {
-        return new MSECipher(S, torrentId, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private MSECipher(byte[] S, TorrentId torrentId, boolean initiator) {
@@ -96,20 +63,12 @@ public class MSECipher {
         this.outgoingCipher = createCipher(Cipher.ENCRYPT_MODE, transformation, outgoingKey);
     }
 
-    /**
-     * @return Cipher for encrypting outgoing data
-     * @since 1.2
-     */
     public Cipher getEncryptionCipher() {
-        return outgoingCipher;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return Cipher for decrypting incoming data
-     * @since 1.2
-     */
     public Cipher getDecryptionCipher() {
-        return incomingCipher;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Key getInitiatorEncryptionKey(byte[] S, byte[] SKEY) {
@@ -141,7 +100,8 @@ public class MSECipher {
         try {
             cipher = Cipher.getInstance(transformation);
             cipher.init(mode, key);
-            cipher.update(new byte[1024]); // discard first 1024 bytes
+            // discard first 1024 bytes
+            cipher.update(new byte[1024]);
         } catch (Exception e) {
             throw new RuntimeException(e);
         }

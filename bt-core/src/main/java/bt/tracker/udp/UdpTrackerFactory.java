@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.tracker.udp;
 
 import bt.runtime.Config;
@@ -31,7 +30,9 @@ import com.google.inject.Inject;
 public class UdpTrackerFactory implements TrackerFactory {
 
     private final IdentityService idService;
+
     private final TorrentRegistry torrentRegistry;
+
     private final Config config;
 
     @Inject
@@ -43,7 +44,6 @@ public class UdpTrackerFactory implements TrackerFactory {
 
     @Override
     public Tracker getTracker(String trackerUrl) {
-        return new UdpTracker(idService, torrentRegistry, config.getAcceptorAddress(),
-                config.getAcceptorPort(), config.getNumberOfPeersToRequestFromTracker(), trackerUrl, config.getTrackerTimeout());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

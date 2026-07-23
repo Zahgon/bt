@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.torrent.messaging;
 
 import bt.magnet.UtMetadata;
@@ -23,7 +22,6 @@ import bt.protocol.Message;
 import bt.runtime.Config;
 import bt.torrent.annotation.Consumes;
 import bt.torrent.annotation.Produces;
-
 import java.util.Queue;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
@@ -42,8 +40,7 @@ public class MetadataProducer {
 
     private final int metadataExchangeBlockSize;
 
-    public MetadataProducer(Supplier<Torrent> torrentSupplier,
-                            Config config) {
+    public MetadataProducer(Supplier<Torrent> torrentSupplier, Config config) {
         this.torrentSupplier = torrentSupplier;
         this.outboundMessages = new ConcurrentHashMap<>();
         this.metadataExchangeBlockSize = config.getMetadataExchangeBlockSize();
@@ -51,23 +48,11 @@ public class MetadataProducer {
 
     @Consumes
     public void consume(UtMetadata message, MessageContext context) {
-        Peer peer = context.getPeer();
-        // being lenient herer and not checking if the peer advertised ut_metadata support
-        switch (message.getType()) {
-            case REQUEST: {
-                // TODO: spam protection
-                processMetadataRequest(peer, message.getPieceIndex());
-            }
-            break;
-            default: {
-                // ignore
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void processMetadataRequest(Peer peer, int pieceIndex) {
         Message response;
-
         Torrent torrent = torrentSupplier.get();
         if (torrent == null || torrent.isPrivate()) {
             // reject all requests if:
@@ -78,10 +63,8 @@ public class MetadataProducer {
             if (metadata == null) {
                 metadata = new ExchangedMetadata(torrent.getSource().getExchangedMetadata(), metadataExchangeBlockSize);
             }
-
             response = UtMetadata.data(pieceIndex, metadata.length(), metadata.getBlock(pieceIndex));
         }
-
         getOrCreateOutboundMessages(peer).add(response);
     }
 
@@ -99,11 +82,6 @@ public class MetadataProducer {
 
     @Produces
     public void produce(Consumer<Message> messageConsumer, MessageContext context) {
-        Peer peer = context.getPeer();
-
-        Queue<Message> queue = outboundMessages.get(peer);
-        if (queue != null && queue.size() > 0) {
-            messageConsumer.accept(queue.poll());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

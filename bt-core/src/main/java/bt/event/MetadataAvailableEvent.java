@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.event;
 
 import bt.metainfo.Torrent;
@@ -27,6 +26,7 @@ import bt.metainfo.TorrentId;
 public class MetadataAvailableEvent extends BaseEvent implements TorrentEvent {
 
     private final TorrentId torrentId;
+
     private final Torrent torrent;
 
     protected MetadataAvailableEvent(long id, long timestamp, TorrentId torrentId, Torrent torrent) {
@@ -37,19 +37,15 @@ public class MetadataAvailableEvent extends BaseEvent implements TorrentEvent {
 
     @Override
     public TorrentId getTorrentId() {
-        return torrentId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @since 1.9
-     */
     public Torrent getTorrent() {
-        return torrent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "[" + this.getClass().getSimpleName() + "] id {" + getId() + "}, timestamp {" + getTimestamp() +
-                "}, torrent {" + torrentId + "}";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

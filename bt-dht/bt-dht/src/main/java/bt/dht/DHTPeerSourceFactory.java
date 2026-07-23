@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.dht;
 
 import bt.metainfo.TorrentId;
@@ -22,7 +21,6 @@ import bt.peer.PeerSourceFactory;
 import bt.runtime.Config;
 import bt.service.IRuntimeLifecycleBinder;
 import com.google.inject.Inject;
-
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
@@ -36,32 +34,22 @@ import java.util.concurrent.Executors;
 public class DHTPeerSourceFactory implements PeerSourceFactory {
 
     private DHTService dhtService;
+
     private ExecutorService executor;
 
     private Map<TorrentId, DHTPeerSource> peerSources;
 
     @Inject
-    public DHTPeerSourceFactory(IRuntimeLifecycleBinder lifecycleBinder,
-                                DHTService dhtService,
-                                Config config) {
+    public DHTPeerSourceFactory(IRuntimeLifecycleBinder lifecycleBinder, DHTService dhtService, Config config) {
         this.dhtService = dhtService;
         String threadName = String.format("%d.bt.dht.executor", config.getAcceptorPort());
         this.executor = Executors.newCachedThreadPool(r -> new Thread(r, threadName));
         lifecycleBinder.onShutdown("Shutdown DHT peer sources", executor::shutdownNow);
-
         this.peerSources = new ConcurrentHashMap<>();
     }
 
     @Override
     public PeerSource getPeerSource(TorrentId torrentId) {
-        DHTPeerSource peerSource = peerSources.get(torrentId);
-        if (peerSource == null) {
-            peerSource = new DHTPeerSource(torrentId, dhtService, executor);
-            DHTPeerSource existing = peerSources.putIfAbsent(torrentId, peerSource);
-            if (existing != null) {
-                peerSource = existing;
-            }
-        }
-        return peerSource;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.protocol;
 
 /**
@@ -26,20 +25,17 @@ public final class NotInterested implements Message {
 
     private static final NotInterested instance = new NotInterested();
 
-    /**
-     * @since 1.0
-     */
     public static NotInterested instance() {
-        return instance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "[" + this.getClass().getSimpleName() + "]";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Integer getMessageId() {
-        return StandardBittorrentProtocol.NOT_INTERESTED_ID;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

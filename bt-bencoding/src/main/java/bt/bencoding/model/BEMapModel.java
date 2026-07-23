@@ -13,12 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.bencoding.model;
 
 import bt.bencoding.BEType;
 import bt.bencoding.model.rule.Rule;
-
 import java.util.List;
 import java.util.Map;
 
@@ -33,23 +31,11 @@ class BEMapModel extends BaseBEObjectModel {
 
     @Override
     public BEType getType() {
-        return BEType.MAP;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected ValidationResult afterValidate(ValidationResult validationResult, Object object) {
-
-        if (object != null) {
-
-            Map<?,?> map = (Map<?,?>) object;
-            for (Map.Entry<String, BEObjectModel> entryModel : entriesModel.entrySet()) {
-
-                String key = entryModel.getKey();
-                entryModel.getValue().validate(map.get(key)).getMessages()
-                        .forEach(validationResult::addMessage);
-            }
-        }
-
-        return validationResult;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

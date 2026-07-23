@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.net;
 
 import bt.event.EventSink;
@@ -23,7 +22,6 @@ import bt.service.IRuntimeLifecycleBinder;
 import com.google.inject.Inject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -39,150 +37,66 @@ import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
 /**
- *<p><b>Note that this class implements a service.
- * Hence, is not a part of the public API and is a subject to change.</b></p>
+ * <p><b>Note that this class implements a service.
+ *  Hence, is not a part of the public API and is a subject to change.</b></p>
  */
 public class PeerConnectionPool implements IPeerConnectionPool {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(PeerConnectionPool.class);
 
     private Config config;
+
     private EventSink eventSink;
+
     private ScheduledExecutorService cleaner;
+
     private Connections connections;
+
     private ReentrantLock connectionLock;
+
     private Duration peerConnectionInactivityThreshold;
 
     @Inject
-    public PeerConnectionPool(
-            EventSink eventSink,
-            IRuntimeLifecycleBinder lifecycleBinder,
-            Config config) {
-
+    public PeerConnectionPool(EventSink eventSink, IRuntimeLifecycleBinder lifecycleBinder, Config config) {
         this.config = config;
         this.eventSink = eventSink;
         this.peerConnectionInactivityThreshold = config.getPeerConnectionInactivityThreshold();
         this.connections = new Connections();
         this.connectionLock = new ReentrantLock();
-
         String cleanerThreadName = String.format("%d.bt.net.pool.cleaner", config.getAcceptorPort());
         this.cleaner = Executors.newScheduledThreadPool(1, r -> new Thread(r, cleanerThreadName));
-        lifecycleBinder.onStartup("Schedule periodic cleanup of stale peer connections",
-                () -> cleaner.scheduleAtFixedRate(new Cleaner(), 1, 1, TimeUnit.SECONDS));
-
+        lifecycleBinder.onStartup("Schedule periodic cleanup of stale peer connections", () -> cleaner.scheduleAtFixedRate(new Cleaner(), 1, 1, TimeUnit.SECONDS));
         lifecycleBinder.onShutdown("Shutdown connection pool", this::shutdown);
     }
 
     @Override
     public PeerConnection getConnection(Peer peer, TorrentId torrentId) {
-        return connections.get(peer, peer.getPort(), torrentId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public PeerConnection getConnection(ConnectionKey key) {
-        return connections.get(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void visitConnections(TorrentId torrentId, Consumer<PeerConnection> visitor) {
-        connections.visitConnections(torrentId, visitor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int size() {
-        return connections.count();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public PeerConnection addConnectionIfAbsent(PeerConnection newConnection) {
-        PeerConnection existingConnection = null;
-
-        ConnectionKey connectionKey = new ConnectionKey(newConnection.getRemotePeer(),
-                newConnection.getRemotePort(), newConnection.getTorrentId());
-
-        connectionLock.lock();
-        try {
-            if (connections.count() >= config.getMaxPeerConnections()) {
-                if (LOGGER.isDebugEnabled()) {
-                    LOGGER.debug("Closing newly created connection with {} due to exceeding of connections limit",
-                            newConnection.getRemotePeer());
-                }
-                newConnection.closeQuietly();
-            } else {
-                List<PeerConnection> connectionsWithSameAddress =
-                        getConnectionsForAddress(newConnection.getTorrentId(), newConnection.getRemotePeer());
-                if (LOGGER.isDebugEnabled()) {
-                    LOGGER.debug("Checking duplicate connections for newly established" +
-                            " connection with peer: {} (established remote port: {})." +
-                            " All connections:\n{}", newConnection.getRemotePeer(), newConnection.getRemotePort(),
-                            connectionsWithSameAddress.stream()
-                                    .map(Object::toString)
-                                    .collect(Collectors.joining("\n")));
-                }
-                for (PeerConnection connection : connectionsWithSameAddress) {
-                    if (!connection.getRemotePeer().isPortUnknown()
-                            && connection.getRemotePeer().getPort() == newConnection.getRemotePeer().getPort()) {
-                        existingConnection = connection;
-                        break;
-                    }
-                }
-                if (existingConnection == null) {
-                    if (connections.putIfAbsent(connectionKey, newConnection) != null) {
-                        throw new IllegalStateException();
-                    }
-                }
-            }
-        } finally {
-            connectionLock.unlock();
-        }
-        if (existingConnection != null) {
-            if (LOGGER.isDebugEnabled()) {
-                LOGGER.debug("Connection already exists for peer {} (established remote port {})",
-                        newConnection.getRemotePeer(), existingConnection.getRemotePort());
-            }
-            return existingConnection;
-        } else {
-            eventSink.firePeerConnected(connectionKey);
-            return newConnection;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void checkDuplicateConnections(TorrentId torrentId, Peer peer) {
-        connectionLock.lock();
-        try {
-            List<PeerConnection> connectionsWithSameAddress = getConnectionsForAddress(torrentId, peer);
-            if (LOGGER.isDebugEnabled()) {
-                LOGGER.debug("Checking duplicate connections for newly discovered peer: {}." +
-                        " All connections:\n{}", peer, connectionsWithSameAddress.stream()
-                        .map(Object::toString)
-                        .collect(Collectors.joining("\n")));
-            }
-            PeerConnection outgoingConnection = null;
-            PeerConnection incomingConnection = null;
-            for (PeerConnection connection : connectionsWithSameAddress) {
-                if (connection.getRemotePort() == peer.getPort()) {
-                    outgoingConnection = connection;
-                } else if (connection.getRemotePeer().getPort() == peer.getPort()) {
-                    incomingConnection = connection;
-                }
-                if (outgoingConnection != null && incomingConnection != null) {
-                    break;
-                }
-            }
-            if (outgoingConnection != null && incomingConnection != null) {
-                // always prefer to keep outgoing connections
-                if (LOGGER.isDebugEnabled()) {
-                    LOGGER.debug("Closing duplicate incoming connection with {}:{}" +
-                                    " (established remote port {})",
-                            incomingConnection.getRemotePeer().getInetAddress(), outgoingConnection.getRemotePort(),
-                            incomingConnection.getRemotePort());
-                }
-                incomingConnection.closeQuietly();
-            }
-        } finally {
-            connectionLock.unlock();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private List<PeerConnection> getConnectionsForAddress(TorrentId torrentId, Peer peer) {
@@ -200,38 +114,15 @@ public class PeerConnectionPool implements IPeerConnectionPool {
     }
 
     private class Cleaner implements Runnable {
+
         @Override
         public void run() {
-            if (connections.count() == 0) {
-                return;
-            }
-
-            connectionLock.lock();
-            try {
-                connections.visitConnections(connection -> {
-                    if (connection.isClosed()) {
-                        purgeConnection(connection);
-
-                    } else if (System.currentTimeMillis() - connection.getLastActive()
-                            >= peerConnectionInactivityThreshold.toMillis()) {
-
-                        if (LOGGER.isDebugEnabled()) {
-                            LOGGER.debug("Removing inactive peer connection: {}", connection.getRemotePeer());
-                        }
-                        purgeConnection(connection);
-                    }
-                    // can send keep-alives here based on lastActiveTime
-                });
-
-            } finally {
-                connectionLock.unlock();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     private void purgeConnection(PeerConnection connection) {
-        ConnectionKey connectionKey = new ConnectionKey(connection.getRemotePeer(),
-                connection.getRemotePort(), connection.getTorrentId());
+        ConnectionKey connectionKey = new ConnectionKey(connection.getRemotePeer(), connection.getRemotePort(), connection.getTorrentId());
         connections.remove(connectionKey, connection);
         connection.closeQuietly();
         eventSink.firePeerDisconnected(connectionKey);
@@ -256,7 +147,9 @@ public class PeerConnectionPool implements IPeerConnectionPool {
 }
 
 class Connections {
+
     private ConcurrentMap<ConnectionKey, PeerConnection> connections;
+
     private ConcurrentMap<TorrentId, Collection<PeerConnection>> connectionsByTorrent;
 
     Connections() {
@@ -265,51 +158,30 @@ class Connections {
     }
 
     int count() {
-        return connections.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     synchronized boolean remove(ConnectionKey key, PeerConnection connection) {
-        Objects.requireNonNull(connection);
-
-        PeerConnection removed = connections.remove(key);
-        boolean success = (removed == connection);
-        if (success) {
-            Collection<PeerConnection> torrentConnections = connectionsByTorrent.get(key.getTorrentId());
-            torrentConnections.remove(removed);
-            if (torrentConnections.isEmpty()) {
-                connectionsByTorrent.remove(key.getTorrentId());
-            }
-        }
-        return success;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     synchronized PeerConnection putIfAbsent(ConnectionKey key, PeerConnection connection) {
-        Objects.requireNonNull(connection);
-
-        PeerConnection existing = connections.putIfAbsent(key, connection);
-        if (existing == null) {
-            connectionsByTorrent.computeIfAbsent(key.getTorrentId(), id -> ConcurrentHashMap.newKeySet())
-                    .add(connection);
-        }
-        return existing;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     PeerConnection get(Peer peer, int remotePort, TorrentId torrentId) {
-        return get(new ConnectionKey(peer, remotePort, torrentId));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     PeerConnection get(ConnectionKey key) {
-        return connections.get(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void visitConnections(Consumer<PeerConnection> visitor) {
-        connections.values().forEach(visitor::accept);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void visitConnections(TorrentId torrentId, Consumer<PeerConnection> visitor) {
-        Collection<PeerConnection> connections = connectionsByTorrent.get(torrentId);
-        if (connections != null) {
-            connections.forEach(visitor::accept);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

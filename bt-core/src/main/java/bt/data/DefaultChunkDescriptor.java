@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.data;
 
 /**
@@ -22,6 +21,7 @@ package bt.data;
 class DefaultChunkDescriptor implements ChunkDescriptor {
 
     private final DataRange data;
+
     private final BlockSet blockSet;
 
     /**
@@ -34,9 +34,7 @@ class DefaultChunkDescriptor implements ChunkDescriptor {
      * @param blockSet Data represented as a set of blocks
      * @param checksum Chunk's hash
      */
-    public DefaultChunkDescriptor(DataRange data,
-                                  BlockSet blockSet,
-                                  byte[] checksum) {
+    public DefaultChunkDescriptor(DataRange data, BlockSet blockSet, byte[] checksum) {
         this.data = data;
         this.blockSet = blockSet;
         this.checksum = checksum;
@@ -44,51 +42,51 @@ class DefaultChunkDescriptor implements ChunkDescriptor {
 
     @Override
     public byte[] getChecksum() {
-        return checksum;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DataRange getData() {
-        return data;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int blockCount() {
-        return blockSet.blockCount();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long length() {
-        return blockSet.length();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long blockSize() {
-        return blockSet.blockSize();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long lastBlockSize() {
-        return blockSet.lastBlockSize();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isPresent(int blockIndex) {
-        return blockSet.isPresent(blockIndex);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isComplete() {
-        return blockSet.isComplete();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isEmpty() {
-        return blockSet.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void clear() {
-        blockSet.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

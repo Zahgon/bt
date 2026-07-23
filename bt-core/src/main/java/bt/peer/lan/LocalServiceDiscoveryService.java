@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.peer.lan;
 
 import bt.event.Event;
@@ -26,7 +25,6 @@ import bt.service.LifecycleBinding;
 import com.google.inject.Inject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -45,35 +43,30 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.stream.Collectors;
 
 public class LocalServiceDiscoveryService implements ILocalServiceDiscoveryService {
+
     private static final Logger LOGGER = LoggerFactory.getLogger(LocalServiceDiscoveryService.class);
 
     private final IRuntimeLifecycleBinder lifecycleBinder;
+
     private final LocalServiceDiscoveryConfig config;
 
     private final LinkedHashSet<TorrentId> announceQueue;
+
     private final BlockingQueue<Event> events;
 
     private final Collection<LocalServiceDiscoveryAnnouncer> announcers;
 
-    private final AtomicBoolean scheduled; // true, if periodic announce has been scheduled
+    // true, if periodic announce has been scheduled
+    private final AtomicBoolean scheduled;
 
     @Inject
-    public LocalServiceDiscoveryService(Cookie cookie,
-                                        ILocalServiceDiscoveryInfo info,
-                                        Collection<AnnounceGroupChannel> groupChannels,
-                                        EventSource eventSource,
-                                        IRuntimeLifecycleBinder lifecycleBinder,
-                                        LocalServiceDiscoveryConfig config) {
-
+    public LocalServiceDiscoveryService(Cookie cookie, ILocalServiceDiscoveryInfo info, Collection<AnnounceGroupChannel> groupChannels, EventSource eventSource, IRuntimeLifecycleBinder lifecycleBinder, LocalServiceDiscoveryConfig config) {
         this.lifecycleBinder = lifecycleBinder;
         this.config = config;
         this.announceQueue = new LinkedHashSet<>();
         this.events = new LinkedBlockingQueue<>();
-
         this.announcers = createAnnouncers(groupChannels, cookie, info.getLocalPorts());
-
         this.scheduled = new AtomicBoolean(false);
-
         // do not enable LSD if there are no groups to announce to
         if (groupChannels.size() > 0) {
             eventSource.onTorrentStarted(null, this::onTorrentStarted);
@@ -81,14 +74,8 @@ public class LocalServiceDiscoveryService implements ILocalServiceDiscoveryServi
         }
     }
 
-    private Collection<LocalServiceDiscoveryAnnouncer> createAnnouncers(
-            Collection<AnnounceGroupChannel> groupChannels,
-            Cookie cookie,
-            Set<Integer> localPorts) {
-
-        return groupChannels.stream()
-                .map(channel -> new LocalServiceDiscoveryAnnouncer(channel, cookie, localPorts, config))
-                .collect(Collectors.toList());
+    private Collection<LocalServiceDiscoveryAnnouncer> createAnnouncers(Collection<AnnounceGroupChannel> groupChannels, Cookie cookie, Set<Integer> localPorts) {
+        return groupChannels.stream().map(channel -> new LocalServiceDiscoveryAnnouncer(channel, cookie, localPorts, config)).collect(Collectors.toList());
     }
 
     private void schedulePeriodicAnnounce() {
@@ -106,23 +93,11 @@ public class LocalServiceDiscoveryService implements ILocalServiceDiscoveryServi
     // (however, it's unlikely to be called from anywhere other than tests)
     @Override
     public synchronized void announce() {
-        if (announceQueue.isEmpty() && events.isEmpty()) {
-            return;
-        }
-
-        try {
-            Map<TorrentId, StatusChange> statusChanges = foldStartStopEvents(events);
-            Collection<TorrentId> idsToAnnounce = collectNextTorrents(statusChanges);
-
-            if (idsToAnnounce.size() > 0) {
-                announce(idsToAnnounce);
-            }
-        } catch (Exception e) {
-            LOGGER.error("Failed to announce", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private enum StatusChange {
+
         STARTED, STOPPED
     }
 
@@ -130,8 +105,8 @@ public class LocalServiceDiscoveryService implements ILocalServiceDiscoveryServi
      * Folds started/stopped events into a map of status changes
      */
     private Map<TorrentId, StatusChange> foldStartStopEvents(BlockingQueue<Event> events) {
-        int k = events.size(); // decide on the number of events to process upfront
-
+        // decide on the number of events to process upfront
+        int k = events.size();
         Map<TorrentId, StatusChange> statusChanges = new HashMap<>(k * 2);
         Event event;
         while (--k >= 0 && (event = events.poll()) != null) {
@@ -159,9 +134,11 @@ public class LocalServiceDiscoveryService implements ILocalServiceDiscoveryServi
             StatusChange statusChange = statusChanges.get(id);
             if (statusChange == null) {
                 if (ids.size() < k) {
-                    iter.remove(); // temporary remove from the queue
+                    // temporary remove from the queue
+                    iter.remove();
                     ids.add(id);
-                    toAdd.add(id); // add to the end of the queue
+                    // add to the end of the queue
+                    toAdd.add(id);
                 }
             } else if (statusChange == StatusChange.STOPPED) {
                 // remove inactive

@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.bencoding.serializers;
 
 import bt.bencoding.model.BEObject;
@@ -22,7 +21,6 @@ import bt.bencoding.types.BEList;
 import bt.bencoding.types.BEMap;
 import bt.bencoding.types.BEString;
 import com.google.common.primitives.UnsignedBytes;
-
 import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.charset.Charset;
@@ -40,28 +38,15 @@ import java.util.TreeMap;
 public class BEEncoder {
 
     private static final Charset defaultCharset = StandardCharsets.UTF_8;
+
     private static final BEEncoder instance = new BEEncoder();
 
-    /**
-     * Get default encoder.
-     *
-     * @since 1.0
-     */
     public static BEEncoder encoder() {
-        return instance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Write bencoded string to a binary output.
-     *
-     * @since 1.0
-     */
     public void encode(BEString string, OutputStream out) throws IOException {
-
-        Objects.requireNonNull(string);
-
-        byte[] bytes = string.getValue();
-        encodeString(bytes, out);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void encodeString(byte[] bytes, OutputStream out) throws IOException {
@@ -70,61 +55,16 @@ public class BEEncoder {
         write(out, bytes);
     }
 
-    /**
-     * Write bencoded integer to a binary output.
-     *
-     * @since 1.0
-     */
     public void encode(BEInteger integer, OutputStream out) throws IOException {
-
-        Objects.requireNonNull(integer);
-
-        Number value = integer.getValue();
-        write(out, BEParser.INTEGER_PREFIX);
-        write(out, value.toString().getBytes(defaultCharset));
-        write(out, BEParser.EOF);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Write bencoded list to a binary output.
-     *
-     * @since 1.0
-     */
     public void encode(BEList list, OutputStream out) throws IOException {
-
-        Objects.requireNonNull(list);
-
-        List<? extends BEObject<?>> values = list.getValue();
-        write(out, BEParser.LIST_PREFIX);
-
-        for (BEObject<?> value : values) {
-            value.writeTo(out);
-        }
-
-        write(out, BEParser.EOF);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Write bencoded dictionary to a binary output.
-     *
-     * @since 1.0
-     */
     public void encode(BEMap map, OutputStream out) throws IOException {
-        Objects.requireNonNull(map);
-
-        write(out, BEParser.MAP_PREFIX);
-
-        TreeMap<byte[], BEObject<?>> values = new TreeMap<>(UnsignedBytes.lexicographicalComparator());
-        for (Map.Entry<String, BEObject<?>> entry : map.getValue().entrySet()) {
-            values.put(entry.getKey().getBytes(StandardCharsets.UTF_8), entry.getValue());
-        }
-
-        for (Map.Entry<byte[], BEObject<?>> e : values.entrySet()) {
-            encodeString(e.getKey(), out);
-            e.getValue().writeTo(out);
-        }
-
-        write(out, BEParser.EOF);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void write(OutputStream out, int i) throws IOException {

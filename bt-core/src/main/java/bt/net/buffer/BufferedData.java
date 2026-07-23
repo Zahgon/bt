@@ -13,13 +13,14 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.net.buffer;
 
 public class BufferedData {
 
     private volatile ByteBufferView buffer;
+
     private final int length;
+
     private volatile boolean disposed;
 
     public BufferedData(ByteBufferView buffer) {
@@ -28,18 +29,18 @@ public class BufferedData {
     }
 
     public ByteBufferView buffer() {
-        return buffer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int length() {
-        return length;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void dispose() {
-        disposed = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isDisposed() {
-        return disposed;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

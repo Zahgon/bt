@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.protocol;
 
 import bt.net.Peer;
@@ -29,6 +28,7 @@ import bt.net.Peer;
 public class DecodingContext {
 
     private Peer peer;
+
     private Message message;
 
     /**
@@ -40,24 +40,15 @@ public class DecodingContext {
         this.peer = peer;
     }
 
-    /**
-     * @since 1.0
-     */
     public Peer getPeer() {
-        return peer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @since 1.0
-     */
     public Message getMessage() {
-        return message;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @since 1.0
-     */
     public void setMessage(Message message) {
-        this.message = message;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

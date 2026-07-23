@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.peer.lan;
 
 import bt.module.PeerConnectionSelector;
@@ -27,7 +26,6 @@ import com.google.inject.Binder;
 import com.google.inject.Module;
 import com.google.inject.Provides;
 import com.google.inject.Singleton;
-
 import java.util.Collection;
 import java.util.Objects;
 import java.util.Set;
@@ -56,47 +54,24 @@ public class LocalServiceDiscoveryModule implements Module {
 
     @Override
     public void configure(Binder binder) {
-        binder.bind(LocalServiceDiscoveryConfig.class).toInstance(config);
-
-        ServiceModule.extend(binder).addPeerSourceFactory(LocalServiceDiscoveryPeerSourceFactory.class);
-
-        // core service that binds to runtime events and should be instantiated eagerly
-        binder.bind(ILocalServiceDiscoveryService.class).to(LocalServiceDiscoveryService.class).asEagerSingleton();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Provides
     @Singleton
     public Cookie provideLocalServiceDiscoveryCookie() {
-        return Cookie.newCookie();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Provides
     @Singleton
-    public ILocalServiceDiscoveryInfo provideLocalServiceDiscoveryInfo(
-            Set<PeerConnectionAcceptor> connectionAcceptors,
-            LocalServiceDiscoveryConfig config) {
-
-        Set<SocketChannelConnectionAcceptor> socketAcceptors = connectionAcceptors.stream()
-                .filter(a -> a instanceof SocketChannelConnectionAcceptor)
-                .map(a -> (SocketChannelConnectionAcceptor)a)
-                .collect(Collectors.toSet());
-
-        return new LocalServiceDiscoveryInfo(socketAcceptors, config.getLocalServiceDiscoveryAnnounceGroups());
+    public ILocalServiceDiscoveryInfo provideLocalServiceDiscoveryInfo(Set<PeerConnectionAcceptor> connectionAcceptors, LocalServiceDiscoveryConfig config) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Provides
     @Singleton
-    public Collection<AnnounceGroupChannel> provideGroupChannels(
-            ILocalServiceDiscoveryInfo info,
-            @PeerConnectionSelector SharedSelector selector,
-            IRuntimeLifecycleBinder lifecycleBinder) {
-
-        Collection<AnnounceGroupChannel> groupChannels = info.getCompatibleGroups().stream()
-                .map(g -> new AnnounceGroupChannel(g, selector, info.getNetworkInterfaces()))
-                .collect(Collectors.toList());
-
-        lifecycleBinder.onShutdown(LifecycleBinding.bind(() -> groupChannels.forEach(AnnounceGroupChannel::closeQuietly)).description("Shutdown LSD group channels").build());
-
-        return groupChannels;
+    public Collection<AnnounceGroupChannel> provideGroupChannels(ILocalServiceDiscoveryInfo info, @PeerConnectionSelector SharedSelector selector, IRuntimeLifecycleBinder lifecycleBinder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

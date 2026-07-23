@@ -13,13 +13,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.bencoding.types;
 
 import bt.bencoding.BEType;
 import bt.bencoding.model.BEObject;
 import bt.bencoding.serializers.BEEncoder;
-
 import java.io.IOException;
 import java.io.OutputStream;
 import java.util.Collections;
@@ -32,8 +30,11 @@ import java.util.Objects;
  * @since 1.0
  */
 public class BEMap implements BEObject<Map<String, BEObject<?>>> {
+
     private static final BEEncoder ENCODER = BEEncoder.encoder();
+
     private final byte[] content;
+
     private final Map<String, BEObject<?>> value;
 
     public BEMap(Map<String, BEObject<?>> value) {
@@ -52,45 +53,36 @@ public class BEMap implements BEObject<Map<String, BEObject<?>>> {
 
     @Override
     public BEType getType() {
-        return BEType.MAP;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public byte[] getContent() {
-        return content;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, BEObject<?>> getValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void writeTo(OutputStream out) throws IOException {
-        ENCODER.encode(this, out);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return value.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-
-        if (!(obj instanceof BEMap)) {
-            return false;
-        }
-
-        if (obj == this) {
-            return true;
-        }
-
-        return value.equals(((BEMap) obj).getValue());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return value.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -13,12 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.net.buffer;
 
 import bt.runtime.Config;
 import com.google.inject.Inject;
-
 import java.lang.ref.SoftReference;
 import java.nio.Buffer;
 import java.nio.ByteBuffer;
@@ -44,24 +42,7 @@ public class BufferManager implements IBufferManager {
     @Override
     @SuppressWarnings("unchecked")
     public BorrowedBuffer<ByteBuffer> borrowByteBuffer() {
-        Deque<SoftReference<?>> deque = getReleasedBuffersDeque(ByteBuffer.class);
-        SoftReference<ByteBuffer> ref;
-        ByteBuffer buffer = null;
-        do {
-            ref = (SoftReference<ByteBuffer>) deque.pollLast();
-            if (ref != null) {
-                buffer = ref.get();
-            }
-            // check if the referenced buffer has been garbage collected
-        } while (ref != null && buffer == null);
-
-        if (buffer == null) {
-            buffer = ByteBuffer.allocateDirect(bufferSize);
-        } else {
-            // reset buffer before re-using
-            buffer.clear();
-        }
-        return new DefaultBorrowedBuffer<>(buffer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private <T extends Buffer> Deque<SoftReference<?>> getReleasedBuffersDeque(Class<T> bufferType) {
@@ -71,6 +52,7 @@ public class BufferManager implements IBufferManager {
     private class DefaultBorrowedBuffer<T extends Buffer> implements BorrowedBuffer<T> {
 
         private volatile T buffer;
+
         private final ReentrantLock lock;
 
         DefaultBorrowedBuffer(T buffer) {
@@ -80,32 +62,17 @@ public class BufferManager implements IBufferManager {
 
         @Override
         public T lockAndGet() {
-            lock.lock();
-            return buffer;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void unlock() {
-            lock.unlock();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void release() {
-            lock.lock();
-            try {
-                if (buffer != null) {
-                    // check if lockAndGet() has been called by the current thread and not followed by unlock()
-                    if (lock.getHoldCount() > 1) {
-                        throw new IllegalStateException("Buffer is locked and can't be released");
-                    }
-                    if (buffer != null) {
-                        getReleasedBuffersDeque(ByteBuffer.class).add(new SoftReference<>(buffer));
-                        buffer = null;
-                    }
-                }
-            } finally {
-                lock.unlock();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

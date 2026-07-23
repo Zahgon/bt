@@ -13,12 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.net;
 
 import bt.metainfo.TorrentId;
 import bt.protocol.Message;
-
 import java.io.IOException;
 
 class WriteOnlyPeerConnection implements PeerConnection {
@@ -31,56 +29,56 @@ class WriteOnlyPeerConnection implements PeerConnection {
 
     @Override
     public Peer getRemotePeer() {
-        return delegate.getRemotePeer();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getRemotePort() {
-        return delegate.getRemotePort();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TorrentId setTorrentId(TorrentId torrentId) {
-        return delegate.setTorrentId(torrentId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TorrentId getTorrentId() {
-        return delegate.getTorrentId();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Message readMessageNow() throws IOException {
-        throw new UnsupportedOperationException("Connection is write-only");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Message readMessage(long timeout) throws IOException {
-        throw new UnsupportedOperationException("Connection is write-only");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void postMessage(Message message) throws IOException {
-        delegate.postMessage(message);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long getLastActive() {
-        return delegate.getLastActive();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void closeQuietly() {
-        delegate.closeQuietly();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isClosed() {
-        return delegate.isClosed();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() throws IOException {
-        delegate.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

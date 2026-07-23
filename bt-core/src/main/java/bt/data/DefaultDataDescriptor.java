@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.data;
 
 import bt.metainfo.Torrent;
@@ -22,7 +21,6 @@ import bt.torrent.callbacks.FileDownloadCompleteCallback;
 import com.google.common.collect.Maps;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.util.ArrayList;
@@ -44,58 +42,46 @@ class DefaultDataDescriptor implements DataDescriptor {
     private static final Logger LOGGER = LoggerFactory.getLogger(DefaultDataDescriptor.class);
 
     private final Torrent torrent;
+
     private final Storage storage;
+
     private final DataReader reader;
+
     private final ChunkVerifier verifier;
 
     private final FileDownloadCompleteCallback fileCompletionCallback;
 
     private List<ChunkDescriptor> chunkDescriptors;
+
     private LocalBitfield bitfield;
+
     private boolean startedAsSeed;
 
     private List<List<TorrentFile>> filesForPieces;
+
     private Collection<StorageUnit> storageUnits;
 
-    public DefaultDataDescriptor(Storage storage,
-                                 Torrent torrent,
-                                 FileDownloadCompleteCallback fileCompletionCallback,
-                                 ChunkVerifier verifier,
-                                 DataReaderFactory dataReaderFactory,
-                                 int transferBlockSize) {
+    public DefaultDataDescriptor(Storage storage, Torrent torrent, FileDownloadCompleteCallback fileCompletionCallback, ChunkVerifier verifier, DataReaderFactory dataReaderFactory, int transferBlockSize) {
         this.storage = storage;
         this.torrent = torrent;
         this.fileCompletionCallback = fileCompletionCallback;
         this.verifier = verifier;
-
         init(transferBlockSize);
-
         this.reader = dataReaderFactory.createReader(torrent, this);
     }
 
     private void init(long transferBlockSize) {
         List<TorrentFile> files = torrent.getFiles();
-
         long totalSize = torrent.getSize();
         long chunkSize = torrent.getChunkSize();
-
         transferBlockSize = Math.min(transferBlockSize, chunkSize);
-
         int chunksTotal = PieceUtils.calculateNumberOfChunks(totalSize, chunkSize);
         List<List<TorrentFile>> pieceNumToFile = new ArrayList<>(chunksTotal);
-
         final Map<StorageUnit, TorrentFile> storageUnitsToFilesMap = buildStorageUnitToFilesMap(files);
-
         // filter out empty files (and create them at once)
         List<StorageUnit> nonEmptyStorageUnits = handleEmptyStorageUnits(storageUnitsToFilesMap);
-
-        List<ChunkDescriptor> chunks = PieceUtils
-                .buildChunkDescriptors(torrent, transferBlockSize, totalSize, chunkSize, chunksTotal, pieceNumToFile,
-                        storageUnitsToFilesMap, nonEmptyStorageUnits);
-
-        List<List<CompletableTorrentFile>> countdownTorrentFiles =
-                createListOfCountdownFiles(torrent.getFiles(), pieceNumToFile);
-
+        List<ChunkDescriptor> chunks = PieceUtils.buildChunkDescriptors(torrent, transferBlockSize, totalSize, chunkSize, chunksTotal, pieceNumToFile, storageUnitsToFilesMap, nonEmptyStorageUnits);
+        List<List<CompletableTorrentFile>> countdownTorrentFiles = createListOfCountdownFiles(torrent.getFiles(), pieceNumToFile);
         this.bitfield = buildBitfield(chunks, countdownTorrentFiles);
         this.chunkDescriptors = chunks;
         this.storageUnits = nonEmptyStorageUnits;
@@ -103,27 +89,15 @@ class DefaultDataDescriptor implements DataDescriptor {
     }
 
     private Map<StorageUnit, TorrentFile> buildStorageUnitToFilesMap(List<TorrentFile> files) {
-        final Map<StorageUnit, TorrentFile> storageUnitsToFilesMap =
-                Maps.newLinkedHashMapWithExpectedSize(files.size());
+        final Map<StorageUnit, TorrentFile> storageUnitsToFilesMap = Maps.newLinkedHashMapWithExpectedSize(files.size());
         files.forEach(f -> storageUnitsToFilesMap.put(storage.getUnit(torrent, f), f));
         return Collections.unmodifiableMap(storageUnitsToFilesMap);
     }
 
-    private List<List<CompletableTorrentFile>> createListOfCountdownFiles(List<TorrentFile> allFiles,
-                                                                          List<List<TorrentFile>> chunkToTorrentFile) {
-        Map<TorrentFile, Long> torrentFileToPieceCount = chunkToTorrentFile.stream()
-                .flatMap(List::stream)
-                .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));
-        Map<TorrentFile, CompletableTorrentFile> tfToCountingTf = allFiles.stream()
-                .collect(Collectors.toMap(
-                        Function.identity(),
-                        tf -> new CompletableTorrentFile(tf, torrentFileToPieceCount.getOrDefault(tf, 0L), null)
-                ));
-        return chunkToTorrentFile.stream()
-                .map(list -> list.stream()
-                        .map(tfToCountingTf::get)
-                        .collect(Collectors.toList()))
-                .collect(Collectors.toList());
+    private List<List<CompletableTorrentFile>> createListOfCountdownFiles(List<TorrentFile> allFiles, List<List<TorrentFile>> chunkToTorrentFile) {
+        Map<TorrentFile, Long> torrentFileToPieceCount = chunkToTorrentFile.stream().flatMap(List::stream).collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));
+        Map<TorrentFile, CompletableTorrentFile> tfToCountingTf = allFiles.stream().collect(Collectors.toMap(Function.identity(), tf -> new CompletableTorrentFile(tf, torrentFileToPieceCount.getOrDefault(tf, 0L), null)));
+        return chunkToTorrentFile.stream().map(list -> list.stream().map(tfToCountingTf::get).collect(Collectors.toList())).collect(Collectors.toList());
     }
 
     /**
@@ -152,48 +126,41 @@ class DefaultDataDescriptor implements DataDescriptor {
         return Collections.unmodifiableList(nonEmptyStorageUnits);
     }
 
-    private LocalBitfield buildBitfield(List<ChunkDescriptor> chunks,
-                                        List<List<CompletableTorrentFile>> chunkToCountdownFiles) {
+    private LocalBitfield buildBitfield(List<ChunkDescriptor> chunks, List<List<CompletableTorrentFile>> chunkToCountdownFiles) {
         LocalBitfield bitfield = new LocalBitfield(chunks.size(), chunkToCountdownFiles) {
+
             @Override
             protected void fileFinishedCallback(TorrentFile tf) {
-                if (fileCompletionCallback != null) {
-                    fileCompletionCallback.fileDownloadCompleted(torrent, tf, storage);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         };
-
         this.startedAsSeed = verifier.verify(chunks, bitfield);
         return bitfield;
     }
 
     @Override
     public List<ChunkDescriptor> getChunkDescriptors() {
-        return chunkDescriptors;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LocalBitfield getBitfield() {
-        return bitfield;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<TorrentFile> getFilesForPiece(int pieceIndex) {
-        if (pieceIndex < 0 || pieceIndex >= bitfield.getPiecesTotal()) {
-            throw new IllegalArgumentException("Invalid piece index: " + pieceIndex +
-                    ", expected 0.." + bitfield.getPiecesTotal());
-        }
-        return filesForPieces.get(pieceIndex);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public BitSet getAllPiecesForFiles(Set<TorrentFile> files) {
-        return getPieces(pieceFiles -> pieceFiles.stream().anyMatch(files::contains));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public BitSet getPiecesWithOnlyFiles(Set<TorrentFile> files) {
-        return getPieces(files::containsAll);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private BitSet getPieces(Predicate<List<TorrentFile>> includePredicate) {
@@ -208,46 +175,31 @@ class DefaultDataDescriptor implements DataDescriptor {
 
     @Override
     public DataReader getReader() {
-        return reader;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void waitForAllPieces() throws InterruptedException {
-        bitfield.waitForAllPieces();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long getLeft() {
-        BitSet chunkStatus = this.bitfield.getBitmask();
-        int lastChunkIdx = chunkDescriptors.size() - 1;
-
-        // handle last piece which may be smaller than other pieces
-        final boolean lastBlockDone = chunkStatus.get(lastChunkIdx);
-        long dataCompleted = lastBlockDone ? chunkDescriptors.get(lastChunkIdx).length() : 0;
-
-        long numFullCompleteChunks = chunkStatus.cardinality() - (lastBlockDone ? 1 : 0);
-        dataCompleted += torrent.getChunkSize() * numFullCompleteChunks;
-        return torrent.getSize() - dataCompleted;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean startedAsSeed() {
-        return this.startedAsSeed;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() {
-        storageUnits.forEach(unit -> {
-            try {
-                unit.close();
-            } catch (Exception e) {
-                LOGGER.error("Failed to close storage unit: " + unit);
-            }
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return this.getClass().getName() + " <" + torrent.getName() + ">";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.net.pipeline;
 
 import bt.net.Peer;
@@ -21,7 +20,6 @@ import bt.net.buffer.BorrowedBuffer;
 import bt.net.buffer.BufferMutator;
 import bt.protocol.Message;
 import bt.protocol.handler.MessageHandler;
-
 import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.util.List;
@@ -29,47 +27,37 @@ import java.util.List;
 public class DefaultChannelPipeline implements ChannelPipeline {
 
     private final InboundMessageProcessor inboundMessageProcessor;
+
     private final MessageSerializer serializer;
 
     private final BorrowedBuffer<ByteBuffer> inboundBuffer;
+
     private final BorrowedBuffer<ByteBuffer> outboundBuffer;
+
     private final List<BufferMutator> encoders;
 
     private DefaultChannelHandlerContext context;
 
-    public DefaultChannelPipeline(
-            Peer peer,
-            MessageHandler<Message> protocol,
-            BorrowedBuffer<ByteBuffer> inboundBuffer,
-            BorrowedBuffer<ByteBuffer> outboundBuffer,
-            List<BufferMutator> decoders,
-            List<BufferMutator> encoders,
-            IBufferedPieceRegistry bufferedPieceRegistry) {
-
+    public DefaultChannelPipeline(Peer peer, MessageHandler<Message> protocol, BorrowedBuffer<ByteBuffer> inboundBuffer, BorrowedBuffer<ByteBuffer> outboundBuffer, List<BufferMutator> decoders, List<BufferMutator> encoders, IBufferedPieceRegistry bufferedPieceRegistry) {
         ByteBuffer buffer;
         try {
             buffer = inboundBuffer.lockAndGet();
             // constructor does some sanity checks on the buffer so it requires the lock
-            this.inboundMessageProcessor = new InboundMessageProcessor(peer, buffer,
-                    new MessageDeserializer(peer, protocol), decoders, bufferedPieceRegistry);
+            this.inboundMessageProcessor = new InboundMessageProcessor(peer, buffer, new MessageDeserializer(peer, protocol), decoders, bufferedPieceRegistry);
         } finally {
             inboundBuffer.unlock();
         }
-
         this.serializer = new MessageSerializer(peer, protocol);
         this.inboundBuffer = inboundBuffer;
         this.outboundBuffer = outboundBuffer;
         this.encoders = encoders;
-
         // process existing data immediately (e.g. there might be leftovers from MSE handshake)
         fireDataReceived();
     }
 
     @Override
     public Message decode() {
-        checkHandlerIsBound();
-
-        return inboundMessageProcessor.pollMessage();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void fireDataReceived() {
@@ -83,20 +71,7 @@ public class DefaultChannelPipeline implements ChannelPipeline {
 
     @Override
     public boolean encode(Message message) {
-        checkHandlerIsBound();
-
-        ByteBuffer buffer = outboundBuffer.lockAndGet();
-        if (buffer == null) {
-            // buffer has been released
-            // TODO: So what? Maybe throw an exception then?
-            return false;
-        }
-
-        try {
-            return writeMessageToBuffer(message, buffer);
-        } finally {
-            outboundBuffer.unlock();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean writeMessageToBuffer(Message message, ByteBuffer buffer) {
@@ -123,21 +98,13 @@ public class DefaultChannelPipeline implements ChannelPipeline {
 
     @Override
     public ChannelHandlerContext bindHandler(ChannelHandler handler) {
-        if (context != null) {
-            if (handler == context.handler()) {
-                return context;
-            } else {
-                throw new IllegalStateException("Already bound to different handler");
-            }
-        }
-
-        context = new DefaultChannelHandlerContext(handler, this);
-        return context;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private class DefaultChannelHandlerContext implements ChannelHandlerContext {
 
         private final ChannelHandler handler;
+
         private final DefaultChannelPipeline pipeline;
 
         DefaultChannelHandlerContext(ChannelHandler handler, DefaultChannelPipeline pipeline) {
@@ -146,42 +113,42 @@ public class DefaultChannelPipeline implements ChannelPipeline {
         }
 
         ChannelHandler handler() {
-            return handler;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public ChannelPipeline pipeline() {
-            return pipeline;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean readFromChannel() throws IOException {
-            return handler.read();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void fireChannelRegistered() {
-            // TODO
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void fireChannelUnregistered() {
-            // TODO
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void fireChannelActive() {
-            // TODO
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void fireChannelInactive() {
-            // TODO
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void fireDataReceived() {
-            pipeline.fireDataReceived();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -13,14 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.torrent.messaging;
 
 import bt.net.ConnectionKey;
 import bt.protocol.Bitfield;
 import bt.protocol.Have;
 import bt.torrent.annotation.Consumes;
-
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
@@ -35,6 +33,7 @@ import java.util.concurrent.ConcurrentMap;
 public class BitfieldCollectingConsumer {
 
     private ConcurrentMap<ConnectionKey, byte[]> bitfields;
+
     private ConcurrentMap<ConnectionKey, Set<Integer>> haves;
 
     public BitfieldCollectingConsumer() {
@@ -44,21 +43,19 @@ public class BitfieldCollectingConsumer {
 
     @Consumes
     public void consume(Bitfield bitfieldMessage, MessageContext context) {
-        bitfields.put(context.getConnectionKey(), bitfieldMessage.getBitfield());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Consumes
     public void consume(Have have, MessageContext context) {
-        ConnectionKey peer = context.getConnectionKey();
-        Set<Integer> peerHaves = haves.computeIfAbsent(peer, k -> ConcurrentHashMap.newKeySet());
-        peerHaves.add(have.getPieceIndex());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<ConnectionKey, byte[]> getBitfields() {
-        return bitfields;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<ConnectionKey, Set<Integer>> getHaves() {
-        return haves;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

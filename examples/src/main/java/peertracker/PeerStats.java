@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package peertracker;
 
 import bt.event.PeerBitfieldUpdatedEvent;
@@ -21,7 +20,6 @@ import bt.event.PeerConnectedEvent;
 import bt.event.PeerDisconnectedEvent;
 import bt.event.PeerDiscoveredEvent;
 import bt.net.Peer;
-
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -30,71 +28,74 @@ import java.util.concurrent.atomic.AtomicLong;
 public class PeerStats {
 
     public static class Counter {
+
         private final AtomicLong discoveredTimes = new AtomicLong();
+
         private final AtomicLong connectedTimes = new AtomicLong();
+
         private final AtomicLong disconnectedTimes = new AtomicLong();
+
         private final AtomicInteger piecesCompleted = new AtomicInteger();
+
         private final AtomicInteger piecesRemaining = new AtomicInteger();
 
         public void incrementDiscovered() {
-            discoveredTimes.addAndGet(1);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void incrementConnected() {
-            connectedTimes.addAndGet(1);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void incrementDisconnected() {
-            disconnectedTimes.addAndGet(1);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setPiecesCompleted(int piecesCompleted) {
-            this.piecesCompleted.set(piecesCompleted);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setPiecesRemaining(int piecesRemaining) {
-            this.piecesRemaining.set(piecesRemaining);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public long getDiscoveredTimes() {
-            return discoveredTimes.get();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public long getConnectedTimes() {
-            return connectedTimes.get();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public long getDisconnectedTimes() {
-            return disconnectedTimes.get();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public int getPiecesCompleted() {
-            return piecesCompleted.get();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public int getPiecesRemaining() {
-            return piecesRemaining.get();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     private final Map<Peer, Counter> counters = new ConcurrentHashMap<>(5000);
 
     public void onPeerDiscovered(PeerDiscoveredEvent event) {
-        getCounter(event.getPeer()).incrementDiscovered();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void onPeerConnected(PeerConnectedEvent event) {
-        getCounter(event.getPeer()).incrementConnected();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void onPeerDisconnected(PeerDisconnectedEvent event) {
-        getCounter(event.getPeer()).incrementDisconnected();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void onPeerBitfieldUpdated(PeerBitfieldUpdatedEvent event) {
-        Counter counter = getCounter(event.getPeer());
-        counter.setPiecesCompleted(event.getBitfield().getPiecesComplete());
-        counter.setPiecesRemaining(event.getBitfield().getPiecesIncomplete());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Counter getCounter(Peer peer) {
@@ -110,6 +111,6 @@ public class PeerStats {
     }
 
     public Map<Peer, Counter> getCounters() {
-        return counters;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

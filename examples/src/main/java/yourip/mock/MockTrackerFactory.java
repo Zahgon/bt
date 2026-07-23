@@ -13,24 +13,21 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package yourip.mock;
 
 import bt.tracker.Tracker;
 import bt.tracker.TrackerFactory;
 
 public class MockTrackerFactory implements TrackerFactory {
+
     private static final String schema = "mock";
 
     public static String schema() {
-        return schema;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Tracker getTracker(String trackerUrl) {
-        if (MockTracker.url().equals(trackerUrl)) {
-            return new MockTracker();
-        }
-        throw new IllegalArgumentException("Unsupported tracker: " + trackerUrl);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

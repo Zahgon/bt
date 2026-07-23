@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.event;
 
 import bt.data.Bitfield;
@@ -29,10 +28,10 @@ import bt.net.Peer;
 public class PeerBitfieldUpdatedEvent extends BaseEvent implements TorrentEvent {
 
     private final ConnectionKey connectionKey;
+
     private final Bitfield bitfield;
 
-    protected PeerBitfieldUpdatedEvent(long id, long timestamp,
-                                       ConnectionKey connectionKey, Bitfield bitfield) {
+    protected PeerBitfieldUpdatedEvent(long id, long timestamp, ConnectionKey connectionKey, Bitfield bitfield) {
         super(id, timestamp);
         this.connectionKey = connectionKey;
         this.bitfield = bitfield;
@@ -40,33 +39,23 @@ public class PeerBitfieldUpdatedEvent extends BaseEvent implements TorrentEvent 
 
     @Override
     public TorrentId getTorrentId() {
-        return connectionKey.getTorrentId();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @since 1.5
-     */
     public Peer getPeer() {
-        return connectionKey.getPeer();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @since 1.9
-     */
     public ConnectionKey getConnectionKey() {
-        return connectionKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @since 1.5
-     */
     public Bitfield getBitfield() {
-        return bitfield;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "[" + this.getClass().getSimpleName() + "] id {" + getId() + "}, timestamp {" + getTimestamp() +
-                "}, connection key {" + connectionKey + "}";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

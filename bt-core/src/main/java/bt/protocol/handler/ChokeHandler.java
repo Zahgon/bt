@@ -13,16 +13,13 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.protocol.handler;
 
 import bt.net.buffer.ByteBufferView;
 import bt.protocol.Choke;
 import bt.protocol.DecodingContext;
 import bt.protocol.EncodingContext;
-
 import java.nio.ByteBuffer;
-
 import static bt.protocol.Protocols.verifyPayloadHasLength;
 
 public final class ChokeHandler extends UniqueMessageHandler<Choke> {
@@ -33,13 +30,11 @@ public final class ChokeHandler extends UniqueMessageHandler<Choke> {
 
     @Override
     public int doDecode(DecodingContext context, ByteBufferView buffer) {
-        verifyPayloadHasLength(Choke.class, 0, buffer.remaining());
-        context.setMessage(Choke.instance());
-        return 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean doEncode(EncodingContext context, Choke message, ByteBuffer buffer) {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -13,11 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.peer.lan;
 
 import bt.metainfo.TorrentId;
-
 import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.util.Collection;
@@ -28,17 +26,13 @@ class LocalServiceDiscoveryAnnouncer {
     private final ByteBuffer sendBuffer;
 
     private final AnnounceGroupChannel channel;
+
     private final Cookie cookie;
+
     private final Set<Integer> localPorts;
 
-    public LocalServiceDiscoveryAnnouncer(
-            AnnounceGroupChannel channel,
-            Cookie cookie,
-            Set<Integer> localPorts,
-            LocalServiceDiscoveryConfig config) {
-
+    public LocalServiceDiscoveryAnnouncer(AnnounceGroupChannel channel, Cookie cookie, Set<Integer> localPorts, LocalServiceDiscoveryConfig config) {
         this.sendBuffer = createBuffer(config);
-
         this.channel = channel;
         this.cookie = cookie;
         this.localPorts = localPorts;
@@ -50,24 +44,11 @@ class LocalServiceDiscoveryAnnouncer {
     }
 
     public AnnounceGroup getGroup() {
-        return channel.getGroup();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void announce(Collection<TorrentId> ids) throws IOException {
-        for (Integer port : localPorts) {
-            AnnounceMessage message = buildMessage(port, ids);
-
-            sendBuffer.clear();
-            message.writeTo(sendBuffer, channel.getGroup().getAddress());
-            sendBuffer.flip();
-
-            try {
-                channel.send(sendBuffer);
-            } catch (IOException e) {
-                channel.closeQuietly();
-                throw e;
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private AnnounceMessage buildMessage(int port, Collection<TorrentId> ids) {

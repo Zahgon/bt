@@ -13,61 +13,56 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.peerexchange;
 
 import bt.net.Peer;
 
 class PeerEvent implements Comparable<PeerEvent> {
 
-    enum Type { ADDED, DROPPED }
+    enum Type {
+
+        ADDED, DROPPED
+    }
 
     static PeerEvent added(Peer peer) {
-        return new PeerEvent(Type.ADDED, peer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static PeerEvent dropped(Peer peer) {
-        return new PeerEvent(Type.DROPPED, peer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Type type;
+
     private Peer peer;
+
     private long instant;
 
     private PeerEvent(Type type, Peer peer) {
-
         this.type = type;
         this.peer = peer;
-
         instant = System.currentTimeMillis();
     }
 
     Type getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     Peer getPeer() {
-        return peer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     long getInstant() {
-        return instant;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int compareTo(PeerEvent o) {
-
-        if (instant == o.getInstant()) {
-            return 0;
-        } else if (instant - o.getInstant() >= 0) {
-            return 1;
-        } else {
-            return -1;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "PeerEvent {type=" + type + ", peer=" + peer + ", instant=" + instant + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

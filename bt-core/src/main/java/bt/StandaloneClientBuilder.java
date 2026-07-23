@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt;
 
 import bt.module.BtModuleProvider;
@@ -39,53 +38,24 @@ public class StandaloneClientBuilder extends TorrentClientBuilder<StandaloneClie
         this.runtimeBuilder = BtRuntime.builder();
     }
 
-    /**
-     * Set runtime configuration.
-     *
-     * @since 1.1
-     */
     public StandaloneClientBuilder config(Config config) {
-        runtimeBuilder.config(config);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Contribute an extra module into the runtime.
-     *
-     * @since 1.1
-     */
     public StandaloneClientBuilder module(Module module) {
-        runtimeBuilder.module(module);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Contribute an extra module into the runtime.
-     *
-     * @since 1.1
-     */
     public StandaloneClientBuilder module(Class<? extends Module> moduleType) {
-        runtimeBuilder.module(moduleType);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * If this option is set, Bt will use the service loading mechanism
-     * to load any modules that are available on application's classpath.
-     *
-     * To support auto-loading a module should expose {@link BtModuleProvider} provider.
-     * Auto-loaded modules will be used in default configuration.
-     *
-     * @since 1.1
-     */
     public StandaloneClientBuilder autoLoadModules() {
-        runtimeBuilder.autoLoadModules();
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public BtClient build() {
-        runtime(runtimeBuilder.build());
-        return super.build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

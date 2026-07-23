@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.torrent.messaging;
 
 import bt.BtException;
@@ -29,7 +28,6 @@ import bt.torrent.data.BlockRead;
 import bt.torrent.data.DataWorker;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.util.Map;
 import java.util.Queue;
 import java.util.concurrent.CompletableFuture;
@@ -43,10 +41,13 @@ import java.util.function.Consumer;
  * @since 1.0
  */
 public class PeerRequestConsumer {
+
     private static final Logger LOGGER = LoggerFactory.getLogger(PeerRequestConsumer.class);
 
     private final TorrentId torrentId;
+
     private final DataWorker dataWorker;
+
     private final Map<Peer, Queue<BlockRead>> completedRequests;
 
     public PeerRequestConsumer(TorrentId torrentId, DataWorker dataWorker) {
@@ -57,20 +58,7 @@ public class PeerRequestConsumer {
 
     @Consumes
     public void consume(Request request, MessageContext context) {
-        ConnectionState connectionState = context.getConnectionState();
-        if (!connectionState.isChoking()) {
-            addBlockRequest(context.getPeer(), request).whenComplete((block, error) -> {
-                if (error != null) {
-                    LOGGER.error("Failed to perform request to read block", error);
-                } else if (block.getError().isPresent()) {
-                    LOGGER.error("Failed to perform request to read block", block.getError().get());
-                } else if (block.isRejected()) {
-                    LOGGER.warn("Failed to perform request to read block: rejected by I/O worker");
-                } else {
-                    getCompletedRequestsForPeer(context.getPeer()).add(block);
-                }
-            });
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private CompletableFuture<BlockRead> addBlockRequest(Peer peer, Request request) {
@@ -91,16 +79,6 @@ public class PeerRequestConsumer {
 
     @Produces
     public void produce(Consumer<Message> messageConsumer, MessageContext context) {
-        Peer peer = context.getPeer();
-        Queue<BlockRead> queue = getCompletedRequestsForPeer(peer);
-        BlockRead block;
-        while ((block = queue.poll()) != null) {
-            try {
-                messageConsumer.accept(new Piece(block.getPieceIndex(), block.getOffset(),
-                        block.getLength(), block.getReader().get()));
-            } catch (InvalidMessageException e) {
-                throw new BtException("Failed to send PIECE", e);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

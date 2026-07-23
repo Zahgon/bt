@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.protocol;
 
 /**
@@ -27,28 +26,23 @@ public final class Have implements Message {
      * @since 1.0
      */
     public Have(int pieceIndex) throws InvalidMessageException {
-
         if (pieceIndex < 0) {
             throw new InvalidMessageException("Illegal argument: piece index (" + pieceIndex + ")");
         }
-
         this.pieceIndex = pieceIndex;
     }
 
-    /**
-     * @since 1.0
-     */
     public int getPieceIndex() {
-        return pieceIndex;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "[" + this.getClass().getSimpleName() + "] piece index {" + pieceIndex + "}";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Integer getMessageId() {
-        return StandardBittorrentProtocol.HAVE_ID;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

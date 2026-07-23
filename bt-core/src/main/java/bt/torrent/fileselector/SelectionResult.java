@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.torrent.fileselector;
 
 /**
@@ -23,18 +22,12 @@ package bt.torrent.fileselector;
 @Deprecated
 public class SelectionResult {
 
-    /**
-     * @since 1.7
-     */
     public static Builder select() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @since 1.7
-     */
     public static SelectionResult skip() {
-        return new SelectionResult(true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private final boolean skip;
@@ -43,18 +36,14 @@ public class SelectionResult {
         this.skip = skip;
     }
 
-    /**
-     * @since 1.7
-     */
     public boolean shouldSkip() {
-        return skip;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // later we may add more options:
     // - priority
     // - nofify-on-completed
     // etc.
-
     /**
      * @since 1.7
      */
@@ -63,11 +52,8 @@ public class SelectionResult {
         private Builder() {
         }
 
-        /**
-         * @since 1.7
-         */
         public SelectionResult build() {
-            return new SelectionResult(false);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

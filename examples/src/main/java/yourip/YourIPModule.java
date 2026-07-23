@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package yourip;
 
 import bt.module.ProtocolModule;
@@ -25,7 +24,6 @@ public class YourIPModule implements Module {
 
     @Override
     public void configure(Binder binder) {
-        ServiceModule.extend(binder).addMessagingAgentType(YourIPMessenger.class);
-        ProtocolModule.extend(binder).addExtendedMessageHandler(YourIP.id(), YourIPMessageHandler.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

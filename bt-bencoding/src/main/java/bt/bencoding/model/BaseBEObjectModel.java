@@ -13,11 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.bencoding.model;
 
 import bt.bencoding.model.rule.Rule;
-
 import java.util.List;
 
 abstract class BaseBEObjectModel implements BEObjectModel {
@@ -30,35 +28,12 @@ abstract class BaseBEObjectModel implements BEObjectModel {
 
     @Override
     public final ValidationResult validate(Object object) {
-
-        ValidationResult result;
-        if (object != null) {
-
-            // unwrap BEObjects
-            if (object instanceof BEObject) {
-                object = ((BEObject) object).getValue();
-            }
-
-            Class<?> javaType = TypesMapping.getJavaTypeForBEType(getType());
-            if (!javaType.isAssignableFrom(object.getClass())) {
-                result = new ValidationResult();
-                result.addMessage("Wrong type -- expected " + javaType.getName()
-                        + ", actual: " + object.getClass().getName());
-                return result;
-            }
-        }
-
-        result = validateObject(object);
-        // fail-fast if any rules failed
-        return result.isSuccess()? afterValidate(result, object) : result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private ValidationResult validateObject(Object object) {
         ValidationResult result = new ValidationResult();
-        rules.stream()
-                .filter(rule -> !rule.validate(object))
-                .map(Rule::getDescription)
-                .forEach(result::addMessage);
+        rules.stream().filter(rule -> !rule.validate(object)).map(Rule::getDescription).forEach(result::addMessage);
         return result;
     }
 

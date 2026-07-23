@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.net;
 
 import bt.data.Bitfield;
@@ -22,7 +21,6 @@ import bt.protocol.Handshake;
 import bt.torrent.TorrentDescriptor;
 import bt.torrent.TorrentRegistry;
 import com.google.inject.Inject;
-
 import java.io.IOException;
 import java.util.Optional;
 
@@ -42,25 +40,11 @@ public class BitfieldConnectionHandler implements HandshakeHandler {
 
     @Override
     public void processIncomingHandshake(PeerConnection connection, Handshake peerHandshake) {
-        Optional<TorrentDescriptor> descriptorOptional = torrentRegistry.getDescriptor(connection.getTorrentId());
-        if (descriptorOptional.isPresent() && descriptorOptional.get().isActive()
-                && descriptorOptional.get().getDataDescriptor() != null) {
-            Bitfield bitfield = descriptorOptional.get().getDataDescriptor().getBitfield();
-
-            if (bitfield.getPiecesComplete() > 0) {
-                Peer peer = connection.getRemotePeer();
-                bt.protocol.Bitfield bitfieldMessage = new bt.protocol.Bitfield(bitfield.toByteArray(BitOrder.LITTLE_ENDIAN));
-                try {
-                    connection.postMessage(bitfieldMessage);
-                } catch (IOException e) {
-                    throw new RuntimeException("Failed to send bitfield to peer: " + peer, e);
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void processOutgoingHandshake(Handshake handshake) {
-        // do nothing
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

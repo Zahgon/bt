@@ -13,14 +13,13 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.torrent.messaging;
 
 import bt.net.ConnectionKey;
 
 /**
- *<p><b>Note that this class implements a service.
- * Hence, is not a part of the public API and is a subject to change.</b></p>
+ * <p><b>Note that this class implements a service.
+ *  Hence, is not a part of the public API and is a subject to change.</b></p>
  */
 public class PeerWorkerFactory implements IPeerWorkerFactory {
 
@@ -32,6 +31,6 @@ public class PeerWorkerFactory implements IPeerWorkerFactory {
 
     @Override
     public PeerWorker createPeerWorker(ConnectionKey connectionKey) {
-        return new RoutingPeerWorker(connectionKey, router);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

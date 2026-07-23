@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.dht;
 
 import bt.net.HandshakeHandler;
@@ -21,7 +20,6 @@ import bt.net.PeerConnection;
 import bt.protocol.Handshake;
 import bt.protocol.Port;
 import com.google.inject.Inject;
-
 import java.io.IOException;
 
 /**
@@ -40,19 +38,11 @@ public class DHTHandshakeHandler implements HandshakeHandler {
 
     @Override
     public void processIncomingHandshake(PeerConnection connection, Handshake peerHandshake) {
-        // according to the spec, the client should immediately communicate its' DHT service port
-        // upon receiving a handshake indicating DHT support
-        if (peerHandshake.isReservedBitSet(DHT_FLAG_BIT_INDEX)) {
-            try {
-                connection.postMessage(new Port(config.getListeningPort()));
-            } catch (IOException e) {
-                throw new RuntimeException("Failed to send port to peer: " + connection.getRemotePeer(), e);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void processOutgoingHandshake(Handshake handshake) {
-        handshake.setReservedBit(DHT_FLAG_BIT_INDEX);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

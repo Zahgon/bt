@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.net.extended;
 
 import bt.bencoding.types.BEInteger;
@@ -26,6 +25,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 public class ExtendedHandshakeConsumer {
+
     private static final Logger LOGGER = LoggerFactory.getLogger(ExtendedHandshakeConsumer.class);
 
     private final IPeerConnectionPool connectionPool;
@@ -36,16 +36,6 @@ public class ExtendedHandshakeConsumer {
 
     @Consumes
     public void consume(ExtendedHandshake message, MessageContext messageContext) {
-        BEInteger peerListeningPort = message.getPort();
-        if (peerListeningPort != null) {
-            InetPeer peer = (InetPeer) messageContext.getConnectionKey().getPeer();
-            int listeningPort = (Integer) peerListeningPort.getValue();
-            peer.setPort(listeningPort);
-            if (LOGGER.isDebugEnabled()) {
-                LOGGER.debug("Updating listening port for peer {}:{} to {}",
-                        peer.getInetAddress(), messageContext.getConnectionKey().getRemotePort(), listeningPort);
-            }
-            connectionPool.checkDuplicateConnections(messageContext.getConnectionKey().getTorrentId(), peer);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

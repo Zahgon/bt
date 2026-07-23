@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package yourip.mock;
 
 import bt.metainfo.Torrent;
@@ -21,7 +20,6 @@ import bt.metainfo.TorrentFile;
 import bt.metainfo.TorrentId;
 import bt.metainfo.TorrentSource;
 import bt.tracker.AnnounceKey;
-
 import java.time.Instant;
 import java.util.Collections;
 import java.util.List;
@@ -30,82 +28,72 @@ import java.util.Optional;
 public class MockTorrent implements Torrent {
 
     private static final byte[] id = new byte[20];
+
     private static final TorrentFile file = new TorrentFile() {
+
         @Override
         public long getSize() {
-            return 1;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public List<String> getPathElements() {
-            return Collections.singletonList("file.mock");
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     };
 
     @Override
     public TorrentSource getSource() {
-        // TODO: return correct source, when torrent serialization is implemented
-        // also in bt.torrent.stub.StubTorrent
-        return new TorrentSource() {
-            @Override
-            public Optional<byte[]> getMetadata() {
-                return Optional.empty();
-            }
-
-            @Override
-            public byte[] getExchangedMetadata() {
-                return new byte[1];
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<AnnounceKey> getAnnounceKey() {
-        return Optional.of(new AnnounceKey(MockTracker.url()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TorrentId getTorrentId() {
-        return TorrentId.fromBytes(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getName() {
-        return "Mock torrent";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long getChunkSize() {
-        return 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Iterable<byte[]> getChunkHashes() {
-        return Collections.singleton(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long getSize() {
-        return 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<TorrentFile> getFiles() {
-        return Collections.singletonList(file);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isPrivate() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<Instant> getCreationDate() {
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<String> getCreatedBy() {
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

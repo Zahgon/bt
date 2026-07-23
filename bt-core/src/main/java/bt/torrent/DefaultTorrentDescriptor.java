@@ -13,17 +13,16 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.torrent;
 
 import bt.data.DataDescriptor;
-
 import java.util.Optional;
 
 class DefaultTorrentDescriptor implements TorrentDescriptor {
 
     // !! this can be null in case with magnets (and in the beginning of processing) !!
     private volatile DataDescriptor dataDescriptor;
+
     // !! this can be null at the beginning of processing !!
     private volatile TorrentSessionState sessionState;
 
@@ -34,40 +33,39 @@ class DefaultTorrentDescriptor implements TorrentDescriptor {
 
     @Override
     public boolean isActive() {
-        return active;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public synchronized void start() {
-        active = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public synchronized void stop() {
-        active = false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void complete() {
-        // do nothing
-        // TODO: should this be deprecated in TorrentDescriptor interface?
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DataDescriptor getDataDescriptor() {
-        return dataDescriptor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void setDataDescriptor(DataDescriptor dataDescriptor) {
-        this.dataDescriptor = dataDescriptor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<TorrentSessionState> getSessionState() {
-        return Optional.ofNullable(sessionState);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void setSessionState(TorrentSessionState sessionState) {
-        this.sessionState = sessionState;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

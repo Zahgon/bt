@@ -13,19 +13,20 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.bencoding.serializers;
 
 import bt.bencoding.BEType;
 import bt.bencoding.model.BEObject;
 import bt.bencoding.types.BEMap;
-
 import java.util.HashMap;
 import java.util.Map;
 
 class BEMapDecoder extends BEPrefixedTypeDecoder<BEMap> {
+
     private final Map<String, BEObject<?>> map;
+
     private BEStringDecoder keyBuilder;
+
     private BEObjectDecoder<? extends BEObject<?>> valueBuilder;
 
     BEMapDecoder() {
@@ -34,39 +35,21 @@ class BEMapDecoder extends BEPrefixedTypeDecoder<BEMap> {
 
     @Override
     protected boolean doAccept(int b) {
-
-        if (keyBuilder == null) {
-            keyBuilder = new BEStringDecoder();
-        }
-        if (valueBuilder == null) {
-            if (!keyBuilder.accept(b)) {
-                BEType valueType = BEParser.getTypeForPrefix((char) b);
-                valueBuilder = BEParser.builderForType(valueType);
-                return valueBuilder.accept(b);
-            }
-        } else {
-            if (!valueBuilder.accept(b)) {
-                map.put(keyBuilder.build().getValueAsString(), valueBuilder.build());
-                keyBuilder = null;
-                valueBuilder = null;
-                return accept(b, false);
-            }
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected BEMap doBuild(byte[] content) {
-        return new BEMap(content, map);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected boolean acceptEOF() {
-        return keyBuilder == null && valueBuilder == null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public BEType getType() {
-        return BEType.MAP;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

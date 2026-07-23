@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.cli;
 
 import com.googlecode.lanterna.input.KeyStroke;
@@ -21,6 +20,7 @@ import com.googlecode.lanterna.input.KeyStroke;
 class KeyStrokeBinding {
 
     private KeyStroke keyStroke;
+
     private Runnable binding;
 
     public KeyStrokeBinding(KeyStroke keyStroke, Runnable binding) {
@@ -29,10 +29,10 @@ class KeyStrokeBinding {
     }
 
     public KeyStroke getKeyStroke() {
-        return keyStroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Runnable getBinding() {
-        return binding;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

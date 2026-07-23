@@ -13,14 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package peertracker;
 
 import bt.magnet.MagnetUri;
 import bt.magnet.MagnetUriParser;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileInputStream;
@@ -34,26 +32,11 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 public class MagnetLinkFileReader {
+
     private static final Logger LOGGER = LoggerFactory.getLogger(MagnetLinkFileReader.class);
 
     public Collection<MagnetUri> readFromFile(String path) {
-
-        // explicitly convert to magnet objects to filter out unparseable garbage
-        MagnetUriParser parser = MagnetUriParser.lenientParser();
-
-        return readLines(path).stream()
-            .map(line -> {
-                Optional<MagnetUri> uri = Optional.empty();
-                try {
-                    uri = Optional.of(parser.parse(line));
-                } catch (Exception e) {
-                    LOGGER.error("Failed to parse magnet link: " + line, e);
-                }
-                return uri;
-            })
-            .filter(Optional::isPresent)
-            .map(Optional::get)
-            .collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Collection<String> readLines(String pathToFile) {
@@ -61,7 +44,6 @@ public class MagnetLinkFileReader {
             LOGGER.error("File with magnets was not provided");
             System.exit(-1);
         }
-
         // read and de-duplicate
         Set<String> lines = new HashSet<>();
         try (InputStream in = new FileInputStream(new File(pathToFile))) {

@@ -13,11 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.torrent.data;
 
 import bt.net.Peer;
-
 import java.util.Optional;
 
 /**
@@ -33,38 +31,33 @@ import java.util.Optional;
  */
 public class BlockRead {
 
-    /**
-     * @since 1.9
-     */
     static BlockRead ready(Peer peer, int pieceIndex, int offset, int length, BlockReader reader) {
-        return new BlockRead(peer, null, false, pieceIndex, offset, length, reader);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @since 1.0
-     */
     static BlockRead rejected(Peer peer, int pieceIndex, int offset, int length) {
-        return new BlockRead(peer, null, true, pieceIndex, offset, length, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @since 1.0
-     */
     static BlockRead exceptional(Peer peer, Throwable error, int pieceIndex, int offset, int length) {
-        return new BlockRead(peer, error, false, pieceIndex, offset, length, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Peer peer;
+
     private int pieceIndex;
+
     private int offset;
+
     private int length;
+
     private Optional<BlockReader> reader;
 
     private boolean rejected;
+
     private Optional<Throwable> error;
 
-    private BlockRead(Peer peer, Throwable error, boolean rejected,
-                      int pieceIndex, int offset, int length, BlockReader reader) {
+    private BlockRead(Peer peer, Throwable error, boolean rejected, int pieceIndex, int offset, int length, BlockReader reader) {
         this.peer = peer;
         this.error = Optional.ofNullable(error);
         this.rejected = rejected;
@@ -74,61 +67,31 @@ public class BlockRead {
         this.reader = Optional.ofNullable(reader);
     }
 
-    /**
-     * @return Requesting peer
-     * @since 1.0
-     */
     public Peer getPeer() {
-        return peer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return true if the request was not accepted by the data worker
-     * @since 1.0
-     */
     public boolean isRejected() {
-        return rejected;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return Index of the piece being requested
-     * @since 1.0
-     */
     public int getPieceIndex() {
-        return pieceIndex;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return Offset in a piece to read the block from
-     * @since 1.0
-     */
     public int getOffset() {
-        return offset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return Block length
-     * @since 1.9
-     */
     public int getLength() {
-        return length;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return Block reader or {@link Optional#empty()},
-     *         if {@link #isRejected()} returns true or if {@link #getError()} is not empty
-     * @since 1.9
-     */
     public Optional<BlockReader> getReader() {
-        return reader;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return {@link Optional#empty()} if processing of the request completed normally,
-     *         or exception otherwise.
-     * @since 1.0
-     */
     public Optional<Throwable> getError() {
-        return error;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

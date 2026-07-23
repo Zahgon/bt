@@ -13,12 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.bencoding.model;
 
 import bt.bencoding.BEType;
 import bt.bencoding.model.rule.Rule;
-
 import java.util.List;
 
 class BEStringModel extends BaseBEObjectModel {
@@ -32,11 +30,11 @@ class BEStringModel extends BaseBEObjectModel {
 
     @Override
     public BEType getType() {
-        return BEType.STRING;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected ValidationResult afterValidate(ValidationResult validationResult, Object object) {
-        return validationResult;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

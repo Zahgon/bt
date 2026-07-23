@@ -13,13 +13,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.torrent.messaging;
 
 import bt.protocol.Choke;
 import bt.protocol.Message;
 import bt.protocol.Unchoke;
-
 import java.time.Duration;
 import java.util.Optional;
 import java.util.function.Consumer;
@@ -35,55 +33,17 @@ class Choker {
     private static final Duration CHOKING_THRESHOLD = Duration.ofMillis(10000);
 
     private static final Choker instance = new Choker();
+
     private static final Optional<Boolean> FALSE = Optional.of(Boolean.FALSE);
+
     private static final Optional<Boolean> TRUE = Optional.of(Boolean.TRUE);
 
-    /**
-     * @return Choker instance
-     * @since 1.0
-     */
     public static Choker choker() {
-        return instance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Inspects connection state and yields choke/unchoke messages when appropriate.
-     *
-     * @param connectionState Connection state for the choker
-     *                        to inspect and update choked/unchoked status.
-     * @param messageConsumer Message worker
-     * @since 1.0
-     */
     public void handleConnection(ConnectionState connectionState, Consumer<Message> messageConsumer) {
-
-        Optional<Boolean> shouldChokeOptional = connectionState.getShouldChoke();
-        boolean choking = connectionState.isChoking();
-        boolean peerInterested = connectionState.isPeerInterested();
-
-        if (!shouldChokeOptional.isPresent()) {
-            if (peerInterested && choking) {
-                if (mightUnchoke(connectionState)) {
-                    shouldChokeOptional = FALSE; // should unchoke
-                }
-            } else if (!peerInterested && !choking) {
-                shouldChokeOptional = TRUE;
-            }
-        }
-
-        if (shouldChokeOptional.isPresent()) {
-            Boolean shouldChoke = shouldChokeOptional.get();
-            if (shouldChoke != choking) {
-                if (shouldChoke) {
-                    // choke immediately
-                    connectionState.setChoking(true);
-                    messageConsumer.accept(Choke.instance());
-                    connectionState.setLastChoked(System.currentTimeMillis());
-                } else if (mightUnchoke(connectionState)) {
-                    connectionState.setChoking(false);
-                    messageConsumer.accept(Unchoke.instance());
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean mightUnchoke(ConnectionState connectionState) {

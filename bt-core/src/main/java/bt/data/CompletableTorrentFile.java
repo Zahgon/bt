@@ -13,11 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.data;
 
 import bt.metainfo.TorrentFile;
-
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.Consumer;
@@ -26,8 +24,11 @@ import java.util.function.Consumer;
  * A class that keeps track of how many more chunks must complete before this file finishes.
  */
 public class CompletableTorrentFile {
+
     private final TorrentFile torrentFile;
+
     private final AtomicLong countdown;
+
     private final Consumer<TorrentFile> callback;
 
     public CompletableTorrentFile(TorrentFile tf, long numPieces, Consumer<TorrentFile> callback) {
@@ -39,21 +40,11 @@ public class CompletableTorrentFile {
         this.callback = callback;
     }
 
-    /**
-     * Countdown the number of chunks needed by 1. Returns true if this chunk has finished
-     *
-     * @return true iff this chunk is finished
-     */
     public boolean countdown() {
-        long newCountNeeded = countdown.decrementAndGet();
-
-        if (newCountNeeded < 0)
-            throw new IllegalStateException();
-
-        return newCountNeeded == 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TorrentFile getTorrentFile() {
-        return torrentFile;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

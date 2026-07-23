@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package yourip;
 
 import bt.bencoding.serializers.BEParser;
@@ -22,7 +21,6 @@ import bt.net.buffer.ByteBufferView;
 import bt.protocol.DecodingContext;
 import bt.protocol.EncodingContext;
 import bt.protocol.handler.MessageHandler;
-
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.nio.ByteBuffer;
@@ -34,39 +32,21 @@ public class YourIPMessageHandler implements MessageHandler<YourIP> {
 
     @Override
     public boolean encode(EncodingContext context, YourIP message, ByteBuffer buffer) {
-        boolean encoded = false;
-        try (ByteArrayOutputStream bos = new ByteArrayOutputStream()) {
-            message.writeTo(bos);
-            byte[] payload = bos.toByteArray();
-            if (buffer.remaining() >= payload.length) {
-                buffer.put(payload);
-                encoded = true;
-            }
-        } catch (IOException e) {
-            // can't happen
-        }
-        return encoded;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int decode(DecodingContext context, ByteBufferView buffer) {
-        byte[] payload = new byte[buffer.remaining()];
-        buffer.get(payload);
-        try (BEParser parser = new BEParser(payload)) {
-            BEMap message = parser.readMap();
-            String address = new String(message.getValue().get(YourIP.addressField()).getContent(), StandardCharsets.UTF_8);
-            context.setMessage(new YourIP(address));
-            return message.getContent().length;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Collection<Class<? extends YourIP>> getSupportedTypes() {
-        return Collections.singleton(YourIP.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Class<? extends YourIP> readMessageType(ByteBufferView buffer) {
-        return YourIP.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

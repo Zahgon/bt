@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.protocol.handler;
 
 import bt.BtException;
@@ -22,10 +21,8 @@ import bt.protocol.DecodingContext;
 import bt.protocol.EncodingContext;
 import bt.protocol.Message;
 import bt.protocol.StandardBittorrentProtocol;
-
 import java.nio.Buffer;
 import java.nio.ByteBuffer;
-
 import static bt.protocol.Protocols.readInt;
 import static bt.protocol.StandardBittorrentProtocol.MESSAGE_PREFIX_SIZE;
 import static bt.protocol.StandardBittorrentProtocol.MESSAGE_TYPE_SIZE;
@@ -40,28 +37,7 @@ public abstract class BaseMessageHandler<T extends Message> implements MessageHa
 
     @Override
     public boolean encode(EncodingContext context, T message, ByteBuffer buffer) {
-
-        if (buffer.remaining() < MESSAGE_PREFIX_SIZE) {
-            return false;
-        }
-
-        int begin = buffer.position();
-        buffer.position(begin + MESSAGE_PREFIX_SIZE);
-        if (doEncode(context, message, buffer)) {
-            int end = buffer.position();
-            int payloadLength = end - begin - MESSAGE_PREFIX_SIZE;
-            if (payloadLength < 0) {
-                throw new BtException("Unexpected payload length: " + payloadLength);
-            }
-            buffer.position(begin);
-            buffer.putInt(payloadLength + MESSAGE_TYPE_SIZE);
-            buffer.put(message.getMessageId().byteValue());
-            buffer.position(end);
-            return true;
-        } else {
-            buffer.position(begin);
-            return false;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -82,28 +58,7 @@ public abstract class BaseMessageHandler<T extends Message> implements MessageHa
 
     @Override
     public int decode(DecodingContext context, ByteBufferView buffer) {
-
-        if (buffer.remaining() < MESSAGE_PREFIX_SIZE) {
-            return 0;
-        }
-
-        int length = readInt(buffer);
-        if (buffer.remaining() < length) {
-            return 0;
-        }
-        buffer.get(); // skip message ID
-
-        int initialLimit = buffer.limit();
-        buffer.limit(buffer.position() + length - MESSAGE_TYPE_SIZE);
-        try {
-            int consumed = doDecode(context, buffer);
-            if (context.getMessage() != null) {
-                return consumed + MESSAGE_PREFIX_SIZE;
-            }
-        } finally {
-            buffer.limit(initialLimit);
-        }
-        return 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

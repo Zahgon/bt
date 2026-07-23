@@ -13,11 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.torrent.selector;
 
 import bt.torrent.PieceStatistics;
-
 import java.util.BitSet;
 import java.util.stream.IntStream;
 
@@ -27,13 +25,9 @@ import java.util.stream.IntStream;
  * @since 1.1
  */
 public interface PieceSelector {
-    /**
-     * Init any structures to iterate through numPieces pieces in some iteration order
-     *
-     * @param numPieces the number of pieces total
-     */
+
     default void initSelector(int numPieces) {
-        //do nothing
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

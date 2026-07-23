@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.dht;
 
 import bt.module.ProtocolModule;
@@ -45,13 +44,6 @@ public class DHTModule implements Module {
 
     @Override
     public void configure(Binder binder) {
-        binder.bind(DHTConfig.class).toInstance(config);
-
-        ServiceModule.extend(binder).addPeerSourceFactory(DHTPeerSourceFactory.class);
-        ProtocolModule.extend(binder).addHandshakeHandler(DHTHandshakeHandler.class);
-        ProtocolModule.extend(binder).addMessageHandler(PortMessageHandler.PORT_ID, PortMessageHandler.class);
-
-        // this service contributes startup lifecycle bindings and should be instantiated eagerly
-        binder.bind(DHTService.class).to(MldhtService.class).asEagerSingleton();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

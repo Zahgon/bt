@@ -13,13 +13,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.data;
 
 import bt.event.EventSource;
 import bt.metainfo.Torrent;
 import bt.metainfo.TorrentId;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -34,16 +32,11 @@ public class DataReaderFactory {
 
     public DataReaderFactory(EventSource eventSource) {
         this.channelsByTorrentId = new HashMap<>();
-
         eventSource.onPieceVerified(null, e -> onPieceVerified(e.getTorrentId(), e.getPieceIndex()));
     }
 
     public DataReader createReader(Torrent torrent, DataDescriptor dataDescriptor) {
-        return () -> {
-            DataReaderChannel channel = new DataReaderChannel(dataDescriptor, torrent.getChunkSize());
-            register(torrent.getTorrentId(), channel);
-            return channel;
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private synchronized void onPieceVerified(TorrentId torrentId, int pieceIndex) {
@@ -55,7 +48,6 @@ public class DataReaderFactory {
 
     private synchronized void register(TorrentId torrentId, DataReaderChannel channel) {
         channel.init();
-        channelsByTorrentId.computeIfAbsent(torrentId, it -> new ArrayList<>())
-                .add(channel);
+        channelsByTorrentId.computeIfAbsent(torrentId, it -> new ArrayList<>()).add(channel);
     }
 }

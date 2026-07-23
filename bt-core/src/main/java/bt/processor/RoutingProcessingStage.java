@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.processor;
 
 /**
@@ -36,7 +35,7 @@ public abstract class RoutingProcessingStage<C extends ProcessingContext> implem
 
     @Override
     public ProcessingStage<C> execute(C context) {
-        return doExecute(context, next);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

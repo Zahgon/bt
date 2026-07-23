@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.net;
 
 import bt.metainfo.TorrentId;
@@ -24,7 +23,6 @@ import bt.torrent.TorrentRegistry;
 import com.google.inject.Inject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.util.Collection;
 import java.util.Iterator;
 import java.util.Map;
@@ -35,37 +33,33 @@ import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 /**
- * Default single-threaded message dispatcher implementation.
+ *  Default single-threaded message dispatcher implementation.
  *
- *<p><b>Note that this class implements a service.
- * Hence, is not a part of the public API and is a subject to change.</b></p>
+ * <p><b>Note that this class implements a service.
+ *  Hence, is not a part of the public API and is a subject to change.</b></p>
  */
 public class MessageDispatcher implements IMessageDispatcher {
+
     private static final Logger LOGGER = LoggerFactory.getLogger(MessageDispatcher.class);
 
     private final Map<TorrentId, Map<ConnectionKey, Collection<Consumer<Message>>>> consumers;
+
     private final Map<TorrentId, Map<ConnectionKey, Collection<Supplier<Message>>>> suppliers;
 
     private final TorrentRegistry torrentRegistry;
+
     private final Object modificationLock;
 
     @Inject
-    public MessageDispatcher(IRuntimeLifecycleBinder lifecycleBinder,
-                             IPeerConnectionPool pool,
-                             TorrentRegistry torrentRegistry,
-                             Config config) {
-
+    public MessageDispatcher(IRuntimeLifecycleBinder lifecycleBinder, IPeerConnectionPool pool, TorrentRegistry torrentRegistry, Config config) {
         this.consumers = new ConcurrentHashMap<>();
         this.suppliers = new ConcurrentHashMap<>();
         this.torrentRegistry = torrentRegistry;
         this.modificationLock = new Object();
-
         initializeMessageLoop(lifecycleBinder, pool, config);
     }
 
-    private void initializeMessageLoop(IRuntimeLifecycleBinder lifecycleBinder,
-                                       IPeerConnectionPool pool,
-                                       Config config) {
+    private void initializeMessageLoop(IRuntimeLifecycleBinder lifecycleBinder, IPeerConnectionPool pool, Config config) {
         String threadName = String.format("%d.bt.net.message-dispatcher", config.getAcceptorPort());
         ExecutorService executor = Executors.newSingleThreadExecutor(r -> new Thread(r, threadName));
         LoopControl loopControl = new LoopControl(config.getMaxMessageProcessingInterval().toMillis());
@@ -81,7 +75,9 @@ public class MessageDispatcher implements IMessageDispatcher {
     }
 
     private class MessageDispatchingLoop implements Runnable {
+
         private final IPeerConnectionPool pool;
+
         private final LoopControl loopControl;
 
         private volatile boolean shutdown;
@@ -93,52 +89,7 @@ public class MessageDispatcher implements IMessageDispatcher {
 
         @Override
         public void run() {
-            while (!shutdown) {
-                if (!consumers.isEmpty()) {
-                    Iterator<Map.Entry<TorrentId, Map<ConnectionKey, Collection<Consumer<Message>>>>> iter = consumers.entrySet().iterator();
-                    while (iter.hasNext()) {
-                        Map.Entry<TorrentId, Map<ConnectionKey, Collection<Consumer<Message>>>> consumerMapByTorrent = iter.next();
-                        Map<ConnectionKey, Collection<Consumer<Message>>> consumerMapByPeer = consumerMapByTorrent.getValue();
-                        if (consumerMapByPeer.isEmpty()) {
-                            synchronized (modificationLock) {
-                                if (consumerMapByPeer.isEmpty()) {
-                                    iter.remove();
-                                }
-                            }
-                        }
-                        TorrentId torrentId = consumerMapByTorrent.getKey();
-                        if (torrentRegistry.isSupportedAndActive(torrentId)) {
-                            processConsumerMap(torrentId);
-                        }
-                    }
-                }
-
-                if (!suppliers.isEmpty()) {
-                    Iterator<Map.Entry<TorrentId, Map<ConnectionKey, Collection<Supplier<Message>>>>> iter = suppliers.entrySet().iterator();
-                    while (iter.hasNext()) {
-                        Map.Entry<TorrentId, Map<ConnectionKey, Collection<Supplier<Message>>>> supplierMapByTorrent = iter.next();
-                        Map<ConnectionKey, Collection<Supplier<Message>>> supplierMapByPeer = supplierMapByTorrent.getValue();
-                        if (supplierMapByPeer.isEmpty()) {
-                            synchronized (modificationLock) {
-                                if (supplierMapByPeer.isEmpty()) {
-                                    iter.remove();
-                                }
-                            }
-                        }
-                        TorrentId torrentId = supplierMapByTorrent.getKey();
-                        if (torrentRegistry.isSupportedAndActive(torrentId)) {
-                            processSupplierMap(torrentId);
-                        }
-                    }
-                }
-
-                try {
-                    loopControl.iterationFinished();
-                } catch (InterruptedException e) {
-                    LOGGER.info("Wait interrupted, shutting down...");
-                    return;
-                }
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private void processConsumerMap(TorrentId torrentId) {
@@ -146,7 +97,6 @@ public class MessageDispatcher implements IMessageDispatcher {
             if (consumerMap.isEmpty()) {
                 return;
             }
-
             Iterator<Map.Entry<ConnectionKey, Collection<Consumer<Message>>>> iter = consumerMap.entrySet().iterator();
             while (iter.hasNext()) {
                 Map.Entry<ConnectionKey, Collection<Consumer<Message>>> e = iter.next();
@@ -162,18 +112,16 @@ public class MessageDispatcher implements IMessageDispatcher {
                     PeerConnection connection = pool.getConnection(connectionKey);
                     if (connection != null && !connection.isClosed()) {
                         Message message;
-                        for (;;) {
+                        for (; ; ) {
                             try {
                                 message = connection.readMessageNow();
                             } catch (Exception ex) {
                                 LOGGER.error("Error when reading message from peer connection: " + connectionKey.getPeer(), ex);
                                 break;
                             }
-
                             if (message == null) {
                                 break;
                             }
-
                             loopControl.incrementProcessed();
                             for (Consumer<Message> consumer : peerConsumers) {
                                 try {
@@ -193,7 +141,6 @@ public class MessageDispatcher implements IMessageDispatcher {
             if (supplierMap.isEmpty()) {
                 return;
             }
-
             Iterator<Map.Entry<ConnectionKey, Collection<Supplier<Message>>>> iter = supplierMap.entrySet().iterator();
             while (iter.hasNext()) {
                 Map.Entry<ConnectionKey, Collection<Supplier<Message>>> e = iter.next();
@@ -216,11 +163,9 @@ public class MessageDispatcher implements IMessageDispatcher {
                                 LOGGER.warn("Error in message supplier", ex);
                                 continue;
                             }
-
                             if (message == null) {
                                 continue;
                             }
-
                             loopControl.incrementProcessed();
                             try {
                                 connection.postMessage(message);
@@ -234,7 +179,7 @@ public class MessageDispatcher implements IMessageDispatcher {
         }
 
         public void shutdown() {
-            shutdown = true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -247,7 +192,9 @@ public class MessageDispatcher implements IMessageDispatcher {
     private static class LoopControl {
 
         private long maxTimeToSleep;
+
         private int messagesProcessed;
+
         private long timeToSleep;
 
         LoopControl(long maxTimeToSleep) {
@@ -261,47 +208,21 @@ public class MessageDispatcher implements IMessageDispatcher {
         }
 
         void incrementProcessed() {
-            messagesProcessed++;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         synchronized void iterationFinished() throws InterruptedException {
-            if (messagesProcessed > 0) {
-                reset();
-            } else {
-                wait(timeToSleep);
-
-                if (timeToSleep < maxTimeToSleep) {
-                    timeToSleep = Math.min(timeToSleep << 1, maxTimeToSleep);
-                } else {
-                    timeToSleep = maxTimeToSleep;
-                }
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     @Override
     public void addMessageConsumer(ConnectionKey connectionKey, Consumer<Message> messageConsumer) {
-        synchronized (modificationLock) {
-            Map<ConnectionKey, Collection<Consumer<Message>>> consumerMapByPeer =
-                    consumers.computeIfAbsent(connectionKey.getTorrentId(), it -> new ConcurrentHashMap<>());
-
-            Collection<Consumer<Message>> peerConsumers =
-                    consumerMapByPeer.computeIfAbsent(connectionKey, it -> ConcurrentHashMap.newKeySet());
-
-            peerConsumers.add(messageConsumer);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addMessageSupplier(ConnectionKey connectionKey, Supplier<Message> messageSupplier) {
-        synchronized (modificationLock) {
-            Map<ConnectionKey, Collection<Supplier<Message>>> supplierMapByPeer =
-                    suppliers.computeIfAbsent(connectionKey.getTorrentId(), it -> new ConcurrentHashMap<>());
-
-            Collection<Supplier<Message>> peerSuppliers =
-                    supplierMapByPeer.computeIfAbsent(connectionKey, it -> ConcurrentHashMap.newKeySet());
-
-            peerSuppliers.add(messageSupplier);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

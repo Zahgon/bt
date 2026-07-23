@@ -13,11 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.data;
 
 import bt.net.buffer.ByteBufferView;
-
 import java.io.Closeable;
 import java.nio.Buffer;
 import java.nio.ByteBuffer;
@@ -46,33 +44,12 @@ public interface StorageUnit extends Closeable {
      */
     int readBlock(ByteBuffer buffer, long offset);
 
-    /**
-     * @since 1.9
-     */
     default void readBlockFully(ByteBuffer buffer, long offset) {
-        int read = 0, total = 0;
-        do {
-            total += read;
-            read = readBlock(buffer, offset + total);
-        } while (read >= 0 && buffer.hasRemaining());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Try to read a block of data into the provided array, starting with a given offset.
-     * Maximum number of bytes to be read is determined by {@link Buffer#remaining()}.
-     * <p>Storage must throw an exception if
-     * <blockquote>
-     * <code>offset &gt; {@link #capacity()} - length</code>
-     * </blockquote>
-     *
-     * @param buffer Array to read bytes into.
-     *               Array's length determines the maximum number of bytes to read.
-     * @param offset Index to starting reading from (0-based)
-     * @return Actual number of bytes read
-     * @since 1.0
-     */
     default int readBlock(byte[] buffer, long offset) {
-        return readBlock(ByteBuffer.wrap(buffer), offset);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -92,15 +69,8 @@ public interface StorageUnit extends Closeable {
      */
     int writeBlock(ByteBuffer buffer, long offset);
 
-    /**
-     * @since 1.9
-     */
     default void writeBlockFully(ByteBuffer buffer, long offset) {
-        int written = 0, total = 0;
-        do {
-            total += written;
-            written = writeBlock(buffer, offset + total);
-        } while (written >= 0 && buffer.hasRemaining());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -120,42 +90,16 @@ public interface StorageUnit extends Closeable {
      */
     int writeBlock(ByteBufferView buffer, long offset);
 
-    /**
-     * @since 1.9
-     */
     default void writeBlockFully(ByteBufferView buffer, long offset) {
-        int written = 0, total = 0;
-        do {
-            total += written;
-            written = writeBlock(buffer, offset + total);
-        } while (written >= 0 && buffer.hasRemaining());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Try to write a block of data to this storage, starting with a given offset.
-     * <p>Maximum number of bytes to be written is determined by block's length.
-     * <p>Storage must throw an exception if
-     * <blockquote>
-     * <code>offset &gt; {@link #capacity()} - block.length</code>
-     * </blockquote>
-     *
-     * @param block Block of data to write to this storage.
-     *              Block's length determines the maximum number of bytes to write.
-     * @param offset Offset in this storage's data to start writing to (0-based)
-     * @return Actual number of bytes written
-     * @since 1.0
-     */
     default int writeBlock(byte[] block, long offset) {
-        return writeBlock(ByteBuffer.wrap(block), offset);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates this empty unit in the file system
-     *
-     * @return true if the creation was successful
-     */
     default boolean createEmpty() {
-        return 0 <= writeBlock(ByteBuffer.allocate(0), 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

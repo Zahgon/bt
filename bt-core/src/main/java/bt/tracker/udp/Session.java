@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.tracker.udp;
 
 import java.time.Duration;
@@ -22,13 +21,15 @@ import java.util.Date;
 class Session {
 
     private static final Duration SESSION_DURATION = Duration.ofMinutes(1);
+
     private static final Session NO_SESSION = new Session(0x41727101980L);
 
     public static Session noSession() {
-        return NO_SESSION;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private long id;
+
     private long createdOn;
 
     public Session(long id) {
@@ -37,18 +38,15 @@ class Session {
     }
 
     public boolean isExpired() {
-        return (System.currentTimeMillis() - createdOn) >= SESSION_DURATION.toMillis();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "Session{" +
-                "id=" + id +
-                ", createdOn=" + new Date(createdOn) +
-                '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

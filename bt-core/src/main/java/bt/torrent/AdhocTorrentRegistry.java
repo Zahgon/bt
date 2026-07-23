@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.torrent;
 
 import bt.data.IDataDescriptorFactory;
@@ -25,7 +24,6 @@ import bt.torrent.callbacks.FileDownloadCompleteCallback;
 import com.google.inject.Inject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.IOException;
 import java.util.Collection;
 import java.util.Collections;
@@ -48,94 +46,63 @@ public class AdhocTorrentRegistry implements TorrentRegistry {
     private IDataDescriptorFactory dataDescriptorFactory;
 
     private Set<TorrentId> torrentIds;
+
     private ConcurrentMap<TorrentId, Torrent> torrents;
+
     private ConcurrentMap<TorrentId, DefaultTorrentDescriptor> descriptors;
 
     @Inject
-    public AdhocTorrentRegistry(IDataDescriptorFactory dataDescriptorFactory,
-                                EventSource eventSource) {
-
+    public AdhocTorrentRegistry(IDataDescriptorFactory dataDescriptorFactory, EventSource eventSource) {
         this.dataDescriptorFactory = dataDescriptorFactory;
-
         this.torrentIds = ConcurrentHashMap.newKeySet();
         this.torrents = new ConcurrentHashMap<>();
         this.descriptors = new ConcurrentHashMap<>();
-
         eventSource.onTorrentStopped(null, e -> unregister(e.getTorrentId()));
     }
 
     @Override
     public Collection<Torrent> getTorrents() {
-        return Collections.unmodifiableCollection(torrents.values());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Collection<TorrentId> getTorrentIds() {
-        return Collections.unmodifiableCollection(torrentIds);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<Torrent> getTorrent(TorrentId torrentId) {
-        Objects.requireNonNull(torrentId, "Missing torrent ID");
-        return Optional.ofNullable(torrents.get(torrentId));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<TorrentDescriptor> getDescriptor(Torrent torrent) {
-        return Optional.ofNullable(descriptors.get(torrent.getTorrentId()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<TorrentDescriptor> getDescriptor(TorrentId torrentId) {
-        Objects.requireNonNull(torrentId, "Missing torrent ID");
-        return Optional.ofNullable(descriptors.get(torrentId));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TorrentDescriptor getOrCreateDescriptor(Torrent torrent, Storage storage) {
-        return register(torrent, storage, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public TorrentDescriptor register(Torrent torrent, Storage storage,
-                                      FileDownloadCompleteCallback completedFileCallbacks) {
-        TorrentId torrentId = torrent.getTorrentId();
-
-        DefaultTorrentDescriptor descriptor = descriptors.computeIfAbsent(torrentId, k -> new DefaultTorrentDescriptor());
-        if (descriptor.getDataDescriptor() != null) {
-            throw new IllegalStateException(
-                    "Torrent already registered and data descriptor created: " + torrent.getTorrentId());
-        }
-        descriptor.setDataDescriptor(dataDescriptorFactory.createDescriptor(torrent, storage, completedFileCallbacks));
-
-        torrentIds.add(torrentId);
-        torrents.putIfAbsent(torrentId, torrent);
-
-        return descriptor;
+    public TorrentDescriptor register(Torrent torrent, Storage storage, FileDownloadCompleteCallback completedFileCallbacks) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TorrentDescriptor register(TorrentId torrentId) {
-        return getDescriptor(torrentId).orElseGet(() -> {
-            DefaultTorrentDescriptor descriptor = new DefaultTorrentDescriptor();
-
-            DefaultTorrentDescriptor existing = descriptors.putIfAbsent(torrentId, descriptor);
-            if (existing != null) {
-                descriptor = existing;
-            } else {
-                torrentIds.add(torrentId);
-            }
-
-            return descriptor;
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isSupportedAndActive(TorrentId torrentId) {
-        Optional<TorrentDescriptor> descriptor = getDescriptor(torrentId);
-        // it's OK if descriptor is not present -- torrent might be being fetched at the time
-        return getTorrentIds().contains(torrentId)
-                && (!descriptor.isPresent() || descriptor.get().isActive());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void unregister(TorrentId torrentId) {
@@ -155,6 +122,6 @@ public class AdhocTorrentRegistry implements TorrentRegistry {
 
     @Override
     public void registerSessionState(TorrentId torrentId, TorrentSessionState state) {
-        descriptors.get(torrentId).setSessionState(state);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

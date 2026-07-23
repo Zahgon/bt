@@ -13,12 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.net.crypto;
 
 import bt.data.digest.SoftThreadLocal;
 import bt.net.buffer.BufferMutator;
-
 import javax.crypto.Cipher;
 import java.nio.ByteBuffer;
 
@@ -30,6 +28,7 @@ import java.nio.ByteBuffer;
 public class CipherBufferMutator implements BufferMutator {
 
     private final Cipher cipher;
+
     private SoftThreadLocal<byte[]> bytesTL = new SoftThreadLocal<>(() -> new byte[16 * 1024]);
 
     /**
@@ -41,23 +40,6 @@ public class CipherBufferMutator implements BufferMutator {
 
     @Override
     public void mutate(ByteBuffer buffer) {
-        if (buffer.hasRemaining()) {
-            int position = buffer.position();
-            byte[] bytes = bytesTL.getValue();
-            int remaining = buffer.remaining();
-            if (bytes.length < remaining) {
-                bytes = new byte[remaining];
-                bytesTL.setValue(bytes);
-            }
-
-            buffer.get(bytes, 0, remaining);
-            buffer.position(position);
-            try {
-                int l = cipher.update(bytes, 0, remaining, bytes);
-                buffer.put(bytes, 0, l);
-            } catch (Exception e) {
-                throw new RuntimeException(e);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

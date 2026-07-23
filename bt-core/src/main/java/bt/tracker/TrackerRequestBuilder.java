@@ -13,12 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.tracker;
 
 import bt.BtException;
 import bt.metainfo.TorrentId;
-
 import java.util.Objects;
 
 /**
@@ -29,6 +27,7 @@ import java.util.Objects;
 public abstract class TrackerRequestBuilder {
 
     private final TorrentId torrentId;
+
     private Integer numWant;
 
     /**
@@ -72,35 +71,15 @@ public abstract class TrackerRequestBuilder {
      */
     public abstract TrackerResponse query();
 
-    /**
-     * Set the number of peers to request in this call to the tracker. Set to null to use the default value
-     *
-     * @param numWant the number of peers to request from the tracker
-     * @return Builder
-     * @since 1.10
-     */
     public TrackerRequestBuilder numWant(Integer numWant) {
-        if (numWant != null && numWant < 0) {
-            throw new BtException("Invalid numWant value: " + numWant);
-        }
-        this.numWant = numWant;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @since 1.0
-     */
     public TorrentId getTorrentId() {
-        return torrentId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get the number of peers to request from the tracker, or null if the default value should be used
-     *
-     * @return the number of peers to request from the tracker
-     * @since 1.10
-     */
     public Integer getNumWant() {
-        return numWant;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

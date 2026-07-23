@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.torrent;
 
 import bt.data.DataDescriptor;
@@ -25,7 +24,6 @@ import bt.torrent.fileselector.FilePrioritySelector;
 import bt.torrent.messaging.ConnectionState;
 import bt.torrent.messaging.TorrentWorker;
 import bt.torrent.selector.PrioritizedPieceSelector;
-
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -35,7 +33,6 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.Supplier;
-
 import static java.util.stream.Collectors.summingLong;
 
 public class DefaultTorrentSessionState implements TorrentSessionState {
@@ -56,11 +53,12 @@ public class DefaultTorrentSessionState implements TorrentSessionState {
     private final AtomicLong uploadedToDisconnected;
 
     private final Supplier<DataDescriptor> descriptor;
+
     private final TorrentWorker worker;
+
     private final PrioritizedPieceSelector pieceSelector;
 
-    public DefaultTorrentSessionState(Supplier<DataDescriptor> descriptor, TorrentWorker worker,
-                                      PrioritizedPieceSelector pieceSelector) {
+    public DefaultTorrentSessionState(Supplier<DataDescriptor> descriptor, TorrentWorker worker, PrioritizedPieceSelector pieceSelector) {
         this.recentAmountsForConnectedPeers = new HashMap<>();
         this.downloadedFromDisconnected = new AtomicLong();
         this.uploadedToDisconnected = new AtomicLong();
@@ -71,88 +69,56 @@ public class DefaultTorrentSessionState implements TorrentSessionState {
 
     @Override
     public int getPiecesTotal() {
-        if (descriptor.get() != null) {
-            return descriptor.get().getBitfield().getPiecesTotal();
-        } else {
-            return 1;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getPiecesComplete() {
-        if (descriptor.get() != null) {
-            return descriptor.get().getBitfield().getPiecesComplete();
-        } else {
-            return 0;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getPiecesIncomplete() {
-        if (descriptor.get() != null) {
-            return descriptor.get().getBitfield().getPiecesIncomplete();
-        } else {
-            return 1;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getPiecesRemaining() {
-        if (descriptor.get() != null) {
-            return descriptor.get().getBitfield().getPiecesRemaining();
-        } else {
-            return 1;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getPiecesSkipped() {
-        if (descriptor.get() != null) {
-            return descriptor.get().getBitfield().getPiecesSkipped();
-        } else {
-            return 0;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getPiecesNotSkipped() {
-        if (descriptor.get() != null) {
-            return descriptor.get().getBitfield().getPiecesNotSkipped();
-        } else {
-            return 1;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public synchronized long getDownloaded() {
-        long downloaded = getCurrentAmounts().values().stream().collect(summingLong(TransferAmounts::getDownloaded));
-        downloaded += downloadedFromDisconnected.get();
-        return downloaded;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public synchronized long getUploaded() {
-        long uploaded = getCurrentAmounts().values().stream().collect(summingLong(TransferAmounts::getUploaded));
-        uploaded += uploadedToDisconnected.get();
-        return uploaded;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long getLeft() {
-        if (descriptor.get() != null) {
-            return descriptor.get().getLeft();
-        }
-        return UNKNOWN;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean startedAsSeed() {
-        return descriptor.get().startedAsSeed();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private synchronized Map<ConnectionKey, TransferAmounts> getCurrentAmounts() {
         Map<ConnectionKey, TransferAmounts> connectedPeers = getAmountsForConnectedPeers();
-
         Set<ConnectionKey> disconnectedPeers = new HashSet<>();
         recentAmountsForConnectedPeers.forEach((peer, amounts) -> {
             if (!connectedPeers.containsKey(peer)) {
@@ -162,45 +128,31 @@ public class DefaultTorrentSessionState implements TorrentSessionState {
             }
         });
         recentAmountsForConnectedPeers.keySet().removeAll(disconnectedPeers);
-
         recentAmountsForConnectedPeers.putAll(connectedPeers);
-
         return recentAmountsForConnectedPeers;
     }
 
     private Map<ConnectionKey, TransferAmounts> getAmountsForConnectedPeers() {
-        return worker.getPeers().stream()
-                .collect(
-                        HashMap::new,
-                        (acc, peer) -> {
-                            ConnectionState connectionState = worker.getConnectionState(peer);
-                            acc.put(
-                                    peer,
-                                    new TransferAmounts(connectionState.getDownloaded(), connectionState.getUploaded())
-                            );
-                        },
-                        HashMap::putAll);
+        return worker.getPeers().stream().collect(HashMap::new, (acc, peer) -> {
+            ConnectionState connectionState = worker.getConnectionState(peer);
+            acc.put(peer, new TransferAmounts(connectionState.getDownloaded(), connectionState.getUploaded()));
+        }, HashMap::putAll);
     }
 
     @Override
     public Set<ConnectionKey> getConnectedPeers() {
-        return worker.getPeers();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean updateFileDownloadPriority(ProcessingContext c, FilePrioritySelector prioritySelector) {
-        final Optional<List<TorrentFile>> allNonSkippedFiles = c.getAllNonSkippedFiles();
-        if (allNonSkippedFiles.isPresent()) {
-            FilePiecePriorityMapper piecePriorityMapper = FilePiecePriorityMapper.createPiecePriorityMapper(
-                    descriptor.get(), allNonSkippedFiles.get(), Objects.requireNonNull(prioritySelector));
-            pieceSelector.setHighPriorityPieces(piecePriorityMapper.getHighPriorityPieces());
-            return true;
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static class TransferAmounts {
+
         private final long downloaded;
+
         private final long uploaded;
 
         public TransferAmounts(long downloaded, long uploaded) {
@@ -209,11 +161,11 @@ public class DefaultTorrentSessionState implements TorrentSessionState {
         }
 
         public long getDownloaded() {
-            return downloaded;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public long getUploaded() {
-            return uploaded;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

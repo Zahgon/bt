@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.torrent;
 
 import bt.metainfo.Torrent;
@@ -24,27 +23,27 @@ import bt.tracker.TrackerRequestBuilder;
 import bt.tracker.TrackerResponse;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.util.Optional;
 
 /**
  * @since 1.3
  */
 public class TrackerAnnouncer {
+
     private static final Logger LOGGER = LoggerFactory.getLogger(TrackerAnnouncer.class);
 
     private enum Event {
+
         start, stop, complete
     }
 
     private final Optional<Tracker> trackerOptional;
+
     private final Torrent torrent;
+
     private final TorrentSessionState sessionState;
 
-    public TrackerAnnouncer(ITrackerService trackerService,
-                            Torrent torrent,
-                            AnnounceKey announceKey,
-                            TorrentSessionState sessionState) {
+    public TrackerAnnouncer(ITrackerService trackerService, Torrent torrent, AnnounceKey announceKey, TorrentSessionState sessionState) {
         this.trackerOptional = Optional.ofNullable(createTracker(trackerService, announceKey));
         this.torrent = torrent;
         this.sessionState = sessionState;
@@ -73,32 +72,15 @@ public class TrackerAnnouncer {
     }
 
     public void stop() {
-        trackerOptional.ifPresent(tracker -> {
-            try {
-                processResponse(Event.stop, tracker, prepareAnnounce(tracker).stop());
-            } catch (Exception e) {
-                logTrackerError(Event.stop, tracker, Optional.of(e), Optional.empty());
-            }
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void complete() {
-        // TODO: We should store the peers returned from the completed response. Really, this should be done in PeerSource
-        trackerOptional.ifPresent(tracker -> {
-            try {
-                // do not send completed if the torrent was fully downloaded before we started. This is
-                // as per BEP-0003: "No 'completed' is sent if the file was complete when started."
-                if (!sessionState.startedAsSeed())
-                    processResponse(Event.complete, tracker, prepareAnnounce(tracker).complete());
-            } catch (Exception e) {
-                logTrackerError(Event.complete, tracker, Optional.of(e), Optional.empty());
-            }
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private TrackerRequestBuilder prepareAnnounce(Tracker tracker) {
-        return tracker.request(torrent.getTorrentId())
-                .numWant(0);
+        return tracker.request(torrent.getTorrentId()).numWant(0);
     }
 
     private void processResponse(Event event, Tracker tracker, TrackerResponse response) {
@@ -108,12 +90,10 @@ public class TrackerAnnouncer {
     }
 
     private void logTrackerError(Event event, Tracker tracker, Optional<Throwable> e, Optional<String> message) {
-        String log = String.format("Failed to announce '%s' event due to unexpected error " +
-                "during interaction with the tracker: %s", event.name(), tracker);
+        String log = String.format("Failed to announce '%s' event due to unexpected error " + "during interaction with the tracker: %s", event.name(), tracker);
         if (message.isPresent()) {
             log += "; message: " + message;
         }
-
         if (e.isPresent()) {
             LOGGER.error(log, e.get());
         } else {

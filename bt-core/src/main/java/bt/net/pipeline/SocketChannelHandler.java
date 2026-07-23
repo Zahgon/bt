@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.net.pipeline;
 
 import bt.net.DataReceiver;
@@ -21,7 +20,6 @@ import bt.net.buffer.BorrowedBuffer;
 import bt.protocol.Message;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.EOFException;
 import java.io.IOException;
 import java.nio.ByteBuffer;
@@ -30,33 +28,33 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Function;
 
 public class SocketChannelHandler implements ChannelHandler {
+
     private static final Logger LOGGER = LoggerFactory.getLogger(SocketChannelHandler.class);
 
     private final SocketChannel channel;
+
     private final BorrowedBuffer<ByteBuffer> inboundBuffer;
+
     private final BorrowedBuffer<ByteBuffer> outboundBuffer;
+
     private final ChannelHandlerContext context;
+
     private final DataReceiver dataReceiver;
 
     private final Object inboundBufferLock;
+
     private final Object outboundBufferLock;
+
     private final AtomicBoolean shutdown;
 
     private volatile boolean closing = false;
 
-    public SocketChannelHandler(
-            SocketChannel channel,
-            BorrowedBuffer<ByteBuffer> inboundBuffer,
-            BorrowedBuffer<ByteBuffer> outboundBuffer,
-            Function<ChannelHandler, ChannelHandlerContext> contextFactory,
-            DataReceiver dataReceiver) {
-
+    public SocketChannelHandler(SocketChannel channel, BorrowedBuffer<ByteBuffer> inboundBuffer, BorrowedBuffer<ByteBuffer> outboundBuffer, Function<ChannelHandler, ChannelHandlerContext> contextFactory, DataReceiver dataReceiver) {
         this.channel = channel;
         this.inboundBuffer = inboundBuffer;
         this.outboundBuffer = outboundBuffer;
         this.context = contextFactory.apply(this);
         this.dataReceiver = dataReceiver;
-
         this.inboundBufferLock = new Object();
         this.outboundBufferLock = new Object();
         this.shutdown = new AtomicBoolean(false);
@@ -64,52 +62,37 @@ public class SocketChannelHandler implements ChannelHandler {
 
     @Override
     public void send(Message message) {
-        if (!context.pipeline().encode(message)) {
-            flush();
-            if (!context.pipeline().encode(message)) {
-                throw new IllegalStateException("Failed to send message: " + message);
-            }
-        }
-        flush();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Message receive() {
-        return context.pipeline().decode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean read() throws IOException {
-        try {
-            return processInboundData();
-        } catch (RuntimeException | IOException e) {
-            shutdown();
-            throw e;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void register() {
-        dataReceiver.registerChannel(channel, context);
-        context.fireChannelRegistered();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void unregister() {
-        dataReceiver.unregisterChannel(channel);
-        context.fireChannelUnregistered();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void activate() {
-        dataReceiver.activateChannel(channel);
-        context.fireChannelActive();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void deactivate() {
-        dataReceiver.deactivateChannel(channel);
-        context.fireChannelInactive();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean processInboundData() throws IOException {
@@ -118,8 +101,7 @@ public class SocketChannelHandler implements ChannelHandler {
             try {
                 do {
                     int readLast;
-                    while ((readLast = channel.read(buffer)) > 0)
-                        ;
+                    while ((readLast = channel.read(buffer)) > 0) ;
                     boolean insufficientSpace = !buffer.hasRemaining();
                     context.fireDataReceived();
                     if (readLast == -1) {
@@ -137,35 +119,12 @@ public class SocketChannelHandler implements ChannelHandler {
 
     @Override
     public void flush() {
-        synchronized (outboundBufferLock) {
-            ByteBuffer buffer = outboundBuffer.lockAndGet();
-            if (buffer == null) {
-                // buffer has been released
-                return;
-            }
-            buffer.flip();
-            try {
-                while (buffer.hasRemaining() && !closing) {
-                    channel.write(buffer);
-                }
-                buffer.compact();
-                outboundBuffer.unlock();
-            } catch (IOException e) {
-                outboundBuffer.unlock(); // can't use finally block due to possibility of double-unlock
-                shutdown();
-                throw new RuntimeException("Unexpected I/O error", e);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() {
-        closing = true;
-        synchronized (inboundBufferLock) {
-            synchronized (outboundBufferLock) {
-                shutdown();
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void shutdown() {
@@ -203,6 +162,6 @@ public class SocketChannelHandler implements ChannelHandler {
 
     @Override
     public boolean isClosed() {
-        return shutdown.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -13,11 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.torrent.fileselector;
 
 import bt.metainfo.TorrentFile;
-
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -31,13 +29,8 @@ import java.util.stream.Collectors;
  */
 public abstract class TorrentFileSelector implements FilePrioritySkipSelector {
 
-    /**
-     * Returns a list of decisions on whether to download or skip each of the given files, in the same order.
-     *
-     * @since 1.7
-     */
     public List<SelectionResult> selectFiles(List<TorrentFile> files) {
-        return files.stream().map(this::select).collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -47,11 +40,8 @@ public abstract class TorrentFileSelector implements FilePrioritySkipSelector {
      */
     protected abstract SelectionResult select(TorrentFile file);
 
-    /**
-     * @since 1.10
-     */
     @Override
     public FilePriority prioritize(TorrentFile file) {
-        return select(file).shouldSkip() ? FilePriority.SKIP : FilePriority.NORMAL_PRIORITY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.event;
 
 /**
@@ -26,7 +25,9 @@ package bt.event;
 public abstract class BaseEvent implements Comparable<BaseEvent>, Event {
 
     private final long id;
+
     private final Object objectId;
+
     private final long timestamp;
 
     /**
@@ -45,37 +46,31 @@ public abstract class BaseEvent implements Comparable<BaseEvent>, Event {
 
     @Override
     public Object getId() {
-        return objectId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long getTimestamp() {
-        return timestamp;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int compareTo(BaseEvent that) {
-        return (int) (this.id - that.id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return objectId.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (o == this) {
-            return true;
-        } else if (o == null || !(o instanceof BaseEvent)) {
-            return false;
-        }
-        BaseEvent that = (BaseEvent) o;
-        return this.id == that.id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "[" + this.getClass().getSimpleName() + "] id {" + id + "}, timestamp {" + timestamp + "}";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

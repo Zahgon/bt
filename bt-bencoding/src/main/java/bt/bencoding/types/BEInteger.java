@@ -13,13 +13,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.bencoding.types;
 
 import bt.bencoding.BEType;
 import bt.bencoding.model.BEObject;
 import bt.bencoding.serializers.BEEncoder;
-
 import java.io.IOException;
 import java.io.OutputStream;
 import java.math.BigInteger;
@@ -34,8 +32,11 @@ import java.util.Objects;
  * @since 1.0
  */
 public class BEInteger implements BEObject<Number> {
+
     private static final BEEncoder ENCODER = BEEncoder.encoder();
+
     private final byte[] content;
+
     private final Number value;
 
     public BEInteger(Number value) {
@@ -54,55 +55,36 @@ public class BEInteger implements BEObject<Number> {
 
     @Override
     public BEType getType() {
-        return BEType.INTEGER;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public byte[] getContent() {
-        return content;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Number getValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long longValueExact() {
-        if (value instanceof Integer || value instanceof Long) {
-            return value.longValue();
-        }
-        if (value instanceof BigInteger) {
-            return ((BigInteger) value).longValueExact();
-        }
-        throw new IllegalStateException("unknown type for value: " + (value == null ? "null" : value.getClass()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void writeTo(OutputStream out) throws IOException {
-        ENCODER.encode(this, out);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        // for integers greater than Long.MAX_VALUE, collisions may occur. However, this shouldn't be a use case.
-        return Long.hashCode(value.longValue());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (!(obj instanceof BEInteger)) {
-            return false;
-        }
-
-        if (obj == this) {
-            return true;
-        }
-
-        if (isLongOrInteger() && ((BEInteger) obj).isLongOrInteger()) {
-            return longValueExact() == ((BEInteger) obj).longValueExact();
-        }
-
-        return value.toString().equals(((BEInteger) obj).getValue().toString());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean isLongOrInteger() {
@@ -111,6 +93,6 @@ public class BEInteger implements BEObject<Number> {
 
     @Override
     public String toString() {
-        return value.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

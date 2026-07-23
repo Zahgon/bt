@@ -13,13 +13,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.peer.lan;
 
 import bt.net.InternetProtocolUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.IOException;
 import java.net.Inet4Address;
 import java.net.Inet6Address;
@@ -43,12 +41,15 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * @since 1.6
  */
 public class AnnounceGroupChannel {
+
     private static final Logger LOGGER = LoggerFactory.getLogger(AnnounceGroupChannel.class);
 
     private final AnnounceGroup group;
+
     private final Collection<NetworkInterface> networkInterfaces;
 
     private final Selector selector;
+
     private DatagramChannel channel;
 
     private final AtomicBoolean shutdown;
@@ -59,45 +60,23 @@ public class AnnounceGroupChannel {
      * @param networkInterfaces Network interfaces, on which to listen to incoming messages
      * @since 1.6
      */
-    public AnnounceGroupChannel(AnnounceGroup group,
-                                Selector selector,
-                                Collection<NetworkInterface> networkInterfaces) {
+    public AnnounceGroupChannel(AnnounceGroup group, Selector selector, Collection<NetworkInterface> networkInterfaces) {
         this.group = group;
         this.selector = selector;
         this.networkInterfaces = networkInterfaces;
         this.shutdown = new AtomicBoolean(false);
     }
 
-    /**
-     * @since 1.6
-     */
     public AnnounceGroup getGroup() {
-        return group;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @since 1.6
-     */
     public synchronized void send(ByteBuffer buffer) throws IOException {
-        if (buffer.remaining() == 0) {
-            return;
-        }
-
-        int written;
-        do {
-            written = getChannel().send(buffer, group.getAddress());
-        } while (buffer.hasRemaining() && written > 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @since 1.6
-     */
     public synchronized SocketAddress receive(ByteBuffer buffer) throws IOException {
-        if (buffer.remaining() == 0) {
-            return null;
-        }
-
-        return getChannel().receive(buffer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private synchronized DatagramChannel getChannel() throws IOException {
@@ -119,42 +98,20 @@ public class AnnounceGroupChannel {
             if (timeToLive != 1) {
                 _channel.setOption(StandardSocketOptions.IP_MULTICAST_TTL, timeToLive);
             }
-
             for (NetworkInterface iface : networkInterfaces) {
                 _channel.join(group.getAddress().getAddress(), iface);
             }
-
             _channel.configureBlocking(false);
             channel = _channel;
         }
         return channel;
     }
 
-    /**
-     * Close currently opened channel if present and prevent creation of new channels.
-     *
-     * @since 1.6
-     */
     public synchronized void shutdown() {
-        if (shutdown.compareAndSet(false, true)) {
-            closeQuietly();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @since 1.6
-     */
     public synchronized void closeQuietly() {
-        if (channel != null) {
-            try {
-                if (channel.isOpen()) {
-                    channel.close();
-                }
-            } catch (IOException e) {
-                LOGGER.error("Failed to close channel", e);
-            } finally {
-                channel = null;
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -13,12 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.torrent.maker;
 
 import bt.data.digest.SHA1Digester;
 import com.google.common.collect.Sets;
-
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
@@ -37,246 +35,130 @@ import java.util.stream.Stream;
  * A builder pattern to make torrent files conforming to <a href="https://www.bittorrent.org/beps/bep_0003.html">BEP-003</a>
  */
 public class TorrentBuilder {
+
     private int numHashingThreads = 0;
+
     private int maxNumOpenFiles = 128;
+
     private int hashingBufferSize = SHA1Digester.DEFAULT_BUFFER_SIZE;
 
     private Path rootPath;
+
     private Set<Path> files;
+
     private String announce;
+
     private List<List<String>> announceGroups;
 
     private String createdBy;
+
     private Date creationDate;
 
-    private int pieceSize = 1 << 18; // 256kB by default
+    // 256kB by default
+    private int pieceSize = 1 << 18;
 
     private boolean isPrivate = false;
 
     public List<Path> getFiles() {
-        return new ArrayList<>(files);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getAnnounce() {
-        return announce;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Path getRootPath() {
-        return rootPath;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getPieceSize() {
-        return pieceSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TorrentBuilder addFiles(Path... files) {
-        Arrays.stream(Objects.requireNonNull(files)).forEach(this::addFile);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add a file to be included within the torrent
-     *
-     * @param file the file to include in the torrent
-     * @return the torrent builder
-     */
     public TorrentBuilder addFile(Path file) {
-        if (!Files.isReadable(file)) {
-            throw new IllegalArgumentException("Cannot read file: " + file);
-        }
-
-        ensureFilesInitialized();
-        if (Files.isRegularFile(file)) {
-            this.files.add(file.normalize());
-        } else if (Files.isDirectory(file)) {
-            try (Stream<Path> pathStream = Files.walk(file.normalize())) {
-                pathStream.filter(Files::isRegularFile)
-                        .forEach(this.files::add);
-            } catch (IOException ex) {
-                throw new UncheckedIOException(ex);
-            }
-        } else {
-            throw new IllegalArgumentException("Cannot add file: " + file);
-        }
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void ensureFilesInitialized() {
         if (this.files == null) {
-            this.files = Sets.newLinkedHashSet(); // preserve order of added files
+            // preserve order of added files
+            this.files = Sets.newLinkedHashSet();
         }
     }
 
     public TorrentBuilder announce(String announce) {
-        this.announce = announce;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set the root path of the torrent
-     *
-     * @param rootPath the root path of the torrent
-     * @return the torrent builder
-     */
     public TorrentBuilder rootPath(Path rootPath) {
-        if (!Files.isReadable(rootPath)) {
-            throw new IllegalArgumentException("root path is not readable " + rootPath);
-        }
-
-        if (!Files.isDirectory(rootPath)) {
-            throw new IllegalArgumentException("root path is not directory " + rootPath);
-        }
-
-        this.rootPath = rootPath.normalize();
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set the piece size of the torrent. Must be a power of 2
-     *
-     * @param pieceSize the piece size of the torrent
-     * @return the torrent builder
-     */
     public TorrentBuilder pieceSize(int pieceSize) {
-        if (Integer.bitCount(pieceSize) > 1) {
-            throw new IllegalArgumentException("Piece size must be a power of 2: " + pieceSize);
-        }
-
-        this.pieceSize = pieceSize;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getCreatedBy() {
-        return createdBy;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set the author of the torrent stored in the created by flag. {@link bt.metainfo.MetadataConstants#CREATED_BY_KEY}
-     *
-     * @param createdBy the string to put in the created by position
-     */
     public TorrentBuilder createdBy(String createdBy) {
-        this.createdBy = createdBy;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@link #creationDate(Date)}
-     */
     public long getCreationDate() {
-        return (creationDate == null ? System.currentTimeMillis() : creationDate.getTime()) / 1000L;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set the creation date of the torrent. Defaults to the time which the torrent is built
-     *
-     * @param creationDate the creation date of the torrent
-     */
     public TorrentBuilder creationDate(Date creationDate) {
-        this.creationDate = creationDate;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@link #privateFlag(boolean)}
-     */
     public boolean isPrivate() {
-        return isPrivate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set whether this torrent is a private torrent. See <a href="https://www.bittorrent.org/beps/bep_0027.html">BEP-0027</a>
-     *
-     * @param isPrivate whether the torrent should be marked as private
-     */
     public TorrentBuilder privateFlag(boolean isPrivate) {
-        this.isPrivate = isPrivate;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@link #maxNumOpenFiles(int)}
-     */
     public int getMaxNumOpenFiles() {
-        return maxNumOpenFiles;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set the max number of open files during torrent creation. This is useful if you are creating a torrent which
-     * contains many different files and you want to minimize opening the same file when computing hashes while not
-     * exceeding the open file descriptor limit
-     *
-     * @param maxNumOpenFiles the max number of files that will be opened concurrently during torrent creation.
-     */
     public TorrentBuilder maxNumOpenFiles(int maxNumOpenFiles) {
-        if (maxNumOpenFiles < 1) {
-            throw new IllegalArgumentException();
-        }
-        this.maxNumOpenFiles = maxNumOpenFiles;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getNumHashingThreads() {
-        return numHashingThreads;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set the number of threads used to create sha1 hashes for the torrent being created
-     * any value less than 1 will use Java's common fork join pool. {@link ForkJoinPool#commonPool()}
-     *
-     * @param numHashingThreads the number of threads used to create hashes
-     * @return the torrent builder
-     */
     public TorrentBuilder numHashingThreads(int numHashingThreads) {
-        this.numHashingThreads = numHashingThreads;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TorrentBuilder addAnnounceGroup(Collection<String> announceGroup) {
-        Objects.requireNonNull(announceGroup);
-        if (announceGroup.isEmpty()) {
-            throw new IllegalArgumentException("Cannot add empty announce group.");
-        }
-
-        if (announceGroups == null) {
-            announceGroups = new ArrayList<>();
-        }
-
-        announceGroups.add(new ArrayList<>(announceGroup));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<List<String>> getAnnounceGroups() {
-        return announceGroups;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
-    /**
-     * Get the digest buffer size
-     *
-     * @return the size of the digest buffer
-     */
     public int getHashingBufferSize() {
-        return hashingBufferSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set the size of the io buffer used for reading from files to verify their digest.
-     *
-     * @param hashingBufferSize the size of the digest buffer
-     */
     public TorrentBuilder hashingBufferSize(int hashingBufferSize) {
-        this.hashingBufferSize = hashingBufferSize;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Build the torrent
-     *
-     * @return the created torrent file's bytes
-     */
     public byte[] build() {
-        return new TorrentMaker(this).makeTorrent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

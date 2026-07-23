@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.net.pipeline;
 
 import bt.BtException;
@@ -22,7 +21,6 @@ import bt.net.buffer.ByteBufferView;
 import bt.protocol.DecodingContext;
 import bt.protocol.Message;
 import bt.protocol.handler.MessageHandler;
-
 import java.util.Objects;
 
 /**
@@ -31,6 +29,7 @@ import java.util.Objects;
 class MessageDeserializer {
 
     private final MessageHandler<Message> protocol;
+
     private final Peer peer;
 
     public MessageDeserializer(Peer peer, MessageHandler<Message> protocol) {
@@ -39,25 +38,6 @@ class MessageDeserializer {
     }
 
     public Message deserialize(ByteBufferView buffer) {
-        if (buffer.remaining() == 0)
-            return null;
-
-        int position = buffer.position();
-        int limit = buffer.limit();
-
-        Message message = null;
-        DecodingContext context = new DecodingContext(peer);
-        int consumed = protocol.decode(context, buffer);
-        if (consumed > 0) {
-            if (consumed > limit - position) {
-                throw new BtException("Unexpected amount of bytes consumed: " + consumed);
-            }
-            buffer.position(position + consumed);
-            message = Objects.requireNonNull(context.getMessage());
-        } else {
-            buffer.limit(limit);
-            buffer.position(position);
-        }
-        return message;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

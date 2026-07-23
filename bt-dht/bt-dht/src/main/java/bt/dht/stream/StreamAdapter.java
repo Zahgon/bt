@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.dht.stream;
 
 import java.util.Iterator;
@@ -31,7 +30,9 @@ import java.util.stream.StreamSupport;
  * @since 1.7
  */
 public class StreamAdapter<T> {
+
     private final BlockingQueue<T> blockingQueue;
+
     private final AtomicBoolean streamFinished;
 
     /**
@@ -46,66 +47,22 @@ public class StreamAdapter<T> {
         this.consumerThread = new AtomicReference<>(null);
     }
 
-    /**
-     * Caller should invoke this method, if the underlying stream should not expect
-     * to receive any more items and can terminate at will.
-     *
-     * @since 1.7
-     */
     public synchronized void finishStream() {
-        streamFinished.set(true);
-        ConsumerThread t = consumerThread.get();
-        if (t != null && t.isNewItemExpected()) {
-            // receiving thread is guaranteed to see the new value in streamFinished,
-            // because Thread#interrupt() uses monitor synchronization
-            t.getThread().interrupt();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return true if the item has been added, false otherwise
-     * @throws NullPointerException if the item is null
-     * @since 1.7
-     */
     public synchronized boolean addItem(T item) {
-        Objects.requireNonNull(item);
-        return !streamFinished.get() && blockingQueue.add(item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @since 1.7
-     */
     public Stream<T> stream() {
-        int characteristics = 0; // can't guarantee non-nullness
-        return StreamSupport.stream(() -> Spliterators.spliteratorUnknownSize(new Iterator<T>() {
-            @Override
-            public boolean hasNext() {
-                return !blockingQueue.isEmpty() || !streamFinished.get();
-            }
-
-            // this stream is expected to be used from one thread at a time
-            @Override
-            public synchronized T next() {
-                T result = null;
-                consumerThread.set(new ConsumerThread(Thread.currentThread(), blockingQueue.isEmpty()));
-                try {
-                    result = blockingQueue.take();
-                } catch (InterruptedException e) {
-                    // do not throw the exception if the stream has been finished
-                    // while current thread has been waiting for the new item
-                    if (!streamFinished.get()) {
-                        throw new RuntimeException(e);
-                    }
-                } finally {
-                    consumerThread.set(null);
-                }
-                return result;
-            }
-        }, characteristics), characteristics, false).filter(item -> item != null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static class ConsumerThread {
+
         private final Thread thread;
+
         private final boolean newItemExpected;
 
         ConsumerThread(Thread thread, boolean newItemExpected) {
@@ -114,11 +71,11 @@ public class StreamAdapter<T> {
         }
 
         public Thread getThread() {
-            return thread;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public boolean isNewItemExpected() {
-            return newItemExpected;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

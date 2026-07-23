@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.torrent.messaging;
 
 import bt.metainfo.TorrentId;
@@ -28,6 +27,7 @@ import bt.net.Peer;
 public class MessageContext {
 
     private final ConnectionState connectionState;
+
     private final ConnectionKey connectionKey;
 
     MessageContext(ConnectionKey connectionKey, ConnectionState connectionState) {
@@ -35,35 +35,19 @@ public class MessageContext {
         this.connectionState = connectionState;
     }
 
-    /**
-     * @return Optional torrent ID or empty if not applicable
-     *         (e.g. if a message was received outside of a torrent processing session)
-     * @since 1.0
-     */
     public TorrentId getTorrentId() {
-        return connectionKey.getTorrentId();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return Remote peer
-     * @since 1.0
-     */
     public Peer getPeer() {
-        return connectionKey.getPeer();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return Current state of the connection
-     * @since 1.0
-     */
     public ConnectionState getConnectionState() {
-        return connectionState;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @since 1.9
-     */
     public ConnectionKey getConnectionKey() {
-        return connectionKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -13,14 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.data;
 
 import bt.BtException;
 import bt.data.digest.Digester;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 import java.util.Arrays;
@@ -30,9 +28,11 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.stream.IntStream;
 
 public class DefaultChunkVerifier implements ChunkVerifier {
+
     private static final Logger LOGGER = LoggerFactory.getLogger(DefaultChunkVerifier.class);
 
     private final Digester digester;
+
     private final int numOfHashingThreads;
 
     public DefaultChunkVerifier(Digester digester, int numOfHashingThreads) {
@@ -42,26 +42,17 @@ public class DefaultChunkVerifier implements ChunkVerifier {
 
     @Override
     public boolean verify(List<ChunkDescriptor> chunks, LocalBitfield bitfield) {
-        if (chunks.size() != bitfield.getPiecesTotal()) {
-            throw new IllegalArgumentException("Bitfield has different size than the list of chunks. Bitfield size: " +
-                    bitfield.getPiecesTotal() + ", number of chunks: " + chunks.size());
-        }
-
-        collectParallel(chunks, bitfield);
-
-        return bitfield.getPiecesRemaining() == 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean verify(ChunkDescriptor chunk) {
-        byte[] expected = chunk.getChecksum();
-        byte[] actual = digester.digestForced(chunk.getData());
-        return Arrays.equals(expected, actual);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean verifyIfPresent(ChunkDescriptor chunk) {
-        return verifyIfPresent(chunk, digester.createCopy());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static boolean verifyIfPresent(ChunkDescriptor chunk, Digester localDigester) {
@@ -72,18 +63,15 @@ public class DefaultChunkVerifier implements ChunkVerifier {
 
     private void collectParallel(List<ChunkDescriptor> chunks, LocalBitfield bitfield) {
         int n = numOfHashingThreads;
-
         if (LOGGER.isDebugEnabled()) {
             LOGGER.debug("Verifying torrent data with {} workers", n);
         }
-
-        if(n > 1) {
+        if (n > 1) {
             ForkJoinPool pool = new ForkJoinPool(n);
             try {
                 pool.submit(() -> verifyChunks(chunks, bitfield, true)).get();
             } catch (Exception ex) {
-                throw new BtException("Failed to verify torrent data:" +
-                        errorToString(ex));
+                throw new BtException("Failed to verify torrent data:" + errorToString(ex));
             } finally {
                 pool.shutdownNow();
             }
@@ -103,8 +91,7 @@ public class DefaultChunkVerifier implements ChunkVerifier {
         if (parallel)
             stream = stream.parallel();
         final Digester localDigester = digester.createCopy();
-        stream.filter(i -> this.checkIfChunkVerified(chunks.get(i), localDigester))
-                .forEach(bitfield::markLocalPieceVerified);
+        stream.filter(i -> this.checkIfChunkVerified(chunks.get(i), localDigester)).forEach(bitfield::markLocalPieceVerified);
     }
 
     private static boolean checkIfChunkVerified(ChunkDescriptor chunk, Digester localDigester) {
@@ -115,11 +102,11 @@ public class DefaultChunkVerifier implements ChunkVerifier {
             // and we don't want to account for those
             if (u.size() == 0 && lim != 0) {
                 containsEmptyFile.set(true);
-                return false; // no need to continue
+                // no need to continue
+                return false;
             }
             return true;
         });
-
         // if any of this chunk's storage units is empty,
         // then the chunk is neither complete nor verified
         if (!containsEmptyFile.get()) {
@@ -131,11 +118,9 @@ public class DefaultChunkVerifier implements ChunkVerifier {
     private String errorToString(Throwable e) {
         StringBuilder buf = new StringBuilder();
         buf.append("\n");
-
         ByteArrayOutputStream bos = new ByteArrayOutputStream();
         PrintStream out = new PrintStream(bos);
         e.printStackTrace(out);
-
         buf.append(bos.toString());
         return buf.toString();
     }

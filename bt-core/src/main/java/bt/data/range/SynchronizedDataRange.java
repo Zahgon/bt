@@ -13,13 +13,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.data.range;
 
 import bt.data.DataRange;
 import bt.data.DataRangeVisitor;
 import bt.net.buffer.ByteBufferView;
-
 import java.nio.ByteBuffer;
 import java.util.function.Function;
 
@@ -31,6 +29,7 @@ import java.util.function.Function;
 public class SynchronizedDataRange<T extends Range<T>> implements DataRange, DelegatingRange<T> {
 
     private SynchronizedRange<T> delegate;
+
     private Function<T, DataRange> converter;
 
     public SynchronizedDataRange(SynchronizedRange<T> delegate, Function<T, DataRange> converter) {
@@ -40,51 +39,46 @@ public class SynchronizedDataRange<T extends Range<T>> implements DataRange, Del
 
     @Override
     public void visitUnits(DataRangeVisitor visitor) {
-        delegate.getLock().writeLock().lock();
-        try {
-            converter.apply(delegate.getDelegate()).visitUnits(visitor);
-        } finally {
-            delegate.getLock().writeLock().unlock();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long length() {
-        return delegate.length();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DataRange getSubrange(long offset, long length) {
-        return new SynchronizedDataRange<>(delegate.getSubrange(offset, length), converter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DataRange getSubrange(long offset) {
-        return new SynchronizedDataRange<>(delegate.getSubrange(offset), converter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public byte[] getBytes() {
-        return delegate.getBytes();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean getBytes(ByteBuffer buffer) {
-        return delegate.getBytes(buffer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void putBytes(byte[] block) {
-        delegate.putBytes(block);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void putBytes(ByteBufferView buffer) {
-        delegate.putBytes(buffer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T getDelegate() {
-        return delegate.getDelegate();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

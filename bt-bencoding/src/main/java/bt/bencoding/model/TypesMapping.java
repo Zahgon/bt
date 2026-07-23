@@ -13,26 +13,15 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.bencoding.model;
 
 import bt.bencoding.BEType;
-
 import java.util.List;
 import java.util.Map;
 
 class TypesMapping {
 
     public static Class<?> getJavaTypeForBEType(BEType type) {
-
-        switch (type) {
-            case MAP: return Map.class;
-            case LIST: return List.class;
-            case INTEGER: return Number.class;
-            case STRING: return byte[].class;
-            default: {
-                throw new IllegalArgumentException("Unknown BE type: " + type);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

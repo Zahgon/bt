@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.processor.torrent;
 
 import bt.metainfo.TorrentId;
@@ -27,28 +26,22 @@ public class SeedStage<C extends TorrentContext> extends TerminateOnErrorProcess
 
     private TorrentRegistry torrentRegistry;
 
-    public SeedStage(ProcessingStage<C> next,
-                     TorrentRegistry torrentRegistry) {
+    public SeedStage(ProcessingStage<C> next, TorrentRegistry torrentRegistry) {
         super(next);
         this.torrentRegistry = torrentRegistry;
     }
 
     @Override
     protected void doExecute(C context) throws InterruptedException {
-        TorrentDescriptor descriptor = getDescriptor(context.getTorrentId().get());
-
-        while (descriptor.isActive()) {
-            Thread.sleep(1_000);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private TorrentDescriptor getDescriptor(TorrentId torrentId) {
-        return torrentRegistry.getDescriptor(torrentId)
-                .orElseThrow(() -> new IllegalStateException("No descriptor present for torrent ID: " + torrentId));
+        return torrentRegistry.getDescriptor(torrentId).orElseThrow(() -> new IllegalStateException("No descriptor present for torrent ID: " + torrentId));
     }
 
     @Override
     public ProcessingEvent after() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

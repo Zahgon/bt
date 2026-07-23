@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.data.file;
 
 import java.nio.file.FileSystem;
@@ -21,54 +20,19 @@ import java.util.List;
 import java.util.StringTokenizer;
 
 class PathNormalizer {
+
     private final String separator;
 
     public PathNormalizer(FileSystem fileSystem) {
-        separator =  fileSystem.getSeparator();
+        separator = fileSystem.getSeparator();
     }
 
     public String normalize(List<String> path) {
-        if (path.isEmpty()) {
-            return "_";
-        } else if (path.size() == 1) {
-            return normalize(path.get(0));
-        } else {
-            StringBuilder buf = new StringBuilder();
-            path.forEach(element -> {
-                buf.append(element);
-                buf.append(separator);
-            });
-            buf.delete(buf.length() - separator.length(), buf.length());
-            return normalize(buf.toString());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String normalize(String path) {
-        String normalized = path.trim();
-        if (normalized.isEmpty()) {
-            return "_";
-        }
-
-        StringTokenizer tokenizer = new StringTokenizer(normalized, separator, true);
-        StringBuilder buf = new StringBuilder(normalized.length());
-        boolean first = true;
-        while (tokenizer.hasMoreTokens()) {
-            String element = tokenizer.nextToken();
-            if (separator.equals(element)) {
-                if (first) {
-                    buf.append("_");
-                }
-                buf.append(separator);
-                // this will handle inner slash sequences, like ...a//b...
-                first = true;
-            } else {
-                buf.append(normalizePathElement(element));
-                first = false;
-            }
-        }
-
-        normalized = buf.toString();
-        return replaceTrailingSlashes(normalized);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String normalizePathElement(String pathElement) {
@@ -77,7 +41,6 @@ class PathNormalizer {
         if (normalized.isEmpty()) {
             return "_";
         }
-
         // truncate trailing whitespaces and dots;
         // this will also eliminate '.' and '..' relative names
         char[] value = normalized.toCharArray();
@@ -90,7 +53,6 @@ class PathNormalizer {
         } else if (to < value.length) {
             normalized = normalized.substring(0, to);
         }
-
         return normalized.isEmpty() ? "_" : normalized;
     }
 
@@ -98,7 +60,6 @@ class PathNormalizer {
         if (path.isEmpty()) {
             return path;
         }
-
         int k = 0;
         while (path.endsWith(separator)) {
             path = path.substring(0, path.length() - separator.length());
@@ -114,7 +75,6 @@ class PathNormalizer {
             }
             path = new String(value);
         }
-
         return path;
     }
 }

@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.peer;
 
 import bt.event.EventSink;
@@ -32,7 +31,6 @@ import bt.tracker.ITrackerService;
 import com.google.inject.Inject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -59,39 +57,31 @@ public class PeerRegistry implements IPeerRegistry {
     private final Peer localPeer;
 
     private final ScheduledExecutorService scheduledExecutorService;
+
     private final TorrentRegistry torrentRegistry;
+
     private final ITrackerService trackerService;
+
     private final EventSink eventSink;
+
     private final TrackerPeerSourceFactory trackerPeerSourceFactory;
+
     private final Set<PeerSourceFactory> extraPeerSourceFactories;
 
     private final ConcurrentMap<TorrentId, Set<AnnounceKey>> extraAnnounceKeys;
+
     private final ReentrantLock extraAnnounceKeysLock;
 
     @Inject
-    public PeerRegistry(IRuntimeLifecycleBinder lifecycleBinder,
-                        EventSource eventSource,
-                        IdentityService idService,
-                        TorrentRegistry torrentRegistry,
-                        ITrackerService trackerService,
-                        EventSink eventSink,
-                        Set<PeerSourceFactory> extraPeerSourceFactories,
-                        Config config) {
-
-        this.localPeer = InetPeer.builder(config.getPeerAddress().orElse(config.getAcceptorAddress()), config.getAcceptorPort())
-                .peerId(idService.getLocalPeerId())
-                .build();
-
+    public PeerRegistry(IRuntimeLifecycleBinder lifecycleBinder, EventSource eventSource, IdentityService idService, TorrentRegistry torrentRegistry, ITrackerService trackerService, EventSink eventSink, Set<PeerSourceFactory> extraPeerSourceFactories, Config config) {
+        this.localPeer = InetPeer.builder(config.getPeerAddress().orElse(config.getAcceptorAddress()), config.getAcceptorPort()).peerId(idService.getLocalPeerId()).build();
         this.torrentRegistry = torrentRegistry;
         this.trackerService = trackerService;
         this.eventSink = eventSink;
-        this.trackerPeerSourceFactory = new TrackerPeerSourceFactory(trackerService, torrentRegistry, lifecycleBinder,
-                eventSource, config.getTrackerQueryInterval(), config.getTrackerTimeout(), config.getAcceptorPort());
+        this.trackerPeerSourceFactory = new TrackerPeerSourceFactory(trackerService, torrentRegistry, lifecycleBinder, eventSource, config.getTrackerQueryInterval(), config.getTrackerTimeout(), config.getAcceptorPort());
         this.extraPeerSourceFactories = extraPeerSourceFactories;
-
         this.extraAnnounceKeys = new ConcurrentHashMap<>();
         this.extraAnnounceKeysLock = new ReentrantLock();
-
         this.scheduledExecutorService = createExecutor(lifecycleBinder, config);
         eventSource.onTorrentStopped(null, e -> this.extraAnnounceKeys.remove(e.getTorrentId()));
     }
@@ -99,15 +89,14 @@ public class PeerRegistry implements IPeerRegistry {
     private ScheduledExecutorService createExecutor(IRuntimeLifecycleBinder lifecycleBinder, Config config) {
         String threadName = String.format("%d.bt.peer.peer-collector", config.getAcceptorPort());
         ScheduledExecutorService executor = Executors.newSingleThreadScheduledExecutor(r -> new Thread(r, threadName));
-        lifecycleBinder.onStartup("Schedule periodic peer lookup", () -> executor.scheduleAtFixedRate(
-                this::collectAndVisitPeers, 1, config.getPeerDiscoveryInterval().toMillis(), TimeUnit.MILLISECONDS));
+        lifecycleBinder.onStartup("Schedule periodic peer lookup", () -> executor.scheduleAtFixedRate(this::collectAndVisitPeers, 1, config.getPeerDiscoveryInterval().toMillis(), TimeUnit.MILLISECONDS));
         lifecycleBinder.onShutdown("Shutdown peer lookup scheduler", executor::shutdownNow);
         return executor;
     }
 
     @Override
     public void triggerPeerCollection(TorrentId torrentId) {
-        scheduledExecutorService.execute(() -> collectPeersForTorrent(torrentId));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void collectAndVisitPeers() {
@@ -118,10 +107,7 @@ public class PeerRegistry implements IPeerRegistry {
         Optional<TorrentDescriptor> descriptor = torrentRegistry.getDescriptor(torrentId);
         if (descriptor.isPresent() && descriptor.get().isActive()) {
             Optional<Torrent> torrentOptional = torrentRegistry.getTorrent(torrentId);
-
-            Optional<AnnounceKey> torrentAnnounceKey = torrentOptional.isPresent() ?
-                    torrentOptional.get().getAnnounceKey() : Optional.empty();
-
+            Optional<AnnounceKey> torrentAnnounceKey = torrentOptional.isPresent() ? torrentOptional.get().getAnnounceKey() : Optional.empty();
             Collection<AnnounceKey> extraTorrentAnnounceKeys = extraAnnounceKeys.get(torrentId);
             if (extraTorrentAnnounceKeys == null) {
                 queryTrackers(torrentId, torrentAnnounceKey, Collections.emptyList());
@@ -143,11 +129,9 @@ public class PeerRegistry implements IPeerRegistry {
                 }
                 queryTrackers(torrentId, torrentAnnounceKey, extraTorrentAnnounceKeysCopy);
             }
-
             // disallow querying peer sources other than the tracker for private torrents
             if ((!torrentOptional.isPresent() || !torrentOptional.get().isPrivate()) && !extraPeerSourceFactories.isEmpty()) {
-                extraPeerSourceFactories.forEach(factory ->
-                        queryPeerSource(torrentId, factory.getPeerSource(torrentId)));
+                extraPeerSourceFactories.forEach(factory -> queryPeerSource(torrentId, factory.getPeerSource(torrentId)));
             }
         }
     }
@@ -215,24 +199,12 @@ public class PeerRegistry implements IPeerRegistry {
 
     @Override
     public void addPeer(TorrentId torrentId, Peer peer) {
-        if (peer.isPortUnknown()) {
-            throw new IllegalArgumentException("Peer's port is unknown: " + peer);
-        } else if (peer.getPort() < 0 || peer.getPort() > 65535) {
-            throw new IllegalArgumentException("Invalid port: " + peer.getPort());
-        } else if (isLocal(peer)) {
-            return;
-        }
-        eventSink.firePeerDiscovered(torrentId, peer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addPeerSource(TorrentId torrentId, AnnounceKey announceKey) {
-        extraAnnounceKeysLock.lock();
-        try {
-            getOrCreateExtraAnnounceKeys(torrentId).add(announceKey);
-        } finally {
-            extraAnnounceKeysLock.unlock();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Set<AnnounceKey> getOrCreateExtraAnnounceKeys(TorrentId torrentId) {
@@ -248,13 +220,11 @@ public class PeerRegistry implements IPeerRegistry {
     }
 
     private boolean isLocal(Peer peer) {
-        return peer.getInetAddress().equals(localPeer.getInetAddress())
-                && localPeer.getPort() == peer.getPort();
+        return peer.getInetAddress().equals(localPeer.getInetAddress()) && localPeer.getPort() == peer.getPort();
     }
 
     @Override
     public Peer getLocalPeer() {
-        return localPeer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

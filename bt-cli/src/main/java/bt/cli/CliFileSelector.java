@@ -13,25 +13,28 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.cli;
 
 import bt.metainfo.TorrentFile;
 import bt.torrent.fileselector.SelectionResult;
 import bt.torrent.fileselector.TorrentFileSelector;
-
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.util.List;
 import java.util.Optional;
 
 public class CliFileSelector extends TorrentFileSelector {
+
     private static final String PROMPT_MESSAGE_FORMAT = "Download '%s'? (hit <Enter> to confirm or <Esc> to skip)";
+
     private static final String ILLEGAL_KEYPRESS_WARNING = "*** Invalid key pressed. Please, use only <Enter> or <Esc> ***";
+
     private static final int EOF = -1;
+
     private static final int ESC = 0x1B;
 
     private final Optional<SessionStatePrinter> printer;
+
     private volatile boolean shutdown;
 
     public CliFileSelector() {
@@ -50,40 +53,12 @@ public class CliFileSelector extends TorrentFileSelector {
 
     @Override
     public List<SelectionResult> selectFiles(List<TorrentFile> files) {
-        printer.ifPresent(SessionStatePrinter::pause);
-
-        List<SelectionResult> results = super.selectFiles(files);
-
-        printer.ifPresent(SessionStatePrinter::resume);
-        return results;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected SelectionResult select(TorrentFile file) {
-        while (!shutdown) {
-            System.out.println(getPromptMessage(file));
-
-            try {
-                switch (System.in.read()) {
-                    case EOF: {
-                        throw new IllegalStateException("EOF");
-                    }
-                    case '\n': { // <Enter>
-                        return SelectionResult.select().build();
-                    }
-                    case ESC: {
-                        return SelectionResult.skip();
-                    }
-                    default: {
-                        System.out.println(ILLEGAL_KEYPRESS_WARNING);
-                    }
-                }
-            } catch (IOException e) {
-                throw new UncheckedIOException(e);
-            }
-        }
-
-        throw new IllegalStateException("Shutdown");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static String getPromptMessage(TorrentFile file) {

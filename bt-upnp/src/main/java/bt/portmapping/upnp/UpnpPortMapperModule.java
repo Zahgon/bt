@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.portmapping.upnp;
 
 import bt.module.ServiceModule;
@@ -28,9 +27,6 @@ public class UpnpPortMapperModule extends AbstractModule {
 
     @Override
     protected void configure() {
-        ServiceModule.extend(binder()).addPortMapper(UpnpPortMapper.class);
-
-        bind(UpnpServiceConfiguration.class).to(JettyAsyncUpnpServiceConfiguration.class);
-        bind(UpnpPortMappingServicesRegistrar.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

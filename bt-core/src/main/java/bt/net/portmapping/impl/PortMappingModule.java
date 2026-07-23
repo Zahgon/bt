@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.net.portmapping.impl;
 
 import bt.module.ServiceModule;
@@ -24,6 +23,6 @@ public class PortMappingModule implements Module {
 
     @Override
     public void configure(Binder binder) {
-        ServiceModule.extend(binder).addPortMapper(NoOpPortMapper.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

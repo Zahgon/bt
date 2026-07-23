@@ -13,31 +13,30 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.torrent.compiler;
 
 import bt.protocol.Message;
-
 import java.lang.invoke.MethodHandle;
 
 class ConsumerInfo {
 
     private MethodHandle handle;
+
     private Class<? extends Message> consumedMessageType;
 
     public MethodHandle getHandle() {
-        return handle;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setHandle(MethodHandle handle) {
-        this.handle = handle;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Class<? extends Message> getConsumedMessageType() {
-        return consumedMessageType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setConsumedMessageType(Class<? extends Message> consumedMessageType) {
-        this.consumedMessageType = consumedMessageType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

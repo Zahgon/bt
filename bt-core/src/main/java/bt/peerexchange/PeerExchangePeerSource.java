@@ -13,12 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.peerexchange;
 
 import bt.net.Peer;
 import bt.peer.PeerSource;
-
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashSet;
@@ -29,9 +27,11 @@ import java.util.concurrent.LinkedBlockingQueue;
 class PeerExchangePeerSource implements PeerSource {
 
     private Queue<PeerExchange> messages;
+
     private volatile Collection<Peer> peers;
 
     private volatile boolean hasNewPeers;
+
     private final Object lock;
 
     PeerExchangePeerSource() {
@@ -42,16 +42,7 @@ class PeerExchangePeerSource implements PeerSource {
 
     @Override
     public boolean update() {
-
-        if (!hasNewPeers) {
-            return false;
-        }
-
-        synchronized (lock) {
-            peers = collectPeers(messages);
-            hasNewPeers = false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Collection<Peer> collectPeers(Collection<PeerExchange> messages) {
@@ -64,16 +55,11 @@ class PeerExchangePeerSource implements PeerSource {
     }
 
     void addMessage(PeerExchange message) {
-        synchronized (lock) {
-            messages.add(message);
-            // according to BEP-11 the same peers can't be dropped in the same message,
-            // so it's sufficient to check if list of added peers is not empty
-            hasNewPeers = hasNewPeers || !message.getAdded().isEmpty();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Collection<Peer> getPeers() {
-        return peers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

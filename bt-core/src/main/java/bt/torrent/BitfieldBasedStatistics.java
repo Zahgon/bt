@@ -13,13 +13,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.torrent;
 
 import bt.data.Bitfield;
 import bt.data.PeerBitfield;
 import bt.net.ConnectionKey;
-
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
@@ -34,7 +32,9 @@ import java.util.concurrent.atomic.AtomicIntegerArray;
 public class BitfieldBasedStatistics implements PieceStatistics {
 
     private final Bitfield localBitfield;
+
     private final ConcurrentMap<ConnectionKey, PeerBitfield> peerBitfields;
+
     private final AtomicIntegerArray pieceTotals;
 
     /**
@@ -48,49 +48,22 @@ public class BitfieldBasedStatistics implements PieceStatistics {
         this.pieceTotals = new AtomicIntegerArray(localBitfield.getPiecesTotal());
     }
 
-    /**
-     * Add peer's bitfield.
-     * For each piece, that the peer has, total count will be incremented by 1.
-     *
-     * @since 1.0
-     */
     public void addBitfield(ConnectionKey connectionKey, PeerBitfield bitfield) {
-        validateBitfieldLength(bitfield);
-        peerBitfields.put(connectionKey, bitfield);
-        bitfield.forEachVerifiedPiece(pieceTotals::incrementAndGet);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Remove peer's bitfield.
-     * For each piece, that the peer has, total count will be decremented by 1.
-     *
-     * @since 1.0
-     */
     public void removeBitfield(ConnectionKey connectionKey) {
-        PeerBitfield bitfield = peerBitfields.remove(connectionKey);
-        if (bitfield == null) {
-            return;
-        }
-
-        bitfield.forEachVerifiedPiece(pieceTotals::decrementAndGet);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void validateBitfieldLength(Bitfield bitfield) {
         if (bitfield.getPiecesTotal() != pieceTotals.length()) {
-            throw new IllegalArgumentException("Bitfield has invalid length (" + bitfield.getPiecesTotal() +
-                    "). Expected number of pieces: " + pieceTotals.length());
+            throw new IllegalArgumentException("Bitfield has invalid length (" + bitfield.getPiecesTotal() + "). Expected number of pieces: " + pieceTotals.length());
         }
     }
 
-    /**
-     * Update peer's bitfield by indicating that the peer has a given piece.
-     * Total count of the specified piece will be incremented by 1.
-     *
-     * @since 1.0
-     */
     public void addPiece(ConnectionKey connectionKey, Integer pieceIndex) {
-        PeerBitfield bitfield = peerBitfields.computeIfAbsent(connectionKey, key -> new PeerBitfield(localBitfield.getPiecesTotal()));
-        markPieceVerified(bitfield, pieceIndex);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void markPieceVerified(PeerBitfield bitfield, Integer pieceIndex) {
@@ -99,23 +72,17 @@ public class BitfieldBasedStatistics implements PieceStatistics {
         }
     }
 
-    /**
-     * Get peer's bitfield, if present.
-     *
-     * @since 1.0
-     */
     public Optional<PeerBitfield> getPeerBitfield(ConnectionKey connectionKey) {
-        return Optional.ofNullable(peerBitfields.get(connectionKey));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getCount(int pieceIndex) {
-        // in Java 9+, this can be changed to getOpaque()
-        return pieceTotals.get(pieceIndex);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getPiecesTotal() {
-        return pieceTotals.length();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

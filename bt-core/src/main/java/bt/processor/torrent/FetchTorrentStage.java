@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.processor.torrent;
 
 import bt.event.EventSink;
@@ -33,14 +32,11 @@ public class FetchTorrentStage extends TerminateOnErrorProcessingStage<TorrentCo
 
     @Override
     protected void doExecute(TorrentContext context) {
-        Torrent torrent = context.getTorrentSupplier().get();
-        context.setTorrentId(torrent.getTorrentId());
-        context.setTorrent(torrent);
-        eventSink.fireMetadataAvailable(torrent.getTorrentId(), torrent);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProcessingEvent after() {
-        return ProcessingEvent.TORRENT_FETCHED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

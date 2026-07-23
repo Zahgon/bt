@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.protocol;
 
 import bt.protocol.handler.PortMessageHandler;
@@ -31,28 +30,23 @@ public final class Port implements Message {
      * @since 1.1
      */
     public Port(int port) throws InvalidMessageException {
-
         if (port < 0 || port > 65535) {
             throw new InvalidMessageException("Invalid argument: port (" + port + ")");
         }
-
         this.port = port;
     }
 
-    /**
-     * @since 1.1
-     */
     public int getPort() {
-        return port;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "[" + this.getClass().getSimpleName() + "] port {" + port + "}";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Integer getMessageId() {
-        return PortMessageHandler.PORT_ID;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

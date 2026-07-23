@@ -13,14 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.protocol.handler;
 
 import bt.net.buffer.ByteBufferView;
 import bt.protocol.Bitfield;
 import bt.protocol.DecodingContext;
 import bt.protocol.EncodingContext;
-
 import java.nio.ByteBuffer;
 
 public final class BitfieldHandler extends UniqueMessageHandler<Bitfield> {
@@ -31,30 +29,23 @@ public final class BitfieldHandler extends UniqueMessageHandler<Bitfield> {
 
     @Override
     public int doDecode(DecodingContext context, ByteBufferView buffer) {
-        return decodeBitfield(context, buffer, buffer.remaining());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean doEncode(EncodingContext context, Bitfield message, ByteBuffer buffer) {
-        if (buffer.remaining() < message.getBitfield().length) {
-            return false;
-        }
-        buffer.put(message.getBitfield());
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // bitfield: <len=0001+X><id=5><bitfield>
     private static int decodeBitfield(DecodingContext context, ByteBufferView buffer, int length) {
-
         int consumed = 0;
-
         if (buffer.remaining() >= length) {
             byte[] bitfield = new byte[length];
             buffer.get(bitfield);
             context.setMessage(new Bitfield(bitfield));
             consumed = length;
         }
-
         return consumed;
     }
 }

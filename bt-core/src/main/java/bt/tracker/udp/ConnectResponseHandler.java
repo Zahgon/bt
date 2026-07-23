@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.tracker.udp;
 
 import bt.BtException;
@@ -24,16 +23,16 @@ class ConnectResponseHandler implements UdpTrackerResponseHandler<Session> {
     private static final ConnectResponseHandler instance = new ConnectResponseHandler();
 
     public static ConnectResponseHandler handler() {
-        return instance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Session onSuccess(byte[] data) {
-        return new Session(Protocols.readLong(data, 0));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Session onError(String message) {
-        throw new BtException("Tracker returned error for connect request: " + message);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

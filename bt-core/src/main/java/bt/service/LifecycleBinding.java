@@ -13,11 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.service;
 
 import bt.runtime.Config;
-
 import java.time.Duration;
 import java.util.Objects;
 import java.util.Optional;
@@ -27,15 +25,14 @@ import java.util.Optional;
  */
 public class LifecycleBinding {
 
-    /**
-     * @since 1.1
-     */
     public static Builder bind(Runnable r) {
-        return new Builder(r);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Optional<String> description;
+
     private Runnable r;
+
     private boolean async;
 
     private LifecycleBinding(String description, Runnable r, boolean async) {
@@ -44,25 +41,16 @@ public class LifecycleBinding {
         this.async = async;
     }
 
-    /**
-     * @since 1.1
-     */
     public Optional<String> getDescription() {
-        return description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @since 1.1
-     */
     public Runnable getRunnable() {
-        return r;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @since 1.1
-     */
     public boolean isAsync() {
-        return async;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -71,38 +59,25 @@ public class LifecycleBinding {
     public static class Builder {
 
         private Runnable r;
+
         private String description;
+
         private boolean async;
 
         private Builder(Runnable r) {
             this.r = Objects.requireNonNull(r);
         }
 
-        /**
-         * @param description Human-readable description
-         * @since 1.1
-         */
         public Builder description(String description) {
-            this.description = Objects.requireNonNull(description);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Mark this binding for asynchronous execution
-         *
-         * @see Config#setShutdownHookTimeout(Duration)
-         * @since 1.1
-         */
         public Builder async() {
-            this.async = true;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * @since 1.1
-         */
         public LifecycleBinding build() {
-            return new LifecycleBinding(description, r, async);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

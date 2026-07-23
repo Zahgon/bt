@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.protocol.extended;
 
 import bt.protocol.Message;
@@ -28,6 +27,6 @@ public class ExtendedMessage implements Message {
 
     @Override
     public Integer getMessageId() {
-        return ExtendedProtocol.EXTENDED_MESSAGE_ID;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

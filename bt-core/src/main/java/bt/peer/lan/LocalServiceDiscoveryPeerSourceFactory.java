@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.peer.lan;
 
 import bt.BufferingMap;
@@ -27,7 +26,6 @@ import bt.service.LifecycleBinding;
 import com.google.inject.Inject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.net.InetSocketAddress;
 import java.net.SocketAddress;
 import java.nio.ByteBuffer;
@@ -37,30 +35,29 @@ import java.util.HashSet;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
-
 import static bt.peer.lan.Cookie.sameValue;
 
 /**
  * @since 1.6
  */
 public class LocalServiceDiscoveryPeerSourceFactory implements PeerSourceFactory {
+
     private static final Logger LOGGER = LoggerFactory.getLogger(LocalServiceDiscoveryPeerSourceFactory.class);
 
     private final ByteBuffer receiveBuffer;
+
     private final Collection<AnnounceGroupChannel> groupChannels;
+
     private final Cookie cookie;
+
     private final BufferingMap<TorrentId, Peer> collectedPeers;
 
     @Inject
-    public LocalServiceDiscoveryPeerSourceFactory(Collection<AnnounceGroupChannel> groupChannels,
-                                                  IRuntimeLifecycleBinder lifecycleBinder,
-                                                  Cookie cookie,
-                                                  LocalServiceDiscoveryConfig config) {
+    public LocalServiceDiscoveryPeerSourceFactory(Collection<AnnounceGroupChannel> groupChannels, IRuntimeLifecycleBinder lifecycleBinder, Cookie cookie, LocalServiceDiscoveryConfig config) {
         this.receiveBuffer = createBuffer(config);
         this.groupChannels = groupChannels;
         this.cookie = cookie;
         this.collectedPeers = new BufferingMap<>(HashSet::new);
-
         // do not enable LSD if there are no groups to join
         if (groupChannels.size() > 0) {
             schedulePeriodicPeerCollection(lifecycleBinder);
@@ -81,27 +78,22 @@ public class LocalServiceDiscoveryPeerSourceFactory implements PeerSourceFactory
     private void collectPeers() {
         groupChannels.forEach(channel -> {
             receiveBuffer.clear();
-
             SocketAddress remoteAddress = null;
             try {
                 remoteAddress = channel.receive(receiveBuffer);
             } catch (Exception e) {
                 LOGGER.error("Failed to receive LSD announce", e);
             }
-
             if (remoteAddress == null) {
                 return;
             }
-
             receiveBuffer.flip();
-
             AnnounceMessage message = null;
             try {
                 message = AnnounceMessage.readFrom(receiveBuffer);
             } catch (Exception e) {
                 LOGGER.error("Failed to parse message", e);
             }
-
             if (message != null) {
                 // ignore our own cookie
                 if (!sameValue(cookie, message.getCookie())) {
@@ -121,21 +113,6 @@ public class LocalServiceDiscoveryPeerSourceFactory implements PeerSourceFactory
 
     @Override
     public PeerSource getPeerSource(TorrentId torrentId) {
-        return new PeerSource() {
-            private boolean updated;
-
-            @Override
-            public boolean update() {
-                updated = collectedPeers.containsKey(torrentId);
-                return updated;
-            }
-
-            @Override
-            public Collection<Peer> getPeers() {
-                Collection<Peer> peers = updated ? collectedPeers.removeCopy(torrentId) : Collections.emptyList();
-                updated = false;
-                return peers;
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

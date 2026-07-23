@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt;
 
 import java.util.Collection;
@@ -35,6 +34,7 @@ import java.util.function.Supplier;
 public class BufferingMap<K, E> {
 
     private final ConcurrentMap<K, Collection<E>> m;
+
     private final Supplier<? extends Collection<E>> valueSupplier;
 
     /**
@@ -46,43 +46,15 @@ public class BufferingMap<K, E> {
         this.valueSupplier = valueSupplier;
     }
 
-    /**
-     * @since 1.6
-     */
     public synchronized boolean containsKey(K key) {
-        Collection<E> values = m.get(key);
-        return values != null && values.size() > 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add a new element into the corresponding bucket
-     * (a new bucket will be created, if mapping for this key does not exist yet).
-     *
-     * @since 1.6
-     */
     public synchronized void add(K key, E element) {
-        Collection<E> values = m.computeIfAbsent(key, it -> valueSupplier.get());
-        values.add(element);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Remove and return all elements for a given key.
-     *
-     * @since 1.6
-     */
     public synchronized Collection<E> removeCopy(K key) {
-        Collection<E> copy;
-
-        Collection<E> values = m.get(key);
-        if (values == null) {
-            copy = Collections.emptySet();
-        } else {
-            copy = valueSupplier.get();
-            if (values.size() > 0) {
-                copy.addAll(values);
-                values.clear();
-            }
-        }
-        return copy;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

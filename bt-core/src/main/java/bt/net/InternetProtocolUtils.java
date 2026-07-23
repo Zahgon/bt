@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.net;
 
 import java.net.InetAddress;
@@ -25,50 +24,24 @@ import java.net.StandardProtocolFamily;
  * @since 1.6
  */
 public class InternetProtocolUtils {
+
     private static final int IP4_BYTES = 4;
+
     private static final int IP6_BYTES = 16;
 
-    /**
-     * @return {@link StandardProtocolFamily#INET} for IPv4 address or {@link StandardProtocolFamily#INET6} for IPv6 address
-     * @throws IllegalArgumentException if the address is neither IPv4 or IPv6
-     * @since 1.6
-     */
     public static ProtocolFamily getProtocolFamily(InetAddress address) {
-        if (address.getAddress().length == IP4_BYTES) {
-            return StandardProtocolFamily.INET;
-        } else if (address.getAddress().length == IP6_BYTES) {
-            return StandardProtocolFamily.INET6;
-        } else {
-            throw new IllegalArgumentException("Can't determine protocol family for address: " + address);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @since 1.6
-     */
     public static boolean isIP4(InetSocketAddress address) {
-        return getProtocolFamily(address.getAddress()) == StandardProtocolFamily.INET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @since 1.6
-     */
     public static boolean isIP6(InetSocketAddress address) {
-        return getProtocolFamily(address.getAddress()) == StandardProtocolFamily.INET6;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns {@link InetAddress#toString()} without the hostname part and forward slash.
-     *
-     * @since 1.6
-     */
     public static String getLiteralIP(InetAddress address) {
-        String s = address.toString();
-        int k = s.indexOf('/');
-        if (k >= 0) {
-            // slash is never the last character
-            s = s.substring(k + 1);
-        }
-        return s;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

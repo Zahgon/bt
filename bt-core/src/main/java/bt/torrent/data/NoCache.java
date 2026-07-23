@@ -13,14 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.torrent.data;
 
 import bt.data.DataRange;
 import bt.metainfo.TorrentId;
 import bt.torrent.TorrentRegistry;
 import com.google.inject.Inject;
-
 import java.nio.ByteBuffer;
 
 @SuppressWarnings("unused")
@@ -35,25 +33,6 @@ public class NoCache implements BlockCache {
 
     @Override
     public BlockReader get(TorrentId torrentId, int pieceIndex, int offset, int length) {
-        DataRange data = torrentRegistry.getDescriptor(torrentId).get()
-                .getDataDescriptor()
-                .getChunkDescriptors().get(pieceIndex)
-                .getData();
-
-        return new BlockReader() {
-            @Override
-            public boolean readTo(ByteBuffer buffer) {
-                int bufferRemaining = buffer.remaining();
-                if (!data.getSubrange(offset, length)
-                        .getBytes(buffer)) {
-                    throw new IllegalStateException("Failed to read data to buffer:" +
-                            " piece index {" + pieceIndex + "}," +
-                            " offset {" + offset + "}," +
-                            " length: {" + length + "}," +
-                            " buffer space {" + bufferRemaining + "}");
-                }
-                return true;
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

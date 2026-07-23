@@ -13,24 +13,23 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.tracker;
 
 import bt.BtException;
 import bt.module.TrackerFactories;
 import com.google.inject.Inject;
-
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 
 /**
- *<p><b>Note that this class implements a service.
- * Hence, is not a part of the public API and is a subject to change.</b></p>
+ * <p><b>Note that this class implements a service.
+ *  Hence, is not a part of the public API and is a subject to change.</b></p>
  */
 public class TrackerService implements ITrackerService {
 
     private final Map<String, TrackerFactory> trackerFactories;
+
     private final ConcurrentMap<String, Tracker> knownTrackers;
 
     @Inject
@@ -41,21 +40,17 @@ public class TrackerService implements ITrackerService {
 
     @Override
     public boolean isSupportedProtocol(String trackerUrl) {
-        return trackerFactories.containsKey(getProtocol(trackerUrl));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Tracker getTracker(String trackerUrl) {
-        return getOrCreateTracker(trackerUrl);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Tracker getTracker(AnnounceKey announceKey) {
-        if (announceKey.isMultiKey()) {
-            return new MultiTracker(this, announceKey);
-        } else {
-            return getOrCreateTracker(announceKey.getTrackerUrl());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Tracker getOrCreateTracker(String trackerUrl) {

@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.tracker.http;
 
 import bt.BtException;
@@ -24,7 +23,6 @@ import org.apache.http.StatusLine;
 import org.apache.http.client.ResponseHandler;
 import org.apache.http.entity.ContentType;
 import org.apache.http.util.EntityUtils;
-
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.nio.charset.Charset;
@@ -33,6 +31,7 @@ import java.nio.charset.StandardCharsets;
 class CommonsHttpResponseHandler implements ResponseHandler<TrackerResponse> {
 
     private Charset defaultHttpCharset;
+
     private HttpResponseHandler httpResponseHandler;
 
     CommonsHttpResponseHandler(HttpResponseHandler httpResponseHandler) {
@@ -42,40 +41,6 @@ class CommonsHttpResponseHandler implements ResponseHandler<TrackerResponse> {
 
     @Override
     public TrackerResponse handleResponse(HttpResponse response) {
-
-        final StatusLine statusLine = response.getStatusLine();
-        final HttpEntity entity = response.getEntity();
-        if (statusLine.getStatusCode() >= 300) {
-            try {
-                EntityUtils.consume(entity);
-            } catch (IOException e) {
-                // do nothing...
-            }
-            return TrackerResponse.exceptional(new BtException(
-                    "Tracker returned error (" + statusLine.getStatusCode() + ": "
-                            + statusLine.getReasonPhrase() + ")"));
-        }
-
-        if (entity == null) {
-            return TrackerResponse.exceptional(new BtException("Tracker response is empty"));
-        } else {
-            try {
-
-                Charset charset = null;
-                ContentType contentType = ContentType.get(entity);
-                if (contentType != null) {
-                    charset = contentType.getCharset();
-                }
-                if (charset == null) {
-                    charset = defaultHttpCharset;
-                }
-
-                ByteArrayOutputStream bytes = new ByteArrayOutputStream();
-                entity.writeTo(bytes);
-                return httpResponseHandler.handleResponse(bytes.toByteArray(), charset);
-            } catch (IOException e) {
-                return TrackerResponse.exceptional(new BtException("Failed to read tracker response", e));
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

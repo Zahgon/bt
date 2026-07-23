@@ -13,12 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.net;
 
 import bt.peer.PeerOptions;
 import com.google.common.base.MoreObjects;
-
 import java.net.InetAddress;
 import java.util.Objects;
 import java.util.Optional;
@@ -32,7 +30,9 @@ public class InetPeer implements Peer {
     public static final int UNKNOWN_PORT = -1;
 
     private final Supplier<InetAddress> addressSupplier;
+
     private volatile int port;
+
     private final Optional<PeerId> peerId;
 
     private final PeerOptions options;
@@ -46,36 +46,31 @@ public class InetPeer implements Peer {
 
     @Override
     public InetAddress getInetAddress() {
-        return addressSupplier.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isPortUnknown() {
-        return (port == UNKNOWN_PORT);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getPort() {
-        return port;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<PeerId> getPeerId() {
-        return peerId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public PeerOptions getOptions() {
-        return options;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setPort(int newPort) {
-        checkPort(newPort);
-        if (port != UNKNOWN_PORT && port != newPort) {
-            throw new IllegalStateException("Port already set to: " + port + "." +
-                    " Attempted to update to: " + newPort);
-        }
-        port = newPort;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static void checkPort(int port) {
@@ -86,47 +81,41 @@ public class InetPeer implements Peer {
 
     @Override
     public String toString() {
-        MoreObjects.ToStringHelper builder = MoreObjects.toStringHelper(this)
-                .add("address", addressSupplier.get())
-                .add("port", port);
-
-        peerId.ifPresent(id -> builder.add("peerId", id));
-
-        return builder.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder(InetPeerAddress holder) {
-        int port = holder.getPort();
-        checkPort(port);
-        return new Builder(holder::getAddress, port);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder(InetAddress address, int port) {
-        checkPort(port);
-        return new Builder(() -> address, port);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder(InetAddress address) {
-        return new Builder(() -> address, UNKNOWN_PORT);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static InetPeer build(InetPeerAddress peerAddress) {
-        return builder(peerAddress).build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static InetPeer build(InetAddress address, int port) {
-        return builder(address, port).build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static InetPeer build(InetAddress address) {
-        return builder(address).build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder {
 
         private final Supplier<InetAddress> addressSupplier;
+
         private final int port;
+
         private PeerId peerId;
+
         private PeerOptions options;
 
         private Builder(Supplier<InetAddress> addressSupplier, int port) {
@@ -135,19 +124,15 @@ public class InetPeer implements Peer {
         }
 
         public Builder peerId(PeerId peerId) {
-            this.peerId = Objects.requireNonNull(peerId);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder options(PeerOptions options) {
-            this.options = Objects.requireNonNull(options);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public InetPeer build() {
-            PeerOptions options = (this.options == null) ?
-                    PeerOptions.defaultOptions() : this.options;
-            return new InetPeer(addressSupplier, port, peerId, options);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

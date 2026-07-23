@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.processor.torrent;
 
 import bt.data.LocalBitfield;
@@ -30,12 +29,12 @@ import bt.torrent.selector.PrioritizedPieceSelector;
 import bt.torrent.selector.ValidatingSelector;
 
 public class ChooseFilesStage<C extends TorrentContext> extends TerminateOnErrorProcessingStage<C> {
+
     private TorrentRegistry torrentRegistry;
+
     private Config config;
 
-    public ChooseFilesStage(ProcessingStage<C> next,
-                            TorrentRegistry torrentRegistry,
-                            Config config) {
+    public ChooseFilesStage(ProcessingStage<C> next, TorrentRegistry torrentRegistry, Config config) {
         super(next);
         this.torrentRegistry = torrentRegistry;
         this.config = config;
@@ -43,25 +42,10 @@ public class ChooseFilesStage<C extends TorrentContext> extends TerminateOnError
 
     @Override
     protected void doExecute(C context) {
-        Torrent torrent = context.getTorrent().get();
-        TorrentDescriptor descriptor = torrentRegistry.getDescriptor(torrent.getTorrentId()).get();
-
-        FilePiecePriorityMapper piecePriorityMapper = FilePiecePriorityMapper.createPiecePriorityMapper(
-                descriptor.getDataDescriptor(), torrent.getFiles(), context.getFileSelector().orElse(null));
-
-        LocalBitfield bitfield = descriptor.getDataDescriptor().getBitfield();
-        ValidatingSelector selector = wrapAndInitSelector(context.getPieceSelector(), bitfield, piecePriorityMapper);
-        BitfieldBasedStatistics pieceStatistics = context.getPieceStatistics();
-        Assignments assignments = new Assignments(bitfield, selector, pieceStatistics, config);
-
-        bitfield.setSkippedPieces(piecePriorityMapper.getSkippedPieces());
-        context.setAllNonSkippedFiles(piecePriorityMapper.getAllFilesToDownload());
-        context.setAssignments(assignments);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private ValidatingSelector wrapAndInitSelector(PrioritizedPieceSelector selector,
-                                                   LocalBitfield localBitfield,
-                                                   FilePiecePriorityMapper piecePriorityMapper) {
+    private ValidatingSelector wrapAndInitSelector(PrioritizedPieceSelector selector, LocalBitfield localBitfield, FilePiecePriorityMapper piecePriorityMapper) {
         selector.initSelector(localBitfield.getPiecesTotal());
         // only set the priority of the pieces if they were not yet set. If they have been set it means
         // that something externally updated pieces priority and we shouldn't overwrite it at this stage.
@@ -71,6 +55,6 @@ public class ChooseFilesStage<C extends TorrentContext> extends TerminateOnError
 
     @Override
     public ProcessingEvent after() {
-        return ProcessingEvent.FILES_CHOSEN;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

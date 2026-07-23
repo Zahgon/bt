@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.peer.lan;
 
 import java.net.InetSocketAddress;
@@ -27,6 +26,7 @@ import java.util.Objects;
 public class AnnounceGroup {
 
     private final InetSocketAddress address;
+
     private final int timeToLive;
 
     /**
@@ -47,17 +47,11 @@ public class AnnounceGroup {
         this.timeToLive = timeToLive;
     }
 
-    /**
-     * @since 1.6
-     */
     public InetSocketAddress getAddress() {
-        return address;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @since 1.6
-     */
     public int getTimeToLive() {
-        return timeToLive;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

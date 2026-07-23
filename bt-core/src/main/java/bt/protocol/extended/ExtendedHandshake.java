@@ -13,14 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.protocol.extended;
 
 import bt.BtException;
 import bt.bencoding.model.BEObject;
 import bt.bencoding.types.BEInteger;
 import bt.bencoding.types.BEMap;
-
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
@@ -47,22 +45,21 @@ public final class ExtendedHandshake extends ExtendedMessage {
     public static final String MESSAGE_TYPE_MAPPING_KEY = "m";
 
     public static final String ENCRYPTION_PROPERTY = "e";
+
     public static final String TCPPORT_PROPERTY = "p";
+
     public static final String VERSION_PROPERTY = "v";
 
-    /**
-     * @since 1.0
-     */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Map<String, BEObject<?>> data;
+
     private Set<String> supportedMessageTypes;
 
     ExtendedHandshake(Map<String, BEObject<?>> data) {
         this.data = Collections.unmodifiableMap(data);
-
         BEMap supportedMessageTypes = (BEMap) data.get(MESSAGE_TYPE_MAPPING_KEY);
         if (supportedMessageTypes != null) {
             this.supportedMessageTypes = Collections.unmodifiableSet(supportedMessageTypes.getValue().keySet());
@@ -71,34 +68,21 @@ public final class ExtendedHandshake extends ExtendedMessage {
         }
     }
 
-    /**
-     * @return Payload of this extended handshake.
-     * @since 1.0
-     */
     public Map<String, BEObject<?>> getData() {
-        return data;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return TCP port or null, if absent in message data
-     * @since 1.9
-     */
     public BEInteger getPort() {
-        return (BEInteger) data.get(TCPPORT_PROPERTY);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return Set of message type names, that are specified
-     *         in this handshake's message type mapping.
-     * @since 1.0
-     */
     public Set<String> getSupportedMessageTypes() {
-        return supportedMessageTypes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "[" + this.getClass().getSimpleName() + "] supported messages {" + supportedMessageTypes + "}, data {" + data + "}";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -111,6 +95,7 @@ public final class ExtendedHandshake extends ExtendedMessage {
     public static class Builder {
 
         private Map<String, BEObject<?>> messageTypeMap;
+
         private Map<String, BEObject<?>> data;
 
         private Builder() {
@@ -118,46 +103,15 @@ public final class ExtendedHandshake extends ExtendedMessage {
         }
 
         public Builder property(String name, BEObject<?> value) {
-            Objects.requireNonNull(name);
-            if (MESSAGE_TYPE_MAPPING_KEY.equals(name)) {
-                throw new IllegalArgumentException("Property name is reserved: " + MESSAGE_TYPE_MAPPING_KEY);
-            }
-
-            Objects.requireNonNull(value);
-            data.put(name, value);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Adds a mapping between message type name and its' numeric ID.
-         *
-         * @param typeName Message type name
-         * @param typeId Numeric message type ID
-         * @since 1.0
-         */
         public Builder addMessageType(String typeName, Integer typeId) {
-
-            if (messageTypeMap == null) {
-                messageTypeMap = new HashMap<>();
-            }
-
-            if (messageTypeMap.containsKey(Objects.requireNonNull(typeName))) {
-                throw new BtException("Message type already defined: " + typeName);
-            }
-
-            messageTypeMap.put(typeName, new BEInteger(typeId));
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * @since 1.0
-         */
         public ExtendedHandshake build() {
-
-            if (messageTypeMap != null) {
-                data.put(MESSAGE_TYPE_MAPPING_KEY, new BEMap(messageTypeMap));
-            }
-            return new ExtendedHandshake(data);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

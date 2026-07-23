@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.torrent.messaging;
 
 import bt.net.ConnectionKey;
@@ -24,7 +23,6 @@ import bt.protocol.Message;
 import bt.protocol.NotInterested;
 import bt.protocol.Piece;
 import bt.protocol.Unchoke;
-
 import java.util.Deque;
 import java.util.concurrent.LinkedBlockingDeque;
 import java.util.function.Consumer;
@@ -41,12 +39,15 @@ class RoutingPeerWorker implements PeerWorker {
     private ConnectionState connectionState;
 
     private MessageRouter router;
+
     private MessageContext context;
 
     private Deque<Message> outgoingMessages;
 
     private Choker choker;
+
     private Consumer<Message> onUpdateConnection = this::postMessage;
+
     private Consumer<Message> onGet = this::postMessage;
 
     public RoutingPeerWorker(ConnectionKey connectionKey, MessageRouter router) {
@@ -59,13 +60,12 @@ class RoutingPeerWorker implements PeerWorker {
 
     @Override
     public ConnectionState getConnectionState() {
-        return connectionState;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void accept(Message message) {
-        router.consume(message, context);
-        updateConnection();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void postMessage(Message message) {
@@ -92,21 +92,14 @@ class RoutingPeerWorker implements PeerWorker {
 
     @Override
     public Message get() {
-        if (outgoingMessages.isEmpty()) {
-            router.produce(onGet, context);
-            updateConnection();
-        }
-        return postProcessOutgoingMessage(outgoingMessages.poll());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Message postProcessOutgoingMessage(Message message) {
-
         if (message == null) {
             return null;
         }
-
         Class<? extends Message> messageType = message.getClass();
-
         if (Piece.class.equals(messageType)) {
             Piece piece = (Piece) message;
             // check that peer hadn't sent cancel while we were preparing the requested block
@@ -129,16 +122,11 @@ class RoutingPeerWorker implements PeerWorker {
         if (Unchoke.class.equals(messageType)) {
             connectionState.setShouldChoke(false);
         }
-
         return message;
     }
 
     private boolean isCancelled(Piece piece) {
-
-        int pieceIndex = piece.getPieceIndex(),
-                offset = piece.getOffset(),
-                length = piece.getLength();
-
+        int pieceIndex = piece.getPieceIndex(), offset = piece.getOffset(), length = piece.getLength();
         return connectionState.getCancelledPeerRequests().remove(Mapper.mapper().buildKey(pieceIndex, offset, length));
     }
 

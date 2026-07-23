@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.peerexchange;
 
 import bt.bencoding.serializers.BEParser;
@@ -22,7 +21,6 @@ import bt.net.buffer.ByteBufferView;
 import bt.protocol.DecodingContext;
 import bt.protocol.EncodingContext;
 import bt.protocol.handler.MessageHandler;
-
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.nio.ByteBuffer;
@@ -39,42 +37,21 @@ class PeerExchangeMessageHandler implements MessageHandler<PeerExchange> {
 
     @Override
     public Collection<Class<? extends PeerExchange>> getSupportedTypes() {
-        return supportedTypes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Class<PeerExchange> readMessageType(ByteBufferView buffer) {
-        return PeerExchange.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int decode(DecodingContext context, ByteBufferView buffer) {
-
-        byte[] payload = new byte[buffer.remaining()];
-        buffer.get(payload);
-        try (BEParser parser = new BEParser(payload)) {
-            BEMap messageContent = parser.readMap();
-            PeerExchange message = PeerExchange.parse(messageContent);
-            context.setMessage(message);
-            return messageContent.getContent().length;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean encode(EncodingContext context, PeerExchange message, ByteBuffer buffer) {
-        ByteArrayOutputStream bos = new ByteArrayOutputStream();
-        try {
-            message.writeTo(bos);
-        } catch (IOException e) {
-            // can't happen
-        }
-
-        byte[] payload = bos.toByteArray();
-        if (buffer.remaining() < payload.length) {
-            return false;
-        }
-
-        buffer.put(payload);
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

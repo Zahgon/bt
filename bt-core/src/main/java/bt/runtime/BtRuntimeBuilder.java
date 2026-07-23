@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.runtime;
 
 import bt.BtException;
@@ -29,7 +28,6 @@ import com.google.inject.Module;
 import com.google.inject.util.Modules;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
@@ -52,13 +50,17 @@ public class BtRuntimeBuilder {
     private static final Logger LOGGER = LoggerFactory.getLogger(BtRuntimeBuilder.class);
 
     private Config config;
+
     private Collection<BtModuleProvider> customProviders;
 
     private boolean shouldDisableAutomaticShutdown;
+
     private boolean shouldAutoLoadModules;
+
     private boolean shouldDisableStandardExtensions;
 
     private boolean shouldDisablePeerExchange = false;
+
     private boolean shouldDisableLocalServiceDiscovery = false;
 
     /**
@@ -80,153 +82,66 @@ public class BtRuntimeBuilder {
         this.config = Objects.requireNonNull(config, "Missing runtime config");
     }
 
-    /**
-     * Set runtime config.
-     *
-     * @since 1.4
-     */
     public BtRuntimeBuilder config(Config config) {
-        this.config = Objects.requireNonNull(config, "Missing runtime config");
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get this builder's config.
-     *
-     * @return Runtime config
-     * @since 1.0
-     */
     public Config getConfig() {
-        return config;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Contribute an extra module into the runtime.
-     *
-     * @since 1.0
-     */
     public BtRuntimeBuilder module(Module adapter) {
-        Objects.requireNonNull(adapter);
-        if (customProviders == null) {
-            customProviders = new ArrayList<>();
-        }
-        customProviders.add(() -> adapter);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Contribute an extra module into the runtime.
-     *
-     * @since 1.1
-     */
     public BtRuntimeBuilder module(Class<? extends Module> adapterType) {
-        Objects.requireNonNull(adapterType);
-        if (customProviders == null) {
-            customProviders = new ArrayList<>();
-        }
-        customProviders.add(() -> {
-            try {
-                return adapterType.newInstance();
-            } catch (Exception e) {
-                throw new BtException("Failed to instantiate custom module: " + adapterType.getName(), e);
-            }
-        });
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Disable automatic runtime shutdown, when all clients have been stopped.
-     *
-     * @since 1.0
-     */
     public BtRuntimeBuilder disableAutomaticShutdown() {
-        this.shouldDisableAutomaticShutdown = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * If this option is set, Bt will use the service loading mechanism
-     * to load any modules that are available on application's classpath.
-     * <p>
-     * To support auto-loading a module should expose {@link BtModuleProvider} provider.
-     * Auto-loaded modules will be used in default configuration.
-     *
-     * @since 1.1
-     */
     public BtRuntimeBuilder autoLoadModules() {
-        this.shouldAutoLoadModules = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * If this options is set, Bt will not automatically load standard extensions, such as PEX or LSD.
-     * May be used to selectively enable only a subset of standard extensions.
-     *
-     * @since 1.6
-     */
     public BtRuntimeBuilder disableStandardExtensions() {
-        this.shouldDisableStandardExtensions = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * If this options is set, Bt will not automatically load standard extension {@link PeerExchangeModule}
-     *
-     * @since 1.10
-     */
     public BtRuntimeBuilder disablePeerExchange() {
-        this.shouldDisablePeerExchange = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * If this options is set, Bt will not automatically load standard extension {@link LocalServiceDiscoveryModule}
-     *
-     * @since 1.10
-     */
     public BtRuntimeBuilder disableLocalServiceDiscovery() {
-        this.shouldDisableLocalServiceDiscovery = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @since 1.0
-     */
     public BtRuntime build() {
-        Injector injector = createInjector();
-        Config config = Objects.requireNonNull(injector.getInstance(Config.class), "Missing config binding");
-        BtRuntime runtime = new BtRuntime(injector, config);
-        if (shouldDisableAutomaticShutdown) {
-            runtime.disableAutomaticShutdown();
-        }
-        return runtime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Injector createInjector() {
         Map<Class<? extends Module>, Module> standardModules = mapByClass(collectModules(standardProviders()));
-
         Map<Class<? extends Module>, Module> standardExtensions;
         if (shouldDisableStandardExtensions) {
             standardExtensions = new HashMap<>();
         } else {
             standardExtensions = mapByClass(collectModules(standardExtensionProviders()));
         }
-
         Map<Class<? extends Module>, Module> autoLoadedModules;
         if (shouldAutoLoadModules) {
             autoLoadedModules = mapByClass(collectModules(autoLoadedProviders()));
         } else {
             autoLoadedModules = new HashMap<>();
         }
-
         Map<Class<? extends Module>, Module> customModules = mapByClass(collectModules(customProviders()));
-
         standardExtensions.forEach((k, v) -> {
             if (!autoLoadedModules.containsKey(k) && !customModules.containsKey(k)) {
                 LOGGER.info("Loading standard extension module {}", k.getName());
             }
         });
-
         customModules.forEach((k, v) -> {
             boolean overridesStandardModule = standardModules.containsKey(k);
             boolean overridesStandardExtension = standardExtensions.containsKey(k);
@@ -238,7 +153,6 @@ public class BtRuntimeBuilder {
                 LOGGER.info("Loading module {}", k.getName());
             }
         });
-
         autoLoadedModules.forEach((k, v) -> {
             boolean overridesStandardModule = standardModules.containsKey(k);
             boolean overridesStandardExtension = standardExtensions.containsKey(k);
@@ -246,42 +160,23 @@ public class BtRuntimeBuilder {
             if (!overridenByCustomModule) {
                 if (overridesStandardModule || overridesStandardExtension) {
                     // don't log if there is a custom module, that will override the auto-loaded version
-                    LOGGER.info("Overriding standard " + (overridesStandardModule ? "module" : "extension") +
-                            " {} with auto-loaded version", k.getName());
+                    LOGGER.info("Overriding standard " + (overridesStandardModule ? "module" : "extension") + " {} with auto-loaded version", k.getName());
                 } else {
                     LOGGER.info("Auto-loading module {} with default configuration", k.getName());
                 }
             }
         });
-
-        return createInjector(
-                standardModules,
-                standardExtensions,
-                autoLoadedModules,
-                customModules);
+        return createInjector(standardModules, standardExtensions, autoLoadedModules, customModules);
     }
 
-    private Injector createInjector(
-            Map<Class<? extends Module>, Module> standardModules,
-            Map<Class<? extends Module>, Module> standardExtensions,
-            Map<Class<? extends Module>, Module> autoLoadedModules,
-            Map<Class<? extends Module>, Module> customModules) {
-
-        Module combinedModule = Stream.of(standardModules, standardExtensions, autoLoadedModules, customModules)
-                .sequential()
-                .filter(map -> !map.isEmpty())
-                .map(map -> Modules.combine(map.values()))
-                .reduce(null, (m1, m2) -> (m1 == null) ? m2 : Modules.override(m1).with(m2));
-
+    private Injector createInjector(Map<Class<? extends Module>, Module> standardModules, Map<Class<? extends Module>, Module> standardExtensions, Map<Class<? extends Module>, Module> autoLoadedModules, Map<Class<? extends Module>, Module> customModules) {
+        Module combinedModule = Stream.of(standardModules, standardExtensions, autoLoadedModules, customModules).sequential().filter(map -> !map.isEmpty()).map(map -> Modules.combine(map.values())).reduce(null, (m1, m2) -> (m1 == null) ? m2 : Modules.override(m1).with(m2));
         return Guice.createInjector(combinedModule);
     }
 
     @SafeVarargs
     private final Collection<Module> collectModules(Collection<BtModuleProvider>... providers) {
-        return Arrays.stream(providers)
-                .flatMap(Collection::stream)
-                .map(BtModuleProvider::module)
-                .collect(Collectors.toList());
+        return Arrays.stream(providers).flatMap(Collection::stream).map(BtModuleProvider::module).collect(Collectors.toList());
     }
 
     private <T> Map<Class<? extends T>, T> mapByClass(Collection<T> collection) {
@@ -318,17 +213,12 @@ public class BtRuntimeBuilder {
         if (customProviders == null) {
             return Collections.emptyList();
         } else {
-            return customProviders.stream()
-                    .map(BtRuntimeBuilder::nullCheckingProvider)
-                    .collect(Collectors.toList());
+            return customProviders.stream().map(BtRuntimeBuilder::nullCheckingProvider).collect(Collectors.toList());
         }
     }
 
     private Collection<BtModuleProvider> autoLoadedProviders() {
-        return StreamSupport
-                .stream(ServiceLoader.load(BtModuleProvider.class).spliterator(), false)
-                .map(BtRuntimeBuilder::nullCheckingProvider)
-                .collect(Collectors.toList());
+        return StreamSupport.stream(ServiceLoader.load(BtModuleProvider.class).spliterator(), false).map(BtRuntimeBuilder::nullCheckingProvider).collect(Collectors.toList());
     }
 
     private static BtModuleProvider nullCheckingProvider(BtModuleProvider provider) {

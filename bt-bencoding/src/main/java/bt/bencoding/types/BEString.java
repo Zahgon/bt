@@ -13,14 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.bencoding.types;
 
 import bt.bencoding.BEType;
 import bt.bencoding.model.BEObject;
 import bt.bencoding.serializers.BEEncoder;
 import com.google.common.base.Suppliers;
-
 import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
@@ -33,7 +31,9 @@ import java.util.function.Supplier;
  * @since 1.0
  */
 public class BEString implements BEObject<byte[]> {
+
     private static final BEEncoder ENCODER = BEEncoder.encoder();
+
     private final byte[] content;
 
     private final Supplier<String> stringValue;
@@ -55,48 +55,40 @@ public class BEString implements BEObject<byte[]> {
 
     @Override
     public BEType getType() {
-        return BEType.STRING;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public byte[] getContent() {
-        return content;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public byte[] getValue() {
-        return content;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void writeTo(OutputStream out) throws IOException {
-        ENCODER.encode(this, out);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getValueAsString() {
-        return new String(content, StandardCharsets.UTF_8);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Arrays.hashCode(content);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (!(obj instanceof BEString)) {
-            return false;
-        }
-
-        if (obj == this) {
-            return true;
-        }
-
-        return Arrays.equals(content, ((BEString) obj).getContent());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return stringValue.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

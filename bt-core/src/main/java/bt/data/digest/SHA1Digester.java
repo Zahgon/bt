@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.data.digest;
 
 public class SHA1Digester {
@@ -27,29 +26,16 @@ public class SHA1Digester {
     // https://man7.org/linux/man-pages/man2/posix_fadvise.2.html
     // https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/fcntl.2.html
     private static final int LINUX_DEFAULT_BUFFER_SIZE = 16 * 1024;
+
     private static final int OTHER_OS_DEFAULT_BUFFER_SIZE = 1 * 1024 * 1024;
 
-    public static final int DEFAULT_BUFFER_SIZE =
-            System.getProperty("os.name").contains("Linux") ? LINUX_DEFAULT_BUFFER_SIZE : OTHER_OS_DEFAULT_BUFFER_SIZE;
+    public static final int DEFAULT_BUFFER_SIZE = System.getProperty("os.name").contains("Linux") ? LINUX_DEFAULT_BUFFER_SIZE : OTHER_OS_DEFAULT_BUFFER_SIZE;
 
-    /**
-     * Creates a new Digester with a default buffer size
-     *
-     * @return a new Digester with a reasonable default buffer size
-     */
     public static Digester newDigester() {
-        return newDigester(DEFAULT_BUFFER_SIZE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a new Digester with a default step size
-     *
-     * @return a new Digester with a reasonable default step size
-     */
     public static Digester newDigester(int bufferSize) {
-        if (bufferSize <= 0) {
-            throw new IllegalArgumentException("Invalid bufferSize: " + bufferSize);
-        }
-        return new JavaSecurityDigester("SHA-1", bufferSize);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

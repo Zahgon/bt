@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.protocol.handler;
 
 import bt.net.buffer.ByteBufferView;
@@ -21,9 +20,7 @@ import bt.protocol.Cancel;
 import bt.protocol.DecodingContext;
 import bt.protocol.EncodingContext;
 import bt.protocol.InvalidMessageException;
-
 import java.nio.ByteBuffer;
-
 import static bt.protocol.Protocols.readInt;
 import static bt.protocol.Protocols.verifyPayloadHasLength;
 
@@ -35,48 +32,38 @@ public final class CancelHandler extends UniqueMessageHandler<Cancel> {
 
     @Override
     public int doDecode(DecodingContext context, ByteBufferView buffer) {
-        verifyPayloadHasLength(Cancel.class, 12, buffer.remaining());
-        return decodeCancel(context, buffer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean doEncode(EncodingContext context, Cancel message, ByteBuffer buffer) {
-        return writeCancel(message.getPieceIndex(), message.getOffset(), message.getLength(), buffer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // cancel: <len=0013><id=8><index><begin><length>
     private static boolean writeCancel(int pieceIndex, int offset, int length, ByteBuffer buffer) {
-
         if (pieceIndex < 0 || offset < 0 || length <= 0) {
-            throw new InvalidMessageException("Invalid arguments: pieceIndex (" + pieceIndex
-                    + "), offset (" + offset + "), length (" + length + ")");
+            throw new InvalidMessageException("Invalid arguments: pieceIndex (" + pieceIndex + "), offset (" + offset + "), length (" + length + ")");
         }
         if (buffer.remaining() < Integer.BYTES * 3) {
             return false;
         }
-
         buffer.putInt(pieceIndex);
         buffer.putInt(offset);
         buffer.putInt(length);
-
         return true;
     }
 
     private static int decodeCancel(DecodingContext context, ByteBufferView buffer) {
-
         int consumed = 0;
         int length = Integer.BYTES * 3;
-
         if (buffer.remaining() >= length) {
-
             int pieceIndex = readInt(buffer);
             int blockOffset = readInt(buffer);
             int blockLength = readInt(buffer);
-
             context.setMessage(new Cancel(pieceIndex, blockOffset, blockLength));
             consumed = length;
         }
-
         return consumed;
     }
 }

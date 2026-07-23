@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.torrent.messaging;
 
 import bt.event.EventSink;
@@ -36,7 +35,9 @@ import bt.torrent.annotation.Consumes;
 public class BitfieldConsumer {
 
     private bt.data.Bitfield bitfield;
+
     private BitfieldBasedStatistics pieceStatistics;
+
     private EventSink eventSink;
 
     public BitfieldConsumer(bt.data.Bitfield bitfield, BitfieldBasedStatistics pieceStatistics, EventSink eventSink) {
@@ -47,17 +48,11 @@ public class BitfieldConsumer {
 
     @Consumes
     public void consume(Bitfield bitfieldMessage, MessageContext context) {
-        ConnectionKey peer = context.getConnectionKey();
-        bt.data.PeerBitfield peerBitfield = new bt.data.PeerBitfield(bitfieldMessage.getBitfield(), BitOrder.LITTLE_ENDIAN, bitfield.getPiecesTotal());
-        pieceStatistics.addBitfield(peer, peerBitfield);
-        eventSink.firePeerBitfieldUpdated(context.getTorrentId(), peer, peerBitfield);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Consumes
     public void consume(Have have, MessageContext context) {
-        ConnectionKey peer = context.getConnectionKey();
-        pieceStatistics.addPiece(peer, have.getPieceIndex());
-        pieceStatistics.getPeerBitfield(peer).ifPresent(
-                bitfield -> eventSink.firePeerBitfieldUpdated(context.getTorrentId(), peer, bitfield));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

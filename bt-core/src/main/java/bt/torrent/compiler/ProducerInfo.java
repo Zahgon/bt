@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.torrent.compiler;
 
 import java.lang.invoke.MethodHandle;
@@ -23,10 +22,10 @@ class ProducerInfo {
     private MethodHandle handle;
 
     public MethodHandle getHandle() {
-        return handle;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setHandle(MethodHandle handle) {
-        this.handle = handle;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

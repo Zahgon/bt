@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.tracker;
 
 import bt.BtException;
@@ -21,7 +20,6 @@ import bt.net.InetPeer;
 import bt.net.Peer;
 import bt.peer.PeerOptions;
 import bt.protocol.crypto.EncryptionPolicy;
-
 import java.net.InetAddress;
 import java.net.UnknownHostException;
 import java.util.ArrayList;
@@ -57,7 +55,6 @@ public class CompactPeerInfo implements Iterable<Peer> {
          * @since 1.0
          */
         IPV4(4),
-
         /**
          * Internet Protocol v6
          *
@@ -71,19 +68,17 @@ public class CompactPeerInfo implements Iterable<Peer> {
             this.length = length;
         }
 
-        /**
-         * @return Address length in bytes
-         * @since 1.0
-         */
         public int length() {
-            return length;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     private static final int PORT_LENGTH = 2;
+
     private final int addressLength;
 
     private final byte[] peers;
+
     private final Optional<byte[]> cryptoFlags;
 
     private final List<Peer> peerList;
@@ -110,71 +105,22 @@ public class CompactPeerInfo implements Iterable<Peer> {
     public CompactPeerInfo(byte[] peers, AddressType addressType, byte[] cryptoFlags) {
         Objects.requireNonNull(peers);
         Objects.requireNonNull(addressType);
-
         int peerLength = addressType.length() + PORT_LENGTH;
         if (peers.length % peerLength != 0) {
-            throw new IllegalArgumentException("Invalid peers string (" + addressType.name() + ") -- length (" +
-                    peers.length + ") is not divisible by " + peerLength);
+            throw new IllegalArgumentException("Invalid peers string (" + addressType.name() + ") -- length (" + peers.length + ") is not divisible by " + peerLength);
         }
         int numOfPeers = peers.length / peerLength;
         if (cryptoFlags != null && cryptoFlags.length != numOfPeers) {
-            throw new IllegalArgumentException("Number of peers (" + numOfPeers +
-                    ") is different from the number of crypto flags (" + cryptoFlags.length + ")");
+            throw new IllegalArgumentException("Number of peers (" + numOfPeers + ") is different from the number of crypto flags (" + cryptoFlags.length + ")");
         }
         this.addressLength = addressType.length();
         this.peers = peers;
         this.cryptoFlags = Optional.ofNullable(cryptoFlags);
-
         this.peerList = new ArrayList<>();
     }
 
     @Override
     public Iterator<Peer> iterator() {
-        if (!peerList.isEmpty()) {
-            return peerList.iterator();
-        }
-
-        return new Iterator<Peer>() {
-            private int pos, index;
-
-            @Override
-            public boolean hasNext() {
-                return pos < peers.length;
-            }
-
-            @Override
-            public Peer next() {
-                if (!hasNext()) {
-                    throw new NoSuchElementException("No more peers left");
-                }
-
-                int from, to;
-                InetAddress inetAddress;
-                int port;
-
-                from = pos;
-                to = pos = pos + addressLength;
-                try {
-                    inetAddress = InetAddress.getByAddress(Arrays.copyOfRange(peers, from, to));
-                } catch (UnknownHostException e) {
-                    throw new BtException("Failed to get next peer", e);
-                }
-
-                from = to;
-                to = pos = pos + PORT_LENGTH;
-                port = (((peers[from] << 8) & 0xFF00) + (peers[to - 1] & 0x00FF));
-
-                PeerOptions options = PeerOptions.defaultOptions();
-                boolean requiresEncryption = cryptoFlags.isPresent() && cryptoFlags.get()[index] == 1;
-                if (requiresEncryption) {
-                    options = options.withEncryptionPolicy(EncryptionPolicy.PREFER_ENCRYPTED);
-                }
-                Peer peer = InetPeer.builder(inetAddress, port).options(options).build();
-                peerList.add(peer);
-                index++;
-
-                return peer;
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

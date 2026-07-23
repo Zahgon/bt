@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.peerexchange;
 
 import java.time.Duration;
@@ -21,8 +20,11 @@ import java.time.Duration;
 public class PeerExchangeConfig {
 
     private Duration minMessageInterval;
+
     private Duration maxMessageInterval;
+
     private int minEventsPerMessage;
+
     private int maxEventsPerMessage;
 
     public PeerExchangeConfig() {
@@ -32,63 +34,35 @@ public class PeerExchangeConfig {
         this.maxEventsPerMessage = 50;
     }
 
-    /**
-     * @param minMessageInterval Minimal interval between sending peer exchange messages to a peer
-     * @since 1.0
-     */
     public void setMinMessageInterval(Duration minMessageInterval) {
-        this.minMessageInterval = minMessageInterval;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @since 1.0
-     */
     public Duration getMinMessageInterval() {
-        return minMessageInterval;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param minEventsPerMessage Minimal amount of events in a peer exchange message
-     * @since 1.0
-     */
     public void setMinEventsPerMessage(int minEventsPerMessage) {
-        this.minEventsPerMessage = minEventsPerMessage;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @since 1.0
-     */
     public int getMinEventsPerMessage() {
-        return minEventsPerMessage;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param maxEventsPerMessage Maximal amount of events in a peer exchange message
-     * @since 1.0
-     */
     public void setMaxEventsPerMessage(int maxEventsPerMessage) {
-        this.maxEventsPerMessage = maxEventsPerMessage;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @since 1.0
-     */
     public int getMaxEventsPerMessage() {
-        return maxEventsPerMessage;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param maxMessageInterval Maximal interval between sending peer exchange messages to a peer
-     * @since 1.9
-     */
     public void setMaxMessageInterval(Duration maxMessageInterval) {
-        this.maxMessageInterval = maxMessageInterval;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @since 1.9
-     */
     public Duration getMaxMessageInterval() {
-        return maxMessageInterval;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt;
 
 import bt.processor.ProcessingContext;
@@ -22,7 +21,6 @@ import bt.processor.ProcessorFactory;
 import bt.processor.listener.ListenerSource;
 import bt.runtime.BtClient;
 import bt.runtime.BtRuntime;
-
 import java.util.Objects;
 import java.util.function.Supplier;
 
@@ -34,6 +32,7 @@ import java.util.function.Supplier;
 public abstract class BaseClientBuilder<B extends BaseClientBuilder> {
 
     private BtRuntime runtime;
+
     private boolean shouldInitEagerly;
 
     /**
@@ -42,43 +41,18 @@ public abstract class BaseClientBuilder<B extends BaseClientBuilder> {
     protected BaseClientBuilder() {
     }
 
-    /**
-     * Set the runtime that the newly built client will be attached to.
-     *
-     * @param runtime Bt runtime
-     * @since 1.4
-     */
     @SuppressWarnings("unchecked")
     protected B runtime(BtRuntime runtime) {
-        this.runtime = Objects.requireNonNull(runtime, "Missing runtime");
-        return (B) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Initialize the client eagerly.
-     *
-     * By default the client is initialized lazily
-     * upon calling {@link BtClient#startAsync()} method or one of its' overloaded version.
-     *
-     * Initialization is implementation-specific and may include fetching torrent metainfo,
-     * creating torrent and data descriptors, reserving storage space,
-     * instantiating client-specific services, triggering DI injection, etc.
-     *
-     * @since 1.1
-     */
     @SuppressWarnings("unchecked")
     public B initEagerly() {
-        this.shouldInitEagerly = true;
-        return (B) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @since 1.1
-     */
     public BtClient build() {
-        Objects.requireNonNull(runtime, "Missing runtime");
-        Supplier<BtClient> clientSupplier = () -> buildClient(runtime, buildProcessingContext(runtime));
-        return shouldInitEagerly ? clientSupplier.get() : new LazyClient(clientSupplier);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -89,10 +63,8 @@ public abstract class BaseClientBuilder<B extends BaseClientBuilder> {
     private <C extends ProcessingContext> BtClient buildClient(BtRuntime runtime, C context) {
         @SuppressWarnings("unchecked")
         Class<C> contextType = (Class<C>) context.getClass();
-
         ListenerSource<C> listenerSource = new ListenerSource<>(contextType);
         collectStageListeners(listenerSource);
-
         return new DefaultClient<>(runtime, processor(runtime, contextType), context, listenerSource);
     }
 

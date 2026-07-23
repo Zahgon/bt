@@ -13,12 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.service;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.HashMap;
@@ -33,10 +31,13 @@ import java.util.function.Consumer;
  * Hence, is not a part of the public API and is a subject to change.</b></p>
  */
 public class RuntimeLifecycleBinder implements IRuntimeLifecycleBinder {
+
     private static final Logger LOGGER = LoggerFactory.getLogger(RuntimeLifecycleBinder.class);
 
     private final Map<LifecycleEvent, List<LifecycleBinding>> bindings;
+
     private final EnumSet<LifecycleEvent> eventsRun = EnumSet.noneOf(LifecycleEvent.class);
+
     private final ReadWriteLock lock = new ReentrantReadWriteLock();
 
     public RuntimeLifecycleBinder() {
@@ -48,61 +49,41 @@ public class RuntimeLifecycleBinder implements IRuntimeLifecycleBinder {
 
     @Override
     public void onStartup(Runnable r) {
-        addBinding(LifecycleEvent.STARTUP, LifecycleBinding.bind(r).build());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onStartup(String description, Runnable r) {
-        addBinding(LifecycleEvent.STARTUP, LifecycleBinding.bind(r).description(description).build());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onStartup(LifecycleBinding binding) {
-        addBinding(LifecycleEvent.STARTUP, binding);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onShutdown(Runnable r) {
-        addBinding(LifecycleEvent.SHUTDOWN, LifecycleBinding.bind(r).async().build());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onShutdown(String description, Runnable r) {
-        addBinding(LifecycleEvent.SHUTDOWN,
-                LifecycleBinding.bind(r).description(description).async().build());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onShutdown(LifecycleBinding binding) {
-        addBinding(LifecycleEvent.SHUTDOWN, binding);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addBinding(LifecycleEvent event, LifecycleBinding binding) {
-        lock.readLock().lock();
-        try {
-            if (this.eventsRun.contains(event)) {
-                // we already ran this lifecycle event, so call the binding
-                binding.getRunnable().run();
-            } else {
-                bindings.get(event).add(binding);
-            }
-        } finally {
-            lock.readLock().unlock();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void visitBindings(LifecycleEvent event, Consumer<LifecycleBinding> consumer) {
-        lock.writeLock().lock();
-        try {
-            if (!this.eventsRun.add(event)) {
-                LOGGER.error("LifecycleEvent " + event + " has already been run. Hooks will not called again.");
-                return;
-            }
-            bindings.get(event).forEach(consumer::accept);
-        } finally {
-            lock.writeLock().unlock();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

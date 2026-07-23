@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.tracker.http;
 
 import bt.peer.IPeerRegistry;
@@ -24,7 +23,6 @@ import bt.torrent.TorrentRegistry;
 import bt.tracker.Tracker;
 import bt.tracker.TrackerFactory;
 import com.google.inject.Inject;
-
 import java.net.InetAddress;
 import java.time.Duration;
 
@@ -36,18 +34,21 @@ import java.time.Duration;
 public class HttpTrackerFactory implements TrackerFactory {
 
     private final TorrentRegistry torrentRegistry;
+
     private final IdentityService idService;
+
     private final IPeerRegistry peerRegistry;
+
     private final EncryptionPolicy encryptionPolicy;
+
     private final InetAddress localAddress;
+
     private final int numberOfPeersToRequestFromTracker;
+
     private final Duration trackerTimeout;
 
     @Inject
-    public HttpTrackerFactory(TorrentRegistry torrentRegistry,
-                              IdentityService idService,
-                              IPeerRegistry peerRegistry,
-                              Config config) {
+    public HttpTrackerFactory(TorrentRegistry torrentRegistry, IdentityService idService, IPeerRegistry peerRegistry, Config config) {
         this.torrentRegistry = torrentRegistry;
         this.idService = idService;
         this.peerRegistry = peerRegistry;
@@ -59,7 +60,6 @@ public class HttpTrackerFactory implements TrackerFactory {
 
     @Override
     public Tracker getTracker(String trackerUrl) {
-        return new HttpTracker(trackerUrl, torrentRegistry, idService, peerRegistry, encryptionPolicy,
-                localAddress, numberOfPeersToRequestFromTracker, trackerTimeout);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

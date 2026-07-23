@@ -13,12 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.net;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.IOException;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
@@ -34,79 +32,34 @@ import java.nio.channels.SocketChannel;
  * @since 1.6
  */
 public class SocketChannelConnectionAcceptor implements PeerConnectionAcceptor {
+
     private static final Logger LOGGER = LoggerFactory.getLogger(SocketChannelConnectionAcceptor.class);
 
     private final Selector selector;
+
     private final IPeerConnectionFactory connectionFactory;
+
     private final InetSocketAddress localAddress;
 
     private ServerSocketChannel serverChannel;
 
-    public SocketChannelConnectionAcceptor(
-            Selector selector,
-            IPeerConnectionFactory connectionFactory,
-            InetSocketAddress localAddress) {
-
+    public SocketChannelConnectionAcceptor(Selector selector, IPeerConnectionFactory connectionFactory, InetSocketAddress localAddress) {
         this.selector = selector;
         this.connectionFactory = connectionFactory;
         this.localAddress = localAddress;
     }
 
-    /**
-     * @since 1.6
-     */
     public InetSocketAddress getLocalAddress() {
-        return localAddress;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @since 1.6
-     */
     public NetworkInterface getNetworkInterface() {
-        InetAddress address = localAddress.getAddress();
-        try {
-            return NetworkInterface.getByInetAddress(address);
-        } catch (SocketException e) {
-            throw new RuntimeException("Failed to get network interface for address: " + address, e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ConnectionRoutine accept() {
-        ServerSocketChannel serverChannel;
-        SocketAddress localAddress;
-        try {
-            serverChannel = getServerChannel();
-            localAddress = serverChannel.getLocalAddress();
-        } catch (IOException e) {
-            throw new RuntimeException("Failed to create incoming connection acceptor " +
-                        "-- unexpected I/O exception happened when creating an incoming channel", e);
-        }
-
-        try {
-            SocketChannel channel;
-            SocketAddress remoteAddress = null;
-
-            do {
-                channel = serverChannel.accept();
-                if (channel != null) {
-                    try {
-                        remoteAddress = channel.getRemoteAddress();
-                    } catch (IOException e) {
-                        LOGGER.error("Failed to establish incoming connection", e);
-                    }
-                }
-            } while (channel == null || remoteAddress == null);
-
-            return getConnectionRoutine(channel, remoteAddress);
-
-        } catch (ClosedChannelException e) {
-            throw new RuntimeException("Incoming channel @ " +
-                    localAddress + " has been closed, will stop accepting incoming connections...");
-        } catch (IOException e) {
-            throw new RuntimeException("Unexpected I/O error when listening to the incoming channel @ " +
-                        localAddress + ", will stop accepting incoming connections...", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -125,30 +78,27 @@ public class SocketChannelConnectionAcceptor implements PeerConnectionAcceptor {
 
     private ConnectionRoutine getConnectionRoutine(SocketChannel incomingChannel, SocketAddress remoteAddress) {
         return new ConnectionRoutine() {
+
             @Override
             public SocketAddress getRemoteAddress() {
-                return remoteAddress;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public ConnectionResult establish() {
-                return createConnection(incomingChannel, remoteAddress);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void cancel() {
-                try {
-                    incomingChannel.close();
-                } catch (IOException e) {
-                    LOGGER.warn("Failed to close incoming channel: " + remoteAddress, e);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         };
     }
 
     private ConnectionResult createConnection(SocketChannel incomingChannel, SocketAddress remoteAddress) {
         try {
-            InetAddress address = ((InetSocketAddress)remoteAddress).getAddress();
+            InetAddress address = ((InetSocketAddress) remoteAddress).getAddress();
             Peer peer = InetPeer.builder(address).build();
             return connectionFactory.createIncomingConnection(peer, incomingChannel);
         } catch (Exception e) {

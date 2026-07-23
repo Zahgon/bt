@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.peer.lan;
 
 import java.util.Random;
@@ -24,15 +23,11 @@ import java.util.Random;
  * @since 1.6
  */
 public class Cookie {
+
     private static final int UNDEFINED = -1;
 
-    /**
-     * Cookie, that does not have a well-defined value. Never the same as any other cookie.
-     *
-     * @since 1.6
-     */
     public static Cookie unknownCookie() {
-        return UNKNOWN_COOKIE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final Cookie UNKNOWN_COOKIE = new UnknownCookie();
@@ -40,44 +35,24 @@ public class Cookie {
     private static class UnknownCookie extends Cookie {
     }
 
-    /**
-     * @return New cookie
-     * @since 1.6
-     */
     public static Cookie newCookie() {
-        int value = new Random().nextInt() & 0x7fffffff; // need positive valueStr
-        return new Cookie(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Parse cookie from its' string representation.
-     *
-     * @throws Exception if the cookie can't be parsed
-     * @since 1.6
-     */
     public static Cookie fromString(String s) throws Exception {
-        return new Cookie(Integer.parseInt(s, 16));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Check if two cookies have the same value.
-     *
-     * @return true if cookies have the same value
-     * @since 1.6
-     */
     public static boolean sameValue(Cookie c1, Cookie c2) {
-        return c1.value != UNDEFINED && c2.value != UNDEFINED && c1.value == c2.value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @return Maximum number of chars in the string representation
-     * @since 1.6
-     */
     public static int maxLength() {
-        return 8; // max digits in integer hex representation
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private final int value;
+
     private final String valueStr;
 
     private Cookie() {
@@ -93,13 +68,8 @@ public class Cookie {
         this.valueStr = Integer.toString(value, 16);
     }
 
-    /**
-     * Write itself to the provided appendable entity.
-     *
-     * @since 1.6
-     */
     @Override
     public String toString() {
-        return valueStr;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

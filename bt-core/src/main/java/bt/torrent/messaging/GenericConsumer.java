@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.torrent.messaging;
 
 import bt.protocol.Cancel;
@@ -35,36 +34,36 @@ public class GenericConsumer {
     private static final GenericConsumer instance = new GenericConsumer();
 
     public static GenericConsumer consumer() {
-        return instance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Consumes
     public void consume(KeepAlive keepAlive) {
-        // ignore
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Consumes
     public void consume(Choke choke, MessageContext context) {
-        context.getConnectionState().setPeerChoking(true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Consumes
     public void consume(Unchoke unchoke, MessageContext context) {
-        context.getConnectionState().setPeerChoking(false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Consumes
     public void consume(Interested interested, MessageContext context) {
-        context.getConnectionState().setPeerInterested(true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Consumes
     public void consume(NotInterested notInterested, MessageContext context) {
-        context.getConnectionState().setPeerInterested(false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Consumes
     public void consume(Cancel cancel, MessageContext context) {
-        context.getConnectionState().onCancel(cancel);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

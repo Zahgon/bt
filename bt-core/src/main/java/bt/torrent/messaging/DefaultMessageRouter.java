@@ -13,13 +13,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.torrent.messaging;
 
 import bt.protocol.Message;
 import bt.torrent.compiler.CompilerVisitor;
 import bt.torrent.compiler.MessagingAgentCompiler;
-
 import java.lang.invoke.MethodHandle;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -34,12 +32,15 @@ public class DefaultMessageRouter implements MessageRouter {
     private MessagingAgentCompiler compiler;
 
     private List<MessageConsumer<Message>> genericConsumers;
+
     private Map<Class<?>, Collection<MessageConsumer<?>>> typedConsumers;
+
     private List<MessageProducer> producers;
 
     // collection of added consumers/producers in the form of runnable "commands"..
     // quick and dirty!
     private List<Runnable> changes;
+
     private final Object changesLock;
 
     public DefaultMessageRouter() {
@@ -48,36 +49,28 @@ public class DefaultMessageRouter implements MessageRouter {
 
     public DefaultMessageRouter(Collection<Object> messagingAgents) {
         this.compiler = new MessagingAgentCompiler();
-
         this.genericConsumers = new ArrayList<>();
         this.typedConsumers = new HashMap<>();
         this.producers = new ArrayList<>();
-
         this.changes = new ArrayList<>();
         this.changesLock = new Object();
-
         messagingAgents.forEach(this::registerMessagingAgent);
     }
 
     @Override
     public final void registerMessagingAgent(Object agent) {
-        CollectingCompilerVisitor visitor = new CollectingCompilerVisitor(agent);
-        compiler.compileAndVisit(agent, visitor);
-        addConsumers(visitor.getConsumers());
-        addProducers(visitor.getProducers());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void unregisterMessagingAgent(Object agent) {
-        // TODO
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     private void addConsumers(List<MessageConsumer<?>> messageConsumers) {
-
         List<MessageConsumer<Message>> genericConsumers = new ArrayList<>();
         Map<Class<?>, Collection<MessageConsumer<?>>> typedMessageConsumers = new HashMap<>();
-
         messageConsumers.forEach(consumer -> {
             Class<?> consumedType = consumer.getConsumedType();
             if (Message.class.equals(consumedType)) {
@@ -86,13 +79,10 @@ public class DefaultMessageRouter implements MessageRouter {
                 typedMessageConsumers.computeIfAbsent(consumedType, k -> new ArrayList<>()).add(consumer);
             }
         });
-
         synchronized (changesLock) {
             this.changes.add(() -> {
                 this.genericConsumers.addAll(genericConsumers);
-                typedMessageConsumers.keySet().forEach(key -> this.typedConsumers
-                        .computeIfAbsent(key, k -> new ArrayList<>()).addAll(typedMessageConsumers.get(key))
-                );
+                typedMessageConsumers.keySet().forEach(key -> this.typedConsumers.computeIfAbsent(key, k -> new ArrayList<>()).addAll(typedMessageConsumers.get(key)));
             });
         }
     }
@@ -107,15 +97,13 @@ public class DefaultMessageRouter implements MessageRouter {
 
     @Override
     public void consume(Message message, MessageContext context) {
-        mergeChanges();
-        doConsume(message, context);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private <T extends Message> void doConsume(T message, MessageContext context) {
         genericConsumers.forEach(consumer -> {
             consumer.consume(message, context);
         });
-
         Collection<MessageConsumer<?>> consumers = typedConsumers.get(message.getClass());
         if (consumers != null) {
             consumers.forEach(consumer -> {
@@ -128,11 +116,7 @@ public class DefaultMessageRouter implements MessageRouter {
 
     @Override
     public void produce(Consumer<Message> messageConsumer, MessageContext context) {
-        mergeChanges();
-        for (int i = 0; i < producers.size(); i++) {
-            MessageProducer producer = producers.get(i);
-            producer.produce(messageConsumer, context);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void mergeChanges() {
@@ -147,7 +131,9 @@ public class DefaultMessageRouter implements MessageRouter {
     private static class CollectingCompilerVisitor implements CompilerVisitor {
 
         private Object agent;
+
         private final List<MessageConsumer<?>> consumers;
+
         private final List<MessageProducer> producers;
 
         public CollectingCompilerVisitor(Object agent) {
@@ -158,52 +144,20 @@ public class DefaultMessageRouter implements MessageRouter {
 
         @Override
         public <T extends Message> void visitConsumer(Class<T> consumedType, MethodHandle handle) {
-            // full handle sig is (obj, message, context):void
-            boolean reduced = handle.type().parameterCount() == 2;
-            consumers.add(new MessageConsumer<T>() {
-                @Override
-                public Class<T> getConsumedType() {
-                    return consumedType;
-                }
-
-                @Override
-                public void consume(T message, MessageContext context) {
-                    try {
-                        if (reduced) {
-                            handle.invoke(agent, message);
-                        } else {
-                            handle.invoke(agent, message, context);
-                        }
-                    } catch (Throwable t) {
-                        throw new RuntimeException("Failed to invoke message consumer", t);
-                    }
-                }
-            });
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void visitProducer(MethodHandle handle) {
-            // full handle sig is (obj, consumer, context):void
-            boolean reduced = handle.type().parameterCount() == 2;
-            producers.add((messageConsumer, context) -> {
-                try {
-                    if (reduced) {
-                            handle.invoke(agent, messageConsumer);
-                        } else {
-                            handle.invoke(agent, messageConsumer, context);
-                        }
-                } catch (Throwable t) {
-                    throw new RuntimeException("Failed to invoke message producer", t);
-                }
-            });
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public List<MessageProducer> getProducers() {
-            return producers;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public List<MessageConsumer<?>> getConsumers() {
-            return consumers;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

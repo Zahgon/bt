@@ -6,3 +6,8 @@ target
 *.iml
 dependency-reduced-pom.xml
 **/*.log
+
+.aider*
+logs/
+.commit0_scripts/
+.github/workflows/

@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.protocol;
 
 /**
@@ -30,20 +29,17 @@ public final class Bitfield implements Message {
         this.bitfield = bitfield;
     }
 
-    /**
-     * @since 1.0
-     */
     public byte[] getBitfield() {
-        return bitfield;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "[" + this.getClass().getSimpleName() + "] bitfield {" + bitfield.length + " bytes}";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Integer getMessageId() {
-        return StandardBittorrentProtocol.BITFIELD_ID;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

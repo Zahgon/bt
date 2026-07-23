@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.protocol.extended;
 
 import bt.BtException;
@@ -28,7 +27,6 @@ import bt.protocol.DecodingContext;
 import bt.protocol.EncodingContext;
 import bt.protocol.InvalidMessageException;
 import bt.protocol.handler.MessageHandler;
-
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.nio.ByteBuffer;
@@ -43,6 +41,7 @@ import java.util.concurrent.ConcurrentMap;
 class ExtendedHandshakeMessageHandler implements MessageHandler<ExtendedHandshake> {
 
     private Collection<Class<? extends ExtendedHandshake>> supportedTypes;
+
     private ConcurrentMap<Peer, Map<Integer, String>> peerTypeMappings;
 
     ExtendedHandshakeMessageHandler() {
@@ -52,26 +51,22 @@ class ExtendedHandshakeMessageHandler implements MessageHandler<ExtendedHandshak
 
     @Override
     public Collection<Class<? extends ExtendedHandshake>> getSupportedTypes() {
-        return supportedTypes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Class<? extends ExtendedHandshake> readMessageType(ByteBufferView buffer) {
-        return ExtendedHandshake.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void processTypeMapping(Peer peer, BEObject mappingObj) {
-
         if (mappingObj == null) {
             return;
         }
-
         // TODO: use BE generic validation
         if (mappingObj.getType() != BEType.MAP) {
-            throw new InvalidMessageException("Extended message types mapping must be a dictionary." +
-                    " Actual BE type: " + mappingObj.getType().name());
+            throw new InvalidMessageException("Extended message types mapping must be a dictionary." + " Actual BE type: " + mappingObj.getType().name());
         }
-
         @SuppressWarnings("unchecked")
         Map<String, BEObject> mapping = (Map<String, BEObject>) mappingObj.getValue();
         if (mapping.size() > 0) {
@@ -86,12 +81,10 @@ class ExtendedHandshakeMessageHandler implements MessageHandler<ExtendedHandshak
     }
 
     Map<Integer, String> getPeerTypeMapping(Peer peer) {
-        Map<Integer, String> mapping = peerTypeMappings.get(peer);
-        return (mapping == null) ? Collections.emptyMap() : Collections.unmodifiableMap(mapping);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Map<Integer, String> mergeMappings(Map<Integer, String> existing, Map<String, BEObject> changes) {
-
         for (Map.Entry<String, BEObject> entry : changes.entrySet()) {
             String typeName = entry.getKey();
             Integer typeId = ((BEInteger) entry.getValue()).getValue().intValue();
@@ -114,40 +107,11 @@ class ExtendedHandshakeMessageHandler implements MessageHandler<ExtendedHandshak
 
     @Override
     public int decode(DecodingContext context, ByteBufferView buffer) {
-
-        byte[] payload = new byte[buffer.remaining()];
-        buffer.get(payload);
-        try (BEParser parser = new BEParser(payload)) {
-            BEMap message = parser.readMap();
-
-            Map<String, BEObject<?>> value = message.getValue();
-            processTypeMapping(context.getPeer(), value.get(ExtendedHandshake.MESSAGE_TYPE_MAPPING_KEY));
-            context.setMessage(new ExtendedHandshake(value));
-            return message.getContent().length;
-        } catch (Exception e) {
-            // TODO: parser should be configurable to return null instead of throwing an exception;
-            // otherwise need to treat exceptions differently depending on their type
-            // (i.e. incorrect message vs incomplete message)
-            throw new BtException("Failed to decode extended handshake", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean encode(EncodingContext context, ExtendedHandshake message, ByteBuffer buffer) {
-
-        ByteArrayOutputStream out = new ByteArrayOutputStream();
-        try {
-            new BEMap(message.getData()).writeTo(out);
-        } catch (IOException e) {
-            // can't happen
-        }
-
-        byte[] payload = out.toByteArray();
-        if (buffer.remaining() < payload.length) {
-            return false;
-        }
-
-        buffer.put(payload);
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

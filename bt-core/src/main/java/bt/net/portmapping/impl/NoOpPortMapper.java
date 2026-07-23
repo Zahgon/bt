@@ -13,9 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.net.portmapping.impl;
-
 
 import bt.net.portmapping.PortMapProtocol;
 import bt.net.portmapping.PortMapper;
@@ -27,6 +25,6 @@ public class NoOpPortMapper implements PortMapper {
 
     @Override
     public void mapPort(int port, String address, PortMapProtocol protocol, String mappingDescription) {
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

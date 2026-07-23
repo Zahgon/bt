@@ -13,13 +13,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.torrent.selector;
 
 import bt.data.LocalBitfield;
 import bt.data.PeerBitfield;
 import bt.torrent.PieceStatistics;
-
 import java.util.BitSet;
 import java.util.stream.IntStream;
 
@@ -31,7 +29,10 @@ import java.util.stream.IntStream;
 public class ValidatingSelector {
 
     private final LocalBitfield localBitfield;
-    private final BitSet piecesToSkip; // nullable
+
+    // nullable
+    private final BitSet piecesToSkip;
+
     private final PieceSelector delegate;
 
     /**
@@ -48,12 +49,6 @@ public class ValidatingSelector {
     }
 
     public IntStream getNextPieces(PeerBitfield peerBitfield, PieceStatistics pieceStatistics) {
-        BitSet relevantChunks = peerBitfield.getBitmask();
-
-        if (piecesToSkip != null)
-            relevantChunks.andNot(this.piecesToSkip);
-
-        localBitfield.removeVerifiedPiecesFromBitset(relevantChunks);
-        return delegate.getNextPieces(relevantChunks, pieceStatistics);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

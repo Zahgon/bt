@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.peer.lan;
 
 import java.net.InetAddress;
@@ -29,7 +28,9 @@ import java.util.Collection;
 public class LocalServiceDiscoveryConfig {
 
     private Duration localServiceDiscoveryAnnounceInterval;
+
     private int localServiceDiscoveryMaxTorrentsPerAnnounce;
+
     private Collection<AnnounceGroup> localServiceDiscoveryAnnounceGroups;
 
     /**
@@ -38,62 +39,36 @@ public class LocalServiceDiscoveryConfig {
     public LocalServiceDiscoveryConfig() {
         this.localServiceDiscoveryAnnounceInterval = Duration.ofSeconds(60);
         this.localServiceDiscoveryMaxTorrentsPerAnnounce = 5;
-
         try {
             InetAddress ip4multicast = InetAddress.getByName("239.192.152.143");
             InetAddress ip6multicast = InetAddress.getByName("[ff15::efc0:988f]");
-            this.localServiceDiscoveryAnnounceGroups = Arrays.asList(
-                    new AnnounceGroup(new InetSocketAddress(ip4multicast, 6771), 1),
-                    new AnnounceGroup(new InetSocketAddress(ip6multicast, 6771), 1));
+            this.localServiceDiscoveryAnnounceGroups = Arrays.asList(new AnnounceGroup(new InetSocketAddress(ip4multicast, 6771), 1), new AnnounceGroup(new InetSocketAddress(ip6multicast, 6771), 1));
         } catch (UnknownHostException e) {
             // can't happen
         }
     }
 
-    /**
-     * @param localServiceDiscoveryAnnounceInterval Interval of LSD announce
-     * @since 1.6
-     */
     public void setLocalServiceDiscoveryAnnounceInterval(Duration localServiceDiscoveryAnnounceInterval) {
-        this.localServiceDiscoveryAnnounceInterval = localServiceDiscoveryAnnounceInterval;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @since 1.6
-     */
     public Duration getLocalServiceDiscoveryAnnounceInterval() {
-        return localServiceDiscoveryAnnounceInterval;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param localServiceDiscoveryMaxTorrentsPerAnnounce Max number of infohashes to include into an LSD announce.
-     *                                                    BEP-14 recommends no more than 5 due to possible UDP datagram fragmentation
-     * @since 1.6
-     */
     public void setLocalServiceDiscoveryMaxTorrentsPerAnnounce(int localServiceDiscoveryMaxTorrentsPerAnnounce) {
-        this.localServiceDiscoveryMaxTorrentsPerAnnounce = localServiceDiscoveryMaxTorrentsPerAnnounce;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @since 1.6
-     */
     public int getLocalServiceDiscoveryMaxTorrentsPerAnnounce() {
-        return localServiceDiscoveryMaxTorrentsPerAnnounce;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @param localServiceDiscoveryAnnounceGroups ASM multicast groups for Local Service Discovery.
-     *                                            BEP-14 defaults are 239.192.152.143:6771 and [ff15::efc0:988f]:6771
-     * @since 1.6
-     */
     public void setLocalServiceDiscoveryAnnounceGroups(Collection<AnnounceGroup> localServiceDiscoveryAnnounceGroups) {
-        this.localServiceDiscoveryAnnounceGroups = localServiceDiscoveryAnnounceGroups;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * @since 1.6
-     */
     public Collection<AnnounceGroup> getLocalServiceDiscoveryAnnounceGroups() {
-        return localServiceDiscoveryAnnounceGroups;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

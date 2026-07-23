@@ -13,11 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.tracker.udp;
 
 import bt.protocol.Protocols;
-
 import java.io.IOException;
 import java.io.OutputStream;
 import java.util.Random;
@@ -25,6 +23,7 @@ import java.util.Random;
 abstract class UdpTrackerMessage {
 
     private int messageType;
+
     private int id;
 
     public UdpTrackerMessage(int messageType) {
@@ -33,26 +32,21 @@ abstract class UdpTrackerMessage {
     }
 
     public int getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getMessageType() {
-        return messageType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void writeTo(OutputStream out) throws IOException {
-        out.write(Protocols.getIntBytes(messageType));
-        out.write(Protocols.getIntBytes(id));
-        writeBodyTo(out);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected abstract void writeBodyTo(OutputStream out) throws IOException;
 
     @Override
     public String toString() {
-        return getClass().getName() + "{" +
-                "messageType=" + messageType +
-                ", id=" + id +
-                '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

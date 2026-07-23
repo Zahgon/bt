@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.torrent.selector;
 
 import java.util.Comparator;
@@ -28,12 +27,6 @@ public class PackedIntComparator implements Comparator<Long> {
 
     @Override
     public int compare(Long o1, Long o2) {
-        if (o1.intValue() > o2.intValue()) {
-            return 1;
-        } else if (o1.intValue() < o2.intValue()) {
-            return -1;
-        } else {
-            return Long.compare(o1 >> 32, o2 >> 32);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

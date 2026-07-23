@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.tracker.udp;
 
 import java.io.IOException;
@@ -29,6 +28,6 @@ class ConnectRequest extends UdpTrackerMessage {
 
     @Override
     protected void writeBodyTo(OutputStream out) throws IOException {
-        // do nothing
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

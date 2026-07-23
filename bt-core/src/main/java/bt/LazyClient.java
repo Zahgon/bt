@@ -13,13 +13,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt;
 
 import bt.runtime.BtClient;
 import bt.torrent.TorrentSessionState;
 import bt.torrent.fileselector.FilePrioritySelector;
-
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
@@ -32,6 +30,7 @@ import java.util.function.Supplier;
 class LazyClient implements BtClient {
 
     private Supplier<BtClient> clientSupplier;
+
     private volatile BtClient delegate;
 
     /**
@@ -49,38 +48,26 @@ class LazyClient implements BtClient {
 
     @Override
     public CompletableFuture<?> startAsync() {
-        if (delegate == null) {
-            initClient();
-        }
-        return delegate.startAsync();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CompletableFuture<?> startAsync(Consumer<TorrentSessionState> listener, long period) {
-        if (delegate == null) {
-            initClient();
-        }
-        return delegate.startAsync(listener, period);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void stop() {
-        if (delegate == null) {
-            return;
-        }
-        delegate.stop();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isStarted() {
-        return delegate != null && delegate.isStarted();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean updateFilePriorities(FilePrioritySelector torrentFilePrioritySelector) {
-        if (delegate == null) {
-            return false;
-        }
-        return delegate.updateFilePriorities(torrentFilePrioritySelector);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

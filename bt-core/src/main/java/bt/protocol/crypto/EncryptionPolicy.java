@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.protocol.crypto;
 
 /**
@@ -27,28 +26,20 @@ public enum EncryptionPolicy {
      * @since 1.2
      */
     REQUIRE_PLAINTEXT,
-
     /**
      * @since 1.2
      */
     PREFER_PLAINTEXT,
-
     /**
      * @since 1.2
      */
     PREFER_ENCRYPTED,
-
     /**
      * @since 1.2
      */
     REQUIRE_ENCRYPTED;
 
     public boolean isCompatible(EncryptionPolicy that) {
-        if (this == REQUIRE_PLAINTEXT && that == REQUIRE_ENCRYPTED) {
-            return false;
-        } else if (this == REQUIRE_ENCRYPTED && that == REQUIRE_PLAINTEXT) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

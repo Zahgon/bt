@@ -13,18 +13,17 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.protocol.handler;
 
 import bt.net.buffer.ByteBufferView;
 import bt.protocol.Message;
-
 import java.util.Collection;
 import java.util.Collections;
 
 public abstract class UniqueMessageHandler<T extends Message> extends BaseMessageHandler<T> {
 
     private Class<T> type;
+
     private Collection<Class<? extends T>> supportedTypes;
 
     protected UniqueMessageHandler(Class<T> type) {
@@ -34,11 +33,11 @@ public abstract class UniqueMessageHandler<T extends Message> extends BaseMessag
 
     @Override
     public Collection<Class<? extends T>> getSupportedTypes() {
-        return supportedTypes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Class<? extends T> readMessageType(ByteBufferView buffer) {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

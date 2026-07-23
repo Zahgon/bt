@@ -13,11 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package bt.torrent.selector;
 
 import bt.torrent.PieceStatistics;
-
 import java.util.Arrays;
 import java.util.BitSet;
 import java.util.Random;
@@ -25,7 +23,9 @@ import java.util.concurrent.ThreadLocalRandom;
 import java.util.stream.IntStream;
 
 public class RandomizedRarestFirstSelector extends RarestFirstSelector {
+
     private final Random random;
+
     private int[] iterationOrder = null;
 
     public RandomizedRarestFirstSelector() {
@@ -42,10 +42,7 @@ public class RandomizedRarestFirstSelector extends RarestFirstSelector {
 
     @Override
     public void initSelector(int numPieces) {
-        super.initSelector(numPieces);
-        if (iterationOrder == null) {
-            iterationOrder = generateIterationOrder(numPieces);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private int[] generateIterationOrder(int numPieces) {
@@ -57,15 +54,11 @@ public class RandomizedRarestFirstSelector extends RarestFirstSelector {
 
     @Override
     protected int getIterationIdx(int i) {
-        return iterationOrder[i];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IntStream getNextPieces(BitSet relevantChunks, PieceStatistics pieceStatistics) {
-        if (iterationOrder == null || pieceStatistics.getPiecesTotal() != iterationOrder.length) {
-            throw new IllegalStateException("Selector was not initialized");
-        }
-
-        return super.getNextPieces(relevantChunks, pieceStatistics);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
